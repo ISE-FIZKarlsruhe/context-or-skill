@@ -1,0 +1,13 @@
+# build context of the api image: app/, data/, scripts/, .claude/skills/, README.md
+.git
+.venv
+**/__pycache__
+results/
+# large or machine-specific data (mounted at run time via docker-compose, or not needed)
+data/kg_snapshot/
+data/hf_cache/
+data/virtuoso/
+data/kgq_cache/
+*.out
+*.log
+.env

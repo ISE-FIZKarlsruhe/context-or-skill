@@ -1,0 +1,178 @@
+[
+  {
+    "id": "cq_01",
+    "question": "List all researchers in the MatWerk knowledge graph.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nSELECT DISTINCT ?person ?label WHERE {\n  ?person a nfdi:NFDI_0000004 .\n  ?person rdfs:label ?label .\n} ORDER BY ?label",
+    "category": "one-hop",
+    "hop_depth": 1,
+    "gold_rows": 65
+  },
+  {
+    "id": "cq_02",
+    "question": "What is the full name of Ebrahim Norouzi?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nSELECT DISTINCT ?label WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?label .\n  FILTER(CONTAINS(LCASE(?label), 'norouzi'))\n}",
+    "category": "one-hop",
+    "hop_depth": 1,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_03",
+    "question": "List all organisations in the MatWerk knowledge graph.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obi: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?org ?label WHERE {\n  ?org a obi:OBI_0000245 .\n  ?org rdfs:label ?label .\n} ORDER BY ?label",
+    "category": "one-hop",
+    "hop_depth": 1,
+    "gold_rows": 145
+  },
+  {
+    "id": "cq_04",
+    "question": "How many persons are in the knowledge graph?",
+    "gold_sparql": "PREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nSELECT (COUNT(DISTINCT ?person) AS ?count) WHERE {\n  ?person a nfdi:NFDI_0000004 .\n}",
+    "category": "aggregation",
+    "hop_depth": 1,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_05",
+    "question": "What is the ORCID of Ebrahim Norouzi?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?orcid WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?label ;\n          nfdi:NFDI_0001006 ?orcid .\n  ?orcid a obo:IAO_0000708 .\n  FILTER(CONTAINS(LCASE(?label), 'norouzi'))\n}",
+    "category": "one-hop",
+    "hop_depth": 1,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_06",
+    "question": "List all researchers with an ORCID identifier.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?label ?orcid WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?label ;\n          nfdi:NFDI_0001006 ?orcid .\n  ?orcid a obo:IAO_0000708 .\n} ORDER BY ?label",
+    "category": "one-hop",
+    "hop_depth": 1,
+    "gold_rows": 46
+  },
+  {
+    "id": "cq_07",
+    "question": "What is the DOI of the publication titled 'NFDI MatWerk / Materials Data Infrastructure'?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?doi WHERE {\n  ?pub a obo:IAO_0000311 ;\n       rdfs:label ?title ;\n       nfdi:NFDI_0001006 ?idNode .\n  ?idNode nfdi:NFDI_0001008 ?doi .\n  FILTER(CONTAINS(LCASE(STR(?title)), 'materials data infrastructure'))\n}",
+    "category": "two-hop",
+    "hop_depth": 2,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_08",
+    "question": "What is the ROR identifier of FIZ Karlsruhe?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obi: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?ror WHERE {\n  ?org a obi:OBI_0000245 ;\n       rdfs:label ?label ;\n       nfdi:NFDI_0001006 ?idNode .\n  ?idNode a nfdi:NFDI_0001013 ;\n          nfdi:NFDI_0001008 ?ror .\n  FILTER(CONTAINS(LCASE(?label), 'fiz'))\n}",
+    "category": "two-hop",
+    "hop_depth": 2,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_09",
+    "question": "List all datasets with their URLs.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX iao: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?dataset ?label ?url WHERE {\n  ?dataset a iao:IAO_0001000 .\n  OPTIONAL { ?dataset rdfs:label ?label . }\n  ?dataset iao:IAO_0000235 ?linkNode .\n  ?linkNode nfdi:NFDI_0001008 ?url .\n}",
+    "category": "one-hop",
+    "hop_depth": 2,
+    "gold_rows": 74
+  },
+  {
+    "id": "cq_10",
+    "question": "Where does Ebrahim Norouzi work?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX ro: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?orgLabel WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?pLabel .\n  FILTER(CONTAINS(LCASE(?pLabel), 'norouzi'))\n  ?person ro:RO_0002350 ?org .\n  OPTIONAL { ?org rdfs:label ?orgLabel }\n}",
+    "category": "two-hop",
+    "hop_depth": 2,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_11",
+    "question": "List all researchers and their affiliated organisations.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX ro: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?personLabel ?orgLabel WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?personLabel .\n  ?person ro:RO_0002350 ?org .\n  OPTIONAL { ?org rdfs:label ?orgLabel }\n} ORDER BY ?personLabel",
+    "category": "one-hop",
+    "hop_depth": 2,
+    "gold_rows": 60
+  },
+  {
+    "id": "cq_12",
+    "question": "Who works at FIZ Karlsruhe?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX ro: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?personLabel WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?personLabel .\n  ?person ro:RO_0002350 ?org .\n  ?org rdfs:label ?orgLabel .\n  FILTER(CONTAINS(LCASE(?orgLabel), 'fiz'))\n}",
+    "category": "two-hop",
+    "hop_depth": 2,
+    "gold_rows": 4
+  },
+  {
+    "id": "cq_13",
+    "question": "How many researchers are affiliated with each organisation?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX ro: <http://purl.obolibrary.org/obo/>\nSELECT ?orgLabel (COUNT(DISTINCT ?person) AS ?count) WHERE {\n  ?person a nfdi:NFDI_0000004 .\n  ?person ro:RO_0002350 ?org .\n  OPTIONAL { ?org rdfs:label ?orgLabel }\n} GROUP BY ?org ?orgLabel ORDER BY DESC(?count)",
+    "category": "aggregation",
+    "hop_depth": 2,
+    "gold_rows": 28
+  },
+  {
+    "id": "cq_14",
+    "question": "Which persons are affiliated with RWTH Aachen?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX ro: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?personLabel WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?personLabel .\n  ?person ro:RO_0002350 ?unit .\n  ?unit nfdi:NFDI_0000182* ?org .\n  ?org rdfs:label ?orgLabel .\n  FILTER(CONTAINS(LCASE(?orgLabel), 'aachen'))\n}",
+    "category": "multi-hop",
+    "hop_depth": 3,
+    "gold_rows": 2
+  },
+  {
+    "id": "cq_15",
+    "question": "List all publications in the knowledge graph.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?pub ?title WHERE {\n  ?pub a obo:IAO_0000311 .\n  OPTIONAL { ?pub rdfs:label ?title }\n}",
+    "category": "one-hop",
+    "hop_depth": 1,
+    "gold_rows": 280
+  },
+  {
+    "id": "cq_16",
+    "question": "What is the author list of the publication 'Intelligent-data-guided process design for fatigue-resistant steel components with bainitic microstructure (iBain)'?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX bfo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?authorsLabel WHERE {\n  ?pub a obo:IAO_0000311 ;\n       rdfs:label ?title .\n  FILTER(CONTAINS(LCASE(STR(?title)), 'fatigue-resistant steel'))\n  ?pub bfo:BFO_0000051 ?authorsNode .\n  ?authorsNode a nfdi:NFDI_0001030 ;\n               rdfs:label ?authorsLabel .\n}",
+    "category": "unknown",
+    "hop_depth": 2,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_17",
+    "question": "Find publications with their DOI links.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?title ?doi WHERE {\n  ?pub a obo:IAO_0000311 .\n  OPTIONAL { ?pub rdfs:label ?title }\n  ?pub nfdi:NFDI_0001006 ?idNode .\n  ?idNode nfdi:NFDI_0001008 ?doi .\n}",
+    "category": "one-hop",
+    "hop_depth": 2,
+    "gold_rows": 137
+  },
+  {
+    "id": "cq_18",
+    "question": "How many publications are in the MatWerk knowledge graph?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT (COUNT(DISTINCT ?pub) AS ?count) WHERE {\n  ?pub a obo:IAO_0000311 .\n}",
+    "category": "aggregation",
+    "hop_depth": 1,
+    "gold_rows": 1
+  },
+  {
+    "id": "cq_19",
+    "question": "List all datasets available in the MatWerk knowledge graph.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?dataset ?label WHERE {\n  ?dataset a obo:IAO_0001000 .\n  OPTIONAL { ?dataset rdfs:label ?label }\n}",
+    "category": "one-hop",
+    "hop_depth": 1,
+    "gold_rows": 66
+  },
+  {
+    "id": "cq_20",
+    "question": "Who created the datasets in the MatWerk knowledge graph?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX bfo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?datasetLabel ?creatorLabel WHERE {\n  ?dataset a obo:IAO_0001000 ;\n           bfo:BFO_0000051 ?creatorNode .\n  ?creatorNode a nfdi:NFDI_0001032 ;\n               rdfs:label ?creatorLabel .\n  # dataset name: rdfs:label (SPARQL-endpoint datasets) or the title value node (dataset tab)\n  OPTIONAL { ?dataset rdfs:label ?label }\n  OPTIONAL { ?dataset obo:IAO_0000235 ?titleNode .\n             ?titleNode a nfdi:NFDI_0001019 ;\n                        rdfs:label ?title . }\n  BIND(COALESCE(?label, ?title) AS ?datasetLabel)\n}",
+    "category": "unknown",
+    "hop_depth": 2,
+    "gold_rows": 27
+  },
+  {
+    "id": "cq_21",
+    "question": "List all large-scale facilities and their providing organisations.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?facilityLabel ?orgLabel WHERE {\n  ?facility a nfdi:NFDI_0001206 ;\n            obo:IAO_0000235 ?nameNode .\n  ?nameNode a obo:IAO_0000590 ;\n            rdfs:label ?facilityLabel .\n  OPTIONAL {\n    ?facility obo:RO_0002353 ?proc .\n    ?proc obo:RO_0000057 ?org .\n    ?org a obo:OBI_0000245 ;\n         rdfs:label ?orgLabel .\n  }\n}\nORDER BY ?facilityLabel\n",
+    "category": "two-hop",
+    "hop_depth": 3,
+    "gold_rows": 8
+  },
+  {
+    "id": "cq_22",
+    "question": "List all projects and their member researchers.",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nSELECT DISTINCT ?projectLabel ?personLabel WHERE {\n  ?project a nfdi:NFDI_0000002 ;\n           obo:RO_0000057 ?person .\n  OPTIONAL { ?project rdfs:label ?projectLabel }\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?personLabel .\n}\nORDER BY ?projectLabel ?personLabel\n",
+    "category": "one-hop",
+    "hop_depth": 2,
+    "gold_rows": 59
+  }
+]

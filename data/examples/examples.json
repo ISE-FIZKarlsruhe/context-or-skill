@@ -1,0 +1,964 @@
+[
+  {
+    "id": "where_does_person_work_affiliation",
+    "question": "Where does a person work? What is the affiliation or organization of a researcher?",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi_person:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000004>\nPREFIX member_of:          <http://purl.obolibrary.org/obo/RO_0002350>\n\nSELECT DISTINCT ?personLabel ?orgLabel WHERE {\n  ?person a nfdi_person: ;\n          rdfs:label ?personLabel .\n  ?person member_of: ?org .\n  OPTIONAL { ?org rdfs:label ?orgLabel }\n}",
+    "source": {
+      "type": "manually_crafted",
+      "url": ""
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": [
+        "person",
+        "affiliation",
+        "organization",
+        "works at",
+        "employer"
+      ]
+    },
+    "prefixes": {
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "nfdi_person": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000004",
+      "member_of": "http://purl.obolibrary.org/obo/RO_0002350"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?org",
+      "?orgLabel",
+      "?person",
+      "?personLabel"
+    ],
+    "embedding_text": "question: Where does a person work? What is the affiliation or organization of a researcher? Which organization employs a scientist?\nclasses: person NFDI_0000004, organization OBI_0000245\nproperties: member_of RO_0002350\nterms: person, organization, affiliation, works at, employed by, employer, institute, researcher, member of\nvariables: ?person, ?personLabel, ?org, ?orgLabel\nprefixes: nfdi_person, member_of, rdfs\npattern: person -[member_of RO_0002350]-> organization",
+    "query_skeleton": "SELECT DISTINCT ?personLabel ?orgLabel WHERE {\n ?person a nfdi_person: ;\n rdfs:TERM ?personLabel .\n ?person member_of: ?org .\n OPTIONAL { ?org rdfs:TERM ?orgLabel }\n}",
+    "category": "person",
+    "hop_depth": 2,
+    "gold_rows": 60
+  },
+  {
+    "id": "which_persons_work_at_specific_organization",
+    "question": "Which persons or researchers are affiliated with a specific organization? Who works at FIZ Karlsruhe?",
+    "sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX nfdi_person:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000004>\nPREFIX member_of:          <http://purl.obolibrary.org/obo/RO_0002350>\n\nSELECT DISTINCT ?personLabel ?orgLabel WHERE {\n  ?person a nfdi_person: ;\n          rdfs:label ?personLabel .\n  ?person member_of: ?org .\n  ?org rdfs:label ?orgLabel .\n  FILTER(CONTAINS(LCASE(?orgLabel), \"fiz\"))\n}",
+    "source": {
+      "type": "manually_crafted",
+      "url": ""
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": [
+        "person",
+        "affiliation",
+        "organization",
+        "members",
+        "staff"
+      ]
+    },
+    "prefixes": {
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "nfdi_person": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000004",
+      "member_of": "http://purl.obolibrary.org/obo/RO_0002350"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?org",
+      "?orgLabel",
+      "?person",
+      "?personLabel"
+    ],
+    "embedding_text": "question: Which persons or researchers are affiliated with a specific organization? Who works at an institute? Which scientists are employed by an organization?\nclasses: person NFDI_0000004, organization OBI_0000245\nproperties: member_of RO_0002350\nterms: person, researcher, organization, affiliated with, works at, employed by, member of, institute\nvariables: ?person, ?personLabel, ?org, ?orgLabel\nprefixes: nfdi_person, member_of, rdfs\npattern: person -[member_of RO_0002350]-> organization (filter on the organization label)",
+    "query_skeleton": "SELECT DISTINCT ?personLabel ?orgLabel WHERE {\n ?person a nfdi_person: ;\n rdfs:TERM ?personLabel .\n ?person member_of: ?org .\n ?org rdfs:TERM ?orgLabel .\n FILTER(CONTAINS(LCASE(?orgLabel), \"STR\"))\n}",
+    "category": "person",
+    "hop_depth": 2,
+    "gold_rows": 4
+  },
+  {
+    "id": "what_are_the_submitted_records_in_nfdi-matwerk_zenodo_community_present",
+    "question": "What are the submitted records in NFDI-MatWerk Zenodo community present in the MatWerk KG?",
+    "sparql": "PREFIX nfdicore_dataset:     <http://purl.obolibrary.org/obo/IAO_0001000>\nPREFIX nfdicore_publication: <http://purl.obolibrary.org/obo/IAO_0000311>\nPREFIX nfdicore_software:    <http://purl.obolibrary.org/obo/IAO_0000010>\nPREFIX has_part:             <http://purl.obolibrary.org/obo/BFO_0000051>\nPREFIX rdfs:                 <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?records ?recordsLabel_ ?filesInRecordLabel_ ?doi WHERE {\n\n  # Records are typed after their Zenodo resource type\n  VALUES ?recordType { nfdicore_dataset: nfdicore_publication: nfdicore_software: }\n\n  ?records a ?recordType ;\n           rdfs:label ?recordsLabel_ ;\n           has_part: ?containsInRecord .\n\n  ?containsInRecord rdfs:label ?filesInRecordLabel_ ;\n                    rdfs:seeAlso ?doi .\n}",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_dataset": "http://purl.obolibrary.org/obo/IAO_0001000",
+      "nfdicore_publication": "http://purl.obolibrary.org/obo/IAO_0000311",
+      "nfdicore_software": "http://purl.obolibrary.org/obo/IAO_0000010",
+      "has_part": "http://purl.obolibrary.org/obo/BFO_0000051",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label",
+      "rdfs:seeAlso"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?containsInRecord",
+      "?doi",
+      "?filesInRecordLabel_",
+      "?recordType",
+      "?records",
+      "?recordsLabel_"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?records ?recordsLabel_ ?filesInRecordLabel_ ?doi WHERE {\n \n VALUES ?recordType { nfdicore_dataset: nfdicore_publication: nfdicore_software: }\n ?records a ?recordType ;\n rdfs:TERM ?recordsLabel_ ;\n has_part: ?containsInRecord .\n ?containsInRecord rdfs:TERM ?filesInRecordLabel_ ;\n rdfs:TERM ?doi .\n}",
+    "embedding_text": "question: What are the submitted records in NFDI-MatWerk Zenodo community present in the MatWerk KG?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label, rdfs:seeAlso\nvariables: ?containsInRecord, ?doi, ?filesInRecordLabel_, ?recordType, ?records, ?recordsLabel_\nprefixes: has_part, nfdicore_dataset, nfdicore_publication, nfdicore_software, rdfs\nquery_skeleton: SELECT DISTINCT ?records ?recordsLabel_ ?filesInRecordLabel_ ?doi WHERE {\n \n VALUES ?recordType { nfdicore_dataset: nfdicore_publication: nfdicore_software: }\n ?records a ?recordType ;\n rdfs:TERM ?recordsLabel_ ;\n has_part: ?containsInRecord .\n ?containsInRecord rdfs:TERM ?filesInRecordLabel_ ;\n rdfs:TERM ?doi .\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 280
+  },
+  {
+    "id": "what_are_the_fair_digital_objects_present_in_the_mse-kg",
+    "question": "What are the Fair Digital Objects present in the MatWerk KG?",
+    "sparql": "PREFIX nfdicore_fdo:     <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001037>\nPREFIX part_of:          <http://purl.obolibrary.org/obo/BFO_0000050>\nPREFIX has_url:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX rdfs:             <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?FDOs ?FDOsLabel_ ?FDOsParentDataset ?FDOsURL WHERE {\n\n  ?FDOs a nfdicore_fdo: ;\n        rdfs:label ?FDOsLabel_ ;\n        part_of: ?FDOsParentDataset ;\n        has_url: ?FDOsURL .\n}",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_fdo": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001037",
+      "part_of": "http://purl.obolibrary.org/obo/BFO_0000050",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?FDOs",
+      "?FDOsLabel_",
+      "?FDOsParentDataset",
+      "?FDOsURL"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?FDOs ?FDOsLabel_ ?FDOsParentDataset ?FDOsURL WHERE {\n ?FDOs a nfdicore_fdo: ;\n rdfs:TERM ?FDOsLabel_ ;\n part_of: ?FDOsParentDataset ;\n has_url: ?FDOsURL .\n}",
+    "embedding_text": "question: What are the Fair Digital Objects present in the MatWerk KG?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?FDOs, ?FDOsLabel_, ?FDOsParentDataset, ?FDOsURL\nprefixes: has_url, nfdicore_fdo, part_of, rdfs\nquery_skeleton: SELECT DISTINCT ?FDOs ?FDOsLabel_ ?FDOsParentDataset ?FDOsURL WHERE {\n ?FDOs a nfdicore_fdo: ;\n rdfs:TERM ?FDOsLabel_ ;\n part_of: ?FDOsParentDataset ;\n has_url: ?FDOsURL .\n}",
+    "category": "general",
+    "hop_depth": 1,
+    "gold_rows": 5
+  },
+  {
+    "id": "what_are_the_softwares_present_in_the_mse-kg_what_are",
+    "question": "What are the softwares present in the MatWerk KG? What are the license, programming language, repository URL and publication of these softwares?",
+    "sparql": "PREFIX nfdicore_software:        <http://purl.obolibrary.org/obo/IAO_0000010>\nPREFIX nfdicore_title:           <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019>\nPREFIX has_license:             <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000142>\nPREFIX has_programming_language:<https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000187>\nPREFIX nfdicore_publication:    <http://purl.obolibrary.org/obo/IAO_0000311>\nPREFIX denoted_by:            <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX has_url:               <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX nfdicore_software_repository: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001210>\nPREFIX rdfs:                    <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT\n  ?software\n  ?softwareLabel_\n  ?licenseLabel\n  ?languageLabel\n  ?repositoryURL\n  ?publicationLabel\nWHERE {\n\n  ?software a nfdicore_software: .\n\n  # Each attribute sits in its own sub-select: written as five plain OPTIONALs the\n  # endpoint cost estimator rejects the query (estimated time over 400 s).\n\n  # Software label: via the title node\n  OPTIONAL { SELECT DISTINCT ?software ?softwareLabel_ WHERE {\n    ?software denoted_by: ?softwareLabelNode .\n    ?softwareLabelNode a nfdicore_title: ;\n                       rdfs:label ?softwareLabel_ .\n  } }\n\n  OPTIONAL { SELECT DISTINCT ?software ?licenseLabel WHERE {\n    ?software has_license: ?license .\n    ?license rdfs:label ?licenseLabel .\n  } }\n\n  OPTIONAL { SELECT DISTINCT ?software ?languageLabel WHERE {\n    ?software has_programming_language: ?language .\n    ?language rdfs:label ?languageLabel .\n  } }\n\n  OPTIONAL { SELECT DISTINCT ?software ?publicationLabel WHERE {\n    ?software denoted_by: ?publication .\n    ?publication a nfdicore_publication: ;\n                 rdfs:label ?publicationLabel .\n  } }\n\n  OPTIONAL { SELECT DISTINCT ?software ?repositoryURL WHERE {\n    ?software denoted_by: ?repositoryNode .\n    ?repositoryNode a nfdicore_software_repository: ;\n                    has_url: ?repositoryURL .\n  } }\n}",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_software": "http://purl.obolibrary.org/obo/IAO_0000010",
+      "nfdicore_title": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019",
+      "has_license": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000142",
+      "has_programming_language": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000187",
+      "nfdicore_publication": "http://purl.obolibrary.org/obo/IAO_0000311",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "nfdicore_software_repository": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001210",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?language",
+      "?languageLabel",
+      "?license",
+      "?licenseLabel",
+      "?publication",
+      "?publicationLabel",
+      "?repositoryNode",
+      "?repositoryURL",
+      "?software",
+      "?softwareLabelNode",
+      "?softwareLabel_"
+    ],
+    "query_skeleton": "SELECT DISTINCT\n ?software\n ?softwareLabel_\n ?licenseLabel\n ?languageLabel\n ?repositoryURL\n ?publicationLabel\nWHERE {\n ?software a nfdicore_software: .\n \n \n \n OPTIONAL { SELECT DISTINCT ?software ?softwareLabel_ WHERE {\n ?software denoted_by: ?softwareLabelNode .\n ?softwareLabelNode a nfdicore_title: ;\n rdfs:TERM ?softwareLabel_ .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?licenseLabel WHERE {\n ?software has_license: ?license .\n ?license rdfs:TERM ?licenseLabel .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?languageLabel WHERE {\n ?software has_programming_language: ?language .\n ?language rdfs:TERM ?languageLabel .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?publicationLabel WHERE {\n ?software denoted_by: ?publication .\n ?publication a nfdicore_publication: ;\n rdfs:TERM ?publicationLabel .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?repositoryURL WHERE {\n ?software denoted_by: ?repositoryNode .\n ?repositoryNode a nfdicore_software_repository: ;\n has_url: ?repositoryURL .\n } }\n}",
+    "embedding_text": "question: What are the softwares present in the MatWerk KG? What are the license, programming language, repository URL and publication of these softwares?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?language, ?languageLabel, ?license, ?licenseLabel, ?publication, ?publicationLabel, ?repositoryNode, ?repositoryURL, ?software, ?softwareLabelNode, ?softwareLabel_\nprefixes: denoted_by, has_license, has_programming_language, has_url, nfdicore_publication, nfdicore_software, nfdicore_software_repository, nfdicore_title, rdfs\nquery_skeleton: SELECT DISTINCT\n ?software\n ?softwareLabel_\n ?licenseLabel\n ?languageLabel\n ?repositoryURL\n ?publicationLabel\nWHERE {\n ?software a nfdicore_software: .\n \n \n \n OPTIONAL { SELECT DISTINCT ?software ?softwareLabel_ WHERE {\n ?software denoted_by: ?softwareLabelNode .\n ?softwareLabelNode a nfdicore_title: ;\n rdfs:TERM ?softwareLabel_ .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?licenseLabel WHERE {\n ?software has_license: ?license .\n ?license rdfs:TERM ?licenseLabel .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?languageLabel WHERE {\n ?software has_programming_language: ?language .\n ?language rdfs:TERM ?languageLabel .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?publicationLabel WHERE {\n ?software denoted_by: ?publication .\n ?publication a nfdicore_publication: ;\n rdfs:TERM ?publicationLabel .\n } }\n OPTIONAL { SELECT DISTINCT ?software ?repositoryURL WHERE {\n ?software denoted_by: ?repositoryNode .\n ?repositoryNode a nfdicore_software_repository: ;\n has_url: ?repositoryURL .\n } }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 268
+  },
+  {
+    "id": "what_are_the_services_present_in_the_mse-kg_what_are",
+    "question": "What are the services present in the MatWerk KG? What are the service URL, documentation URL and code URL of these services?",
+    "sparql": "PREFIX nfdicore_service:  <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000232>\nPREFIX is_subject_of:     <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000226>\nPREFIX denoted_by:        <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX written_name:      <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX has_url:           <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX rdfs:              <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?service ?serviceLabel_ ?serviceURL ?docURL ?codeURL WHERE {\n\n  ?service a nfdicore_service: .\n\n  OPTIONAL {\n    ?service denoted_by: ?serviceLabelNode .\n    ?serviceLabelNode a written_name: ;\n                      rdfs:label ?serviceLabel_ .\n  }\n\n  # Service link: the value node that carries a URL\n  OPTIONAL {\n    ?service is_subject_of: ?urlNode .\n    ?urlNode has_url: ?serviceURL .\n  }\n\n  # Documentation and source-code links are stored as bare IRIs\n  # (no value node, no label, no has_url); code links are the GitHub ones\n  OPTIONAL {\n    ?service is_subject_of: ?docURL .\n    FILTER(isIRI(?docURL) && !CONTAINS(STR(?docURL), \"github.com\"))\n    FILTER NOT EXISTS { ?docURL rdfs:label ?docLabel }\n  }\n\n  OPTIONAL {\n    ?service is_subject_of: ?codeURL .\n    FILTER(isIRI(?codeURL) && CONTAINS(STR(?codeURL), \"github.com\"))\n    FILTER NOT EXISTS { ?codeURL rdfs:label ?codeLabel }\n  }\n}\nORDER BY ?service\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_service": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000232",
+      "is_subject_of": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000226",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?codeLabel",
+      "?codeURL",
+      "?docLabel",
+      "?docURL",
+      "?service",
+      "?serviceLabelNode",
+      "?serviceLabel_",
+      "?serviceURL",
+      "?urlNode"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?service ?serviceLabel_ ?serviceURL ?docURL ?codeURL WHERE {\n ?service a nfdicore_service: .\n OPTIONAL {\n ?service denoted_by: ?serviceLabelNode .\n ?serviceLabelNode a written_name: ;\n rdfs:TERM ?serviceLabel_ .\n }\n \n OPTIONAL {\n ?service is_subject_of: ?urlNode .\n ?urlNode has_url: ?serviceURL .\n }\n \n \n OPTIONAL {\n ?service is_subject_of: ?docURL .\n FILTER(isIRI(?docURL) && !CONTAINS(STR(?docURL), \"STR\"))\n FILTER NOT EXISTS { ?docURL rdfs:TERM ?docLabel }\n }\n OPTIONAL {\n ?service is_subject_of: ?codeURL .\n FILTER(isIRI(?codeURL) && CONTAINS(STR(?codeURL), \"STR\"))\n FILTER NOT EXISTS { ?codeURL rdfs:TERM ?codeLabel }\n }\n}\nORDER BY ?service",
+    "embedding_text": "question: What are the services present in the MatWerk KG? What are the service URL, documentation URL and code URL of these services?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?codeLabel, ?codeURL, ?docLabel, ?docURL, ?service, ?serviceLabelNode, ?serviceLabel_, ?serviceURL, ?urlNode\nprefixes: denoted_by, has_url, is_subject_of, nfdicore_service, rdfs, written_name\nquery_skeleton: SELECT DISTINCT ?service ?serviceLabel_ ?serviceURL ?docURL ?codeURL WHERE {\n ?service a nfdicore_service: .\n OPTIONAL {\n ?service denoted_by: ?serviceLabelNode .\n ?serviceLabelNode a written_name: ;\n rdfs:TERM ?serviceLabel_ .\n }\n \n OPTIONAL {\n ?service is_subject_of: ?urlNode .\n ?urlNode has_url: ?serviceURL .\n }\n \n \n OPTIONAL {\n ?service is_subject_of: ?docURL .\n FILTER(isIRI(?docURL) && !CONTAINS(STR(?docURL), \"STR\"))\n FILTER NOT EXISTS { ?docURL rdfs:TERM ?docLabel }\n }\n OPTIONAL {\n ?service is_subject_of: ?codeURL .\n FILTER(isIRI(?codeURL) && CONTAINS(STR(?codeURL), \"STR\"))\n FILTER NOT EXISTS { ?codeURL rdfs:TERM ?codeLabel }\n }\n}\nORDER BY ?service",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 93
+  },
+  {
+    "id": "what_are_the_organizations_present_in_the_mse-kg_what_are",
+    "question": "What are the organizations present in the MatWerk KG? What are the acronym, city, rorID of these organizations?",
+    "sparql": "PREFIX organization: <http://purl.obolibrary.org/obo/OBI_0000245>\nPREFIX located_in:            <http://purl.obolibrary.org/obo/RO_0001025>\nPREFIX nfdicore_city:         <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000106>\nPREFIX has_external_identifier:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006>\nPREFIX ror_identifier:      <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001013>\nPREFIX has_url:             <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX has_acronym:             <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0010015>\nPREFIX rdfs:                  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?org ?label_en ?acronym ?city ?rorID WHERE {\n  ?org a organization: .\n  OPTIONAL { ?org rdfs:label ?label_en . }\n  OPTIONAL { ?org has_acronym: ?acronym . }\n  OPTIONAL {\n    ?org located_in: ?cityNode .\n    ?cityNode a nfdicore_city: ;\n              rdfs:label ?city .\n  }\n  OPTIONAL {\n    ?org has_external_identifier: ?idNode .\n    ?idNode a ror_identifier: ;\n            has_url: ?rorID .\n  }\n}",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "organization": "http://purl.obolibrary.org/obo/OBI_0000245",
+      "located_in": "http://purl.obolibrary.org/obo/RO_0001025",
+      "nfdicore_city": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000106",
+      "has_external_identifier": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+      "ror_identifier": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001013",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "has_acronym": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0010015",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?acronym",
+      "?city",
+      "?cityNode",
+      "?idNode",
+      "?label_en",
+      "?org",
+      "?rorID"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?org ?label_en ?acronym ?city ?rorID WHERE {\n ?org a organization: .\n OPTIONAL { ?org rdfs:TERM ?label_en . }\n OPTIONAL { ?org has_acronym: ?acronym . }\n OPTIONAL {\n ?org located_in: ?cityNode .\n ?cityNode a nfdicore_city: ;\n rdfs:TERM ?city .\n }\n OPTIONAL {\n ?org has_external_identifier: ?idNode .\n ?idNode a ror_identifier: ;\n has_url: ?rorID .\n }\n}",
+    "embedding_text": "question: What are the organizations present in the MatWerk KG? What are the acronym, city, rorID of these organizations?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?acronym, ?city, ?cityNode, ?idNode, ?label_en, ?org, ?rorID\nprefixes: has_acronym, has_external_identifier, has_url, located_in, nfdicore_city, organization, rdfs, ror_identifier\nquery_skeleton: SELECT DISTINCT ?org ?label_en ?acronym ?city ?rorID WHERE {\n ?org a organization: .\n OPTIONAL { ?org rdfs:TERM ?label_en . }\n OPTIONAL { ?org has_acronym: ?acronym . }\n OPTIONAL {\n ?org located_in: ?cityNode .\n ?cityNode a nfdicore_city: ;\n rdfs:TERM ?city .\n }\n OPTIONAL {\n ?org has_external_identifier: ?idNode .\n ?idNode a ror_identifier: ;\n has_url: ?rorID .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 145
+  },
+  {
+    "id": "what_are_the_people_present_in_the_mse-kg_what_are",
+    "question": "What are the people present in the MatWerk KG? What are the email addresses and ORCID IDs of these people?",
+    "sparql": "PREFIX nfdicore_person:  <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000004>\nPREFIX denoted_by:     <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX email_address:      <http://purl.obolibrary.org/obo/IAO_0000429>\nPREFIX has_external_identifier:   <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006>\nPREFIX orcid_identifier:   <http://purl.obolibrary.org/obo/IAO_0000708>\nPREFIX rdfs:             <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?person ?label ?email ?orcid WHERE {\n\n  ?person a nfdicore_person: .\n  OPTIONAL { ?person rdfs:label ?label . }\n\n  OPTIONAL {\n    ?person denoted_by: ?emailNode .\n    ?emailNode a email_address: ;\n               rdfs:label ?email .\n  }\n\n  OPTIONAL {\n    ?person has_external_identifier: ?orcid .\n    ?orcid a orcid_identifier: .\n  }\n}",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_person": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000004",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "email_address": "http://purl.obolibrary.org/obo/IAO_0000429",
+      "has_external_identifier": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+      "orcid_identifier": "http://purl.obolibrary.org/obo/IAO_0000708",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?email",
+      "?emailNode",
+      "?label",
+      "?orcid",
+      "?person"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?person ?label ?email ?orcid WHERE {\n ?person a nfdicore_person: .\n OPTIONAL { ?person rdfs:TERM ?label . }\n OPTIONAL {\n ?person denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n rdfs:TERM ?email .\n }\n OPTIONAL {\n ?person has_external_identifier: ?orcid .\n ?orcid a orcid_identifier: .\n }\n}",
+    "embedding_text": "question: What are the people present in the MatWerk KG? What are the email addresses and ORCID IDs of these people?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?email, ?emailNode, ?label, ?orcid, ?person\nprefixes: denoted_by, email_address, has_external_identifier, nfdicore_person, orcid_identifier, rdfs\nquery_skeleton: SELECT DISTINCT ?person ?label ?email ?orcid WHERE {\n ?person a nfdicore_person: .\n OPTIONAL { ?person rdfs:TERM ?label . }\n OPTIONAL {\n ?person denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n rdfs:TERM ?email .\n }\n OPTIONAL {\n ?person has_external_identifier: ?orcid .\n ?orcid a orcid_identifier: .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 70
+  },
+  {
+    "id": "what_are_the_events_present_in_the_mse-kg_what_are",
+    "question": "What are the events present in the MatWerk KG? What are the URL, associated organization and participating consortia of these events?",
+    "sparql": "PREFIX nfdicore_event:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000018>\nPREFIX denoted_by:            <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX nfdicore_title:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019>\nPREFIX nfdicore_website:      <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000223>\nPREFIX has_url:               <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX participant:           <http://purl.obolibrary.org/obo/RO_0000057>\nPREFIX organization:          <http://purl.obolibrary.org/obo/OBI_0000245>\nPREFIX nfdicore_consortium:   <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000006>\nPREFIX rdfs:                  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?event ?contributionLabel ?eventURL ?orgLabel ?consortiumLabel WHERE {\n\n  # academic event and its subclasses (conference, workshop, meeting, ...)\n  ?event a nfdicore_event: .\n\n  # Event contribution label\n  OPTIONAL {\n    ?event denoted_by: ?contributionLabelNode .\n    ?contributionLabelNode a nfdicore_title: ;\n                           rdfs:label ?contributionLabel .\n  }\n\n  # Link (URL / PID)\n  OPTIONAL {\n    ?event denoted_by: ?URL .\n    ?URL a nfdicore_website: ;\n         has_url: ?eventURL .\n  }\n\n  # Associated organization (consortia are organizations too, so exclude them here)\n  OPTIONAL {\n    ?event participant: ?org .\n    ?org a organization: ;\n         rdfs:label ?orgLabel .\n    FILTER NOT EXISTS { ?org a nfdicore_consortium: }\n  }\n\n  # Participating consortia\n  OPTIONAL {\n    ?event participant: ?consortium .\n    ?consortium a nfdicore_consortium: ;\n                rdfs:label ?consortiumLabel .\n  }\n}\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_event": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000018",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "nfdicore_title": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019",
+      "nfdicore_website": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000223",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "participant": "http://purl.obolibrary.org/obo/RO_0000057",
+      "organization": "http://purl.obolibrary.org/obo/OBI_0000245",
+      "nfdicore_consortium": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000006",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?URL",
+      "?consortium",
+      "?consortiumLabel",
+      "?contributionLabel",
+      "?contributionLabelNode",
+      "?event",
+      "?eventURL",
+      "?org",
+      "?orgLabel"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?event ?contributionLabel ?eventURL ?orgLabel ?consortiumLabel WHERE {\n \n ?event a nfdicore_event: .\n \n OPTIONAL {\n ?event denoted_by: ?contributionLabelNode .\n ?contributionLabelNode a nfdicore_title: ;\n rdfs:TERM ?contributionLabel .\n }\n \n OPTIONAL {\n ?event denoted_by: ?URL .\n ?URL a nfdicore_website: ;\n has_url: ?eventURL .\n }\n \n OPTIONAL {\n ?event participant: ?org .\n ?org a organization: ;\n rdfs:TERM ?orgLabel .\n FILTER NOT EXISTS { ?org a nfdicore_consortium: }\n }\n \n OPTIONAL {\n ?event participant: ?consortium .\n ?consortium a nfdicore_consortium: ;\n rdfs:TERM ?consortiumLabel .\n }\n}",
+    "embedding_text": "question: What are the events present in the MatWerk KG? What are the URL, associated organization and participating consortia of these events?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?URL, ?consortium, ?consortiumLabel, ?contributionLabel, ?contributionLabelNode, ?event, ?eventURL, ?org, ?orgLabel\nprefixes: denoted_by, has_url, nfdicore_consortium, nfdicore_event, nfdicore_title, nfdicore_website, organization, participant, rdfs\nquery_skeleton: SELECT DISTINCT ?event ?contributionLabel ?eventURL ?orgLabel ?consortiumLabel WHERE {\n \n ?event a nfdicore_event: .\n \n OPTIONAL {\n ?event denoted_by: ?contributionLabelNode .\n ?contributionLabelNode a nfdicore_title: ;\n rdfs:TERM ?contributionLabel .\n }\n \n OPTIONAL {\n ?event denoted_by: ?URL .\n ?URL a nfdicore_website: ;\n has_url: ?eventURL .\n }\n \n OPTIONAL {\n ?event participant: ?org .\n ?org a organization: ;\n rdfs:TERM ?orgLabel .\n FILTER NOT EXISTS { ?org a nfdicore_consortium: }\n }\n \n OPTIONAL {\n ?event participant: ?consortium .\n ?consortium a nfdicore_consortium: ;\n rdfs:TERM ?consortiumLabel .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 162
+  },
+  {
+    "id": "what_are_the_sparql_endpoints_in_the_mse-kg_that_are",
+    "question": "What are the SPARQL endpoints in the MatWerk KG that are about \"process\"?",
+    "sparql": "PREFIX nfdicore_dataset: <http://purl.obolibrary.org/obo/IAO_0001000>\nPREFIX denoted_by:     <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX has_url:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX bfo_process:      <http://purl.obolibrary.org/obo/BFO_0000015>\nPREFIX rdfs:             <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX void:             <http://rdfs.org/ns/void#>\nPREFIX xsd:              <http://www.w3.org/2001/XMLSchema#>\n\nSELECT DISTINCT ?dataset_name ?dataset ?sparql_endpoint ?term_class (xsd:integer(?n) AS ?instances)\nWHERE {\n  ?dataset a nfdicore_dataset: ;\n           denoted_by: ?epInd ;\n           void:classPartition ?cp ;\n           denoted_by: ?sparql_endpoint_node .\n\n  ?sparql_endpoint_node has_url: ?sparql_endpoint .\n\n  OPTIONAL {\n    ?dataset rdfs:label ?dataset_name .\n  }\n\n  ?cp void:class ?term_class ;\n      void:entities ?n .\n\n  VALUES ?term_class {\n    bfo_process:      # BFO process\n    # add more IRIs\n  }\n}\nORDER BY ?dataset ?term_class",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_dataset": "http://purl.obolibrary.org/obo/IAO_0001000",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "bfo_process": "http://purl.obolibrary.org/obo/BFO_0000015",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "void": "http://rdfs.org/ns/void#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label",
+      "void:class"
+    ],
+    "candidate_terms": [
+      "rdfs:label",
+      "void:class",
+      "void:classPartition",
+      "void:entities",
+      "xsd:integer"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?cp",
+      "?dataset",
+      "?dataset_name",
+      "?epInd",
+      "?instances",
+      "?n",
+      "?sparql_endpoint",
+      "?sparql_endpoint_node",
+      "?term_class"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?dataset_name ?dataset ?sparql_endpoint ?term_class (xsd:TERM(?n) AS ?instances)\nWHERE {\n ?dataset a nfdicore_dataset: ;\n denoted_by: ?epInd ;\n void:TERM ?cp ;\n denoted_by: ?sparql_endpoint_node .\n ?sparql_endpoint_node has_url: ?sparql_endpoint .\n OPTIONAL {\n ?dataset rdfs:TERM ?dataset_name .\n }\n ?cp void:TERM ?term_class ;\n void:TERM ?n .\n VALUES ?term_class {\n bfo_process: \n \n }\n}\nORDER BY ?dataset ?term_class",
+    "embedding_text": "question: What are the SPARQL endpoints in the MatWerk KG that are about \"process\"?\nclasses: none\nproperties: rdfs:label, void:class\nterms: rdfs:label, void:class, void:classPartition, void:entities, xsd:integer\nvariables: ?cp, ?dataset, ?dataset_name, ?epInd, ?instances, ?n, ?sparql_endpoint, ?sparql_endpoint_node, ?term_class\nprefixes: bfo_process, denoted_by, has_url, nfdicore_dataset, rdfs, void, xsd\nquery_skeleton: SELECT DISTINCT ?dataset_name ?dataset ?sparql_endpoint ?term_class (xsd:TERM(?n) AS ?instances)\nWHERE {\n ?dataset a nfdicore_dataset: ;\n denoted_by: ?epInd ;\n void:TERM ?cp ;\n denoted_by: ?sparql_endpoint_node .\n ?sparql_endpoint_node has_url: ?sparql_endpoint .\n OPTIONAL {\n ?dataset rdfs:TERM ?dataset_name .\n }\n ?cp void:TERM ?term_class ;\n void:TERM ?n .\n VALUES ?term_class {\n bfo_process: \n \n }\n}\nORDER BY ?dataset ?term_class",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 1
+  },
+  {
+    "id": "what_are_the_datasets_present_in_the_mse-kg_what_are",
+    "question": "What are the datasets present in the MatWerk KG? What are creators, creator's affiliations and link of these datasets?",
+    "sparql": "PREFIX nfdicore_dataset:            <http://purl.obolibrary.org/obo/IAO_0001000>\nPREFIX denoted_by:                <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX nfdicore_title:              <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019>\nPREFIX has_part:             <http://purl.obolibrary.org/obo/BFO_0000051>\nPREFIX nfdicore_creator_role:       <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001032>\nPREFIX nfdicore_institution_list:   <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001033>\nPREFIX has_url:                   <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX rdfs:                        <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?dataset ?title ?creatorLabel ?creatorAffiliationLabel ?link\nWHERE {\n  ?dataset a nfdicore_dataset: .\n\n  # Dataset title (SPARQL-endpoint datasets, Zenodo records and graph\n  # registry nodes have none, so it stays optional)\n  OPTIONAL {\n    ?dataset denoted_by: ?titleNode .\n    ?titleNode a nfdicore_title: ;\n               rdfs:label ?title .\n  }\n\n  # Creator\n  OPTIONAL {\n    ?dataset has_part: ?creator .\n    ?creator a nfdicore_creator_role: ;\n             rdfs:label ?creatorLabel .\n  }\n\n  # Creator affiliation\n  OPTIONAL {\n    ?dataset has_part: ?creatorAffiliation .\n    ?creatorAffiliation a nfdicore_institution_list: ;\n                        rdfs:label ?creatorAffiliationLabel .\n  }\n\n  # Link (URL or PID)\n  OPTIONAL {\n    ?dataset denoted_by: ?linkNode .\n    ?linkNode has_url: ?link .\n  }\n}",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_dataset": "http://purl.obolibrary.org/obo/IAO_0001000",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "nfdicore_title": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019",
+      "has_part": "http://purl.obolibrary.org/obo/BFO_0000051",
+      "nfdicore_creator_role": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001032",
+      "nfdicore_institution_list": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001033",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?creator",
+      "?creatorAffiliation",
+      "?creatorAffiliationLabel",
+      "?creatorLabel",
+      "?dataset",
+      "?link",
+      "?linkNode",
+      "?title",
+      "?titleNode"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?dataset ?title ?creatorLabel ?creatorAffiliationLabel ?link\nWHERE {\n ?dataset a nfdicore_dataset: .\n \n \n OPTIONAL {\n ?dataset denoted_by: ?titleNode .\n ?titleNode a nfdicore_title: ;\n rdfs:TERM ?title .\n }\n \n OPTIONAL {\n ?dataset has_part: ?creator .\n ?creator a nfdicore_creator_role: ;\n rdfs:TERM ?creatorLabel .\n }\n \n OPTIONAL {\n ?dataset has_part: ?creatorAffiliation .\n ?creatorAffiliation a nfdicore_institution_list: ;\n rdfs:TERM ?creatorAffiliationLabel .\n }\n \n OPTIONAL {\n ?dataset denoted_by: ?linkNode .\n ?linkNode has_url: ?link .\n }\n}",
+    "embedding_text": "question: What are the datasets present in the MatWerk KG? What are creators, creator's affiliations and link of these datasets?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?creator, ?creatorAffiliation, ?creatorAffiliationLabel, ?creatorLabel, ?dataset, ?link, ?linkNode, ?title, ?titleNode\nprefixes: denoted_by, has_part, has_url, nfdicore_creator_role, nfdicore_dataset, nfdicore_institution_list, nfdicore_title, rdfs\nquery_skeleton: SELECT DISTINCT ?dataset ?title ?creatorLabel ?creatorAffiliationLabel ?link\nWHERE {\n ?dataset a nfdicore_dataset: .\n \n \n OPTIONAL {\n ?dataset denoted_by: ?titleNode .\n ?titleNode a nfdicore_title: ;\n rdfs:TERM ?title .\n }\n \n OPTIONAL {\n ?dataset has_part: ?creator .\n ?creator a nfdicore_creator_role: ;\n rdfs:TERM ?creatorLabel .\n }\n \n OPTIONAL {\n ?dataset has_part: ?creatorAffiliation .\n ?creatorAffiliation a nfdicore_institution_list: ;\n rdfs:TERM ?creatorAffiliationLabel .\n }\n \n OPTIONAL {\n ?dataset denoted_by: ?linkNode .\n ?linkNode has_url: ?link .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 83
+  },
+  {
+    "id": "what_are_the_data_portals_present_in_the_mse-kg_what",
+    "question": "What are the data portals present in the MatWerk KG? What are the links, repositories and contactpoint names or email addresses of these data portals?",
+    "sparql": "PREFIX nfdicore_dataportal:  <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000123>\nPREFIX nfdicore_repository_hosting_data_portal: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001202>\nPREFIX nfdicore_software_repository: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001210>\nPREFIX nfdicore_contacting_process: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000111>\nPREFIX nfdicore_contact_point: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001005>\nPREFIX denoted_by:         <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX nfdicore_title:       <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019>\nPREFIX has_value:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007>\nPREFIX has_url:            <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX participates_in:      <http://purl.obolibrary.org/obo/RO_0000056>\nPREFIX participant:          <http://purl.obolibrary.org/obo/RO_0000057>\nPREFIX has_role:             <http://purl.obolibrary.org/obo/BFO_0000055>\nPREFIX written_name:        <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX email_address:        <http://purl.obolibrary.org/obo/IAO_0000429>\nPREFIX rdfs:                 <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?portal ?name ?link ?repository ?contactpointName ?Email\nWHERE {\n  {\n    SELECT DISTINCT ?portal ?name ?link ?repository WHERE {\n      ?portal a nfdicore_dataportal: .\n      # the 62 rows of the data portal tab: repository / software-repository URL nodes\n      # are subclasses of data portal and only inferred members\n      FILTER NOT EXISTS { ?portal a nfdicore_repository_hosting_data_portal: }\n      FILTER NOT EXISTS { ?portal a nfdicore_software_repository: }\n\n      OPTIONAL {\n        ?portal denoted_by: ?nameNode .\n        ?nameNode a nfdicore_title: ;\n                  rdfs:label ?name .\n      }\n      # Link (URL/PID) is a literal on the portal itself\n      OPTIONAL { ?portal has_url: ?link . }\n      # Link to repository\n      OPTIONAL {\n        ?portal denoted_by: ?repositoryNode .\n        ?repositoryNode a nfdicore_repository_hosting_data_portal: ;\n                        has_url: ?repository .\n      }\n    }\n  }\n\n  # Participates in contacting process: the contact point agent carries the name,\n  # the contact point role realized in the process is denoted by the e-mail\n  OPTIONAL {\n    SELECT DISTINCT ?portal ?contactpointName ?Email WHERE {\n      ?portal participates_in: ?contactingProcess .\n      ?contactingProcess a nfdicore_contacting_process: .\n      OPTIONAL {\n        ?contactingProcess participant: ?contactpoint .\n        ?contactpoint a nfdicore_contact_point: ;\n                      denoted_by: ?contactpointNode .\n        ?contactpointNode a written_name: ;\n                          has_value: ?contactpointName .\n      }\n      OPTIONAL {\n        ?contactingProcess has_role: ?contactpointRole .\n        ?contactpointRole denoted_by: ?emailNode .\n        ?emailNode a email_address: ;\n                   has_value: ?Email .\n      }\n    }\n  }\n}\n# not truncating (86 rows): without a LIMIT Virtuoso's cost estimator rejects the query\nLIMIT 999\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_dataportal": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000123",
+      "nfdicore_repository_hosting_data_portal": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001202",
+      "nfdicore_software_repository": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001210",
+      "nfdicore_contacting_process": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000111",
+      "nfdicore_contact_point": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001005",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "nfdicore_title": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019",
+      "has_value": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "participates_in": "http://purl.obolibrary.org/obo/RO_0000056",
+      "participant": "http://purl.obolibrary.org/obo/RO_0000057",
+      "has_role": "http://purl.obolibrary.org/obo/BFO_0000055",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "email_address": "http://purl.obolibrary.org/obo/IAO_0000429",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?Email",
+      "?contactingProcess",
+      "?contactpoint",
+      "?contactpointName",
+      "?contactpointNode",
+      "?contactpointRole",
+      "?emailNode",
+      "?link",
+      "?name",
+      "?nameNode",
+      "?portal",
+      "?repository",
+      "?repositoryNode"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?portal ?name ?link ?repository ?contactpointName ?Email\nWHERE {\n {\n SELECT DISTINCT ?portal ?name ?link ?repository WHERE {\n ?portal a nfdicore_dataportal: .\n \n \n FILTER NOT EXISTS { ?portal a nfdicore_repository_hosting_data_portal: }\n FILTER NOT EXISTS { ?portal a nfdicore_software_repository: }\n OPTIONAL {\n ?portal denoted_by: ?nameNode .\n ?nameNode a nfdicore_title: ;\n rdfs:TERM ?name .\n }\n \n OPTIONAL { ?portal has_url: ?link . }\n \n OPTIONAL {\n ?portal denoted_by: ?repositoryNode .\n ?repositoryNode a nfdicore_repository_hosting_data_portal: ;\n has_url: ?repository .\n }\n }\n }\n \n \n OPTIONAL {\n SELECT DISTINCT ?portal ?contactpointName ?Email WHERE {\n ?portal participates_in: ?contactingProcess .\n ?contactingProcess a nfdicore_contacting_process: .\n OPTIONAL {\n ?contactingProcess participant: ?contactpoint .\n ?contactpoint a nfdicore_contact_point: ;\n denoted_by: ?contactpointNode .\n ?contactpointNode a written_name: ;\n has_value: ?contactpointName .\n }\n OPTIONAL {\n ?contactingProcess has_role: ?contactpointRole .\n ?contactpointRole denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n has_value: ?Email .\n }\n }\n }\n}\nLIMIT 999",
+    "embedding_text": "question: What are the data portals present in the MatWerk KG? What are the links, repositories and contactpoint names or email addresses of these data portals?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?Email, ?contactingProcess, ?contactpoint, ?contactpointName, ?contactpointNode, ?contactpointRole, ?emailNode, ?link, ?name, ?nameNode, ?portal, ?repository, ?repositoryNode\nprefixes: denoted_by, email_address, has_role, has_url, has_value, nfdicore_contact_point, nfdicore_contacting_process, nfdicore_dataportal, nfdicore_repository_hosting_data_portal, nfdicore_software_repository, nfdicore_title, participant, participates_in, rdfs, written_name\nquery_skeleton: SELECT DISTINCT ?portal ?name ?link ?repository ?contactpointName ?Email\nWHERE {\n {\n SELECT DISTINCT ?portal ?name ?link ?repository WHERE {\n ?portal a nfdicore_dataportal: .\n \n \n FILTER NOT EXISTS { ?portal a nfdicore_repository_hosting_data_portal: }\n FILTER NOT EXISTS { ?portal a nfdicore_software_repository: }\n OPTIONAL {\n ?portal denoted_by: ?nameNode .\n ?nameNode a nfdicore_title: ;\n rdfs:TERM ?name .\n }\n \n OPTIONAL { ?portal has_url: ?link . }\n \n OPTIONAL {\n ?portal denoted_by: ?repositoryNode .\n ?repositoryNode a nfdicore_repository_hosting_data_portal: ;\n has_url: ?repository .\n }\n }\n }\n \n \n OPTIONAL {\n SELECT DISTINCT ?portal ?contactpointName ?Email WHERE {\n ?portal participates_in: ?contactingProcess .\n ?contactingProcess a nfdicore_contacting_process: .\n OPTIONAL {\n ?contactingProcess participant: ?contactpoint .\n ?contactpoint a nfdicore_contact_point: ;\n denoted_by: ?contactpointNode .\n ?contactpointNode a written_name: ;\n has_value: ?contactpointName .\n }\n OPTIONAL {\n ?contactingProcess has_role: ?contactpointRole .\n ?contactpointRole denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n has_value: ?Email .\n }\n }\n }\n}\nLIMIT 999",
+    "category": "general",
+    "hop_depth": 4,
+    "gold_rows": 86
+  },
+  {
+    "id": "what_are_the_instruments_present_in_the_mse-kg_what_are",
+    "question": "What are the instruments present in the MatWerk KG? What are the contactpoint names or email addresses or websites of these instruments?",
+    "sparql": "PREFIX pmd_instrument:    <https://w3id.org/pmd/co/PMD_0000602>\nPREFIX denoted_by:      <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX has_value:     <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007>\nPREFIX participates_in:   <http://purl.obolibrary.org/obo/RO_0000056>\nPREFIX participant:       <http://purl.obolibrary.org/obo/RO_0000057>\nPREFIX has_role:          <http://purl.obolibrary.org/obo/BFO_0000055>\nPREFIX written_name:     <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX email_address:     <http://purl.obolibrary.org/obo/IAO_0000429>\nPREFIX nfdicore_website:      <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000223>\nPREFIX nfdicore_contacting_process: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000111>\nPREFIX nfdicore_contact_point: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001005>\nPREFIX has_url:         <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX rdfs:              <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?instrument ?name ?contactpointName ?Email ?Website\nWHERE {\n  {\n    SELECT DISTINCT ?instrument ?name WHERE {\n      ?instrument a pmd_instrument: .\n      # instrument name; the other denoted-by nodes are description, model and serial number\n      OPTIONAL {\n        ?instrument denoted_by: ?instrumentNode .\n        ?instrumentNode a written_name: ;\n                        rdfs:label ?name .\n      }\n    }\n  }\n\n  # contacting process only (instruments also participate in their manufacturing process)\n  OPTIONAL {\n    SELECT DISTINCT ?instrument ?contactpointName ?Email ?Website WHERE {\n      ?instrument participates_in: ?contactingProcess .\n      ?contactingProcess a nfdicore_contacting_process: .\n      OPTIONAL {\n        ?contactingProcess participant: ?contactpoint .\n        ?contactpoint a nfdicore_contact_point: ;\n                      denoted_by: ?contactpointNode .\n        ?contactpointNode a written_name: ;\n                          has_value: ?contactpointName .\n      }\n      OPTIONAL {\n        ?contactingProcess has_role: ?contactpointRole .\n        ?contactpointRole denoted_by: ?emailNode .\n        ?emailNode a email_address: ;\n                   has_value: ?Email .\n      }\n      OPTIONAL {\n        ?contactingProcess has_role: ?contactpointRole2 .\n        ?contactpointRole2 denoted_by: ?websiteNode .\n        ?websiteNode a nfdicore_website: ;\n                     has_url: ?Website .\n      }\n    }\n  }\n}\n# not truncating (17 rows): without a LIMIT Virtuoso's cost estimator rejects the query\nLIMIT 999\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "pmd_instrument": "https://w3id.org/pmd/co/PMD_0000602",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "has_value": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007",
+      "participates_in": "http://purl.obolibrary.org/obo/RO_0000056",
+      "participant": "http://purl.obolibrary.org/obo/RO_0000057",
+      "has_role": "http://purl.obolibrary.org/obo/BFO_0000055",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "email_address": "http://purl.obolibrary.org/obo/IAO_0000429",
+      "nfdicore_website": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000223",
+      "nfdicore_contacting_process": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000111",
+      "nfdicore_contact_point": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001005",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?Email",
+      "?Website",
+      "?contactingProcess",
+      "?contactpoint",
+      "?contactpointName",
+      "?contactpointNode",
+      "?contactpointRole",
+      "?contactpointRole2",
+      "?emailNode",
+      "?instrument",
+      "?instrumentNode",
+      "?name",
+      "?websiteNode"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?instrument ?name ?contactpointName ?Email ?Website\nWHERE {\n {\n SELECT DISTINCT ?instrument ?name WHERE {\n ?instrument a pmd_instrument: .\n \n OPTIONAL {\n ?instrument denoted_by: ?instrumentNode .\n ?instrumentNode a written_name: ;\n rdfs:TERM ?name .\n }\n }\n }\n \n OPTIONAL {\n SELECT DISTINCT ?instrument ?contactpointName ?Email ?Website WHERE {\n ?instrument participates_in: ?contactingProcess .\n ?contactingProcess a nfdicore_contacting_process: .\n OPTIONAL {\n ?contactingProcess participant: ?contactpoint .\n ?contactpoint a nfdicore_contact_point: ;\n denoted_by: ?contactpointNode .\n ?contactpointNode a written_name: ;\n has_value: ?contactpointName .\n }\n OPTIONAL {\n ?contactingProcess has_role: ?contactpointRole .\n ?contactpointRole denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n has_value: ?Email .\n }\n OPTIONAL {\n ?contactingProcess has_role: ?contactpointRole2 .\n ?contactpointRole2 denoted_by: ?websiteNode .\n ?websiteNode a nfdicore_website: ;\n has_url: ?Website .\n }\n }\n }\n}\nLIMIT 999",
+    "embedding_text": "question: What are the instruments present in the MatWerk KG? What are the contactpoint names or email addresses or websites of these instruments?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?Email, ?Website, ?contactingProcess, ?contactpoint, ?contactpointName, ?contactpointNode, ?contactpointRole, ?contactpointRole2, ?emailNode, ?instrument, ?instrumentNode, ?name, ?websiteNode\nprefixes: denoted_by, email_address, has_role, has_url, has_value, nfdicore_contact_point, nfdicore_contacting_process, nfdicore_website, participant, participates_in, pmd_instrument, rdfs, written_name\nquery_skeleton: SELECT DISTINCT ?instrument ?name ?contactpointName ?Email ?Website\nWHERE {\n {\n SELECT DISTINCT ?instrument ?name WHERE {\n ?instrument a pmd_instrument: .\n \n OPTIONAL {\n ?instrument denoted_by: ?instrumentNode .\n ?instrumentNode a written_name: ;\n rdfs:TERM ?name .\n }\n }\n }\n \n OPTIONAL {\n SELECT DISTINCT ?instrument ?contactpointName ?Email ?Website WHERE {\n ?instrument participates_in: ?contactingProcess .\n ?contactingProcess a nfdicore_contacting_process: .\n OPTIONAL {\n ?contactingProcess participant: ?contactpoint .\n ?contactpoint a nfdicore_contact_point: ;\n denoted_by: ?contactpointNode .\n ?contactpointNode a written_name: ;\n has_value: ?contactpointName .\n }\n OPTIONAL {\n ?contactingProcess has_role: ?contactpointRole .\n ?contactpointRole denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n has_value: ?Email .\n }\n OPTIONAL {\n ?contactingProcess has_role: ?contactpointRole2 .\n ?contactpointRole2 denoted_by: ?websiteNode .\n ?websiteNode a nfdicore_website: ;\n has_url: ?Website .\n }\n }\n }\n}\nLIMIT 999",
+    "category": "general",
+    "hop_depth": 4,
+    "gold_rows": 17
+  },
+  {
+    "id": "what_are_the_large_scale_facilities_present_in_the_mse-kg",
+    "question": "What are the large scale facilities present in the MatWerk KG? What are the acronyms, organization or email or website of providers of these large scale facilities?",
+    "sparql": "PREFIX nfdicore_large_scale_facility:          <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001206>\nPREFIX denoted_by:          <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX written_name:        <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX abbreviation_textual_entity:         <http://purl.obolibrary.org/obo/IAO_0000605>\nPREFIX is_output_of:    <http://purl.obolibrary.org/obo/RO_0002353>\nPREFIX participant:           <http://purl.obolibrary.org/obo/RO_0000057>\nPREFIX has_role:              <http://purl.obolibrary.org/obo/BFO_0000055>\nPREFIX organization: <http://purl.obolibrary.org/obo/OBI_0000245>\nPREFIX nfdicore_providerrole: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000230>\nPREFIX email_address:         <http://purl.obolibrary.org/obo/IAO_0000429>\nPREFIX has_value:         <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007>\nPREFIX nfdicore_website:          <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000223>\nPREFIX has_url:             <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX rdfs:                  <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?facility ?name ?acronym ?orgLabel ?Email ?Website\nWHERE {\n  {\n    SELECT DISTINCT ?facility ?name ?acronym WHERE {\n      ?facility a nfdicore_large_scale_facility: .\n      OPTIONAL {\n        ?facility denoted_by: ?facilityNode .\n        ?facilityNode a written_name: ;\n                      rdfs:label ?name .\n      }\n      OPTIONAL {\n        ?facility denoted_by: ?acr .\n        ?acr a abbreviation_textual_entity: ;\n             rdfs:label ?acronym .\n      }\n    }\n  }\n  # provider: organization taking part in the facility's service-provision process,\n  # and the email / website denoting the provider role realized in it\n  OPTIONAL {\n    SELECT DISTINCT ?facility ?orgLabel ?Email ?Website WHERE {\n      ?facility is_output_of: ?outputProcess .\n      OPTIONAL {\n        ?outputProcess participant: ?org .\n        ?org a organization: ;\n             rdfs:label ?orgLabel .\n      }\n      OPTIONAL {\n        ?outputProcess has_role: ?Role .\n        ?Role a nfdicore_providerrole: .\n        OPTIONAL {\n          ?Role denoted_by: ?emailNode .\n          ?emailNode a email_address: ;\n                     has_value: ?Email .\n        }\n        OPTIONAL {\n          ?Role denoted_by: ?websiteNode .\n          ?websiteNode a nfdicore_website: ;\n                       has_url: ?Website .\n        }\n      }\n    }\n  }\n}\n# not truncating (8 rows): without a LIMIT Virtuoso's cost estimator rejects the query\nLIMIT 999\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_large_scale_facility": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001206",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "abbreviation_textual_entity": "http://purl.obolibrary.org/obo/IAO_0000605",
+      "is_output_of": "http://purl.obolibrary.org/obo/RO_0002353",
+      "participant": "http://purl.obolibrary.org/obo/RO_0000057",
+      "has_role": "http://purl.obolibrary.org/obo/BFO_0000055",
+      "organization": "http://purl.obolibrary.org/obo/OBI_0000245",
+      "nfdicore_providerrole": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000230",
+      "email_address": "http://purl.obolibrary.org/obo/IAO_0000429",
+      "has_value": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007",
+      "nfdicore_website": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000223",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?Email",
+      "?Role",
+      "?Website",
+      "?acr",
+      "?acronym",
+      "?emailNode",
+      "?facility",
+      "?facilityNode",
+      "?name",
+      "?org",
+      "?orgLabel",
+      "?outputProcess",
+      "?websiteNode"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?facility ?name ?acronym ?orgLabel ?Email ?Website\nWHERE {\n {\n SELECT DISTINCT ?facility ?name ?acronym WHERE {\n ?facility a nfdicore_large_scale_facility: .\n OPTIONAL {\n ?facility denoted_by: ?facilityNode .\n ?facilityNode a written_name: ;\n rdfs:TERM ?name .\n }\n OPTIONAL {\n ?facility denoted_by: ?acr .\n ?acr a abbreviation_textual_entity: ;\n rdfs:TERM ?acronym .\n }\n }\n }\n \n \n OPTIONAL {\n SELECT DISTINCT ?facility ?orgLabel ?Email ?Website WHERE {\n ?facility is_output_of: ?outputProcess .\n OPTIONAL {\n ?outputProcess participant: ?org .\n ?org a organization: ;\n rdfs:TERM ?orgLabel .\n }\n OPTIONAL {\n ?outputProcess has_role: ?Role .\n ?Role a nfdicore_providerrole: .\n OPTIONAL {\n ?Role denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n has_value: ?Email .\n }\n OPTIONAL {\n ?Role denoted_by: ?websiteNode .\n ?websiteNode a nfdicore_website: ;\n has_url: ?Website .\n }\n }\n }\n }\n}\nLIMIT 999",
+    "embedding_text": "question: What are the large scale facilities present in the MatWerk KG? What are the acronyms, organization or email or website of providers of these large scale facilities?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?Email, ?Role, ?Website, ?acr, ?acronym, ?emailNode, ?facility, ?facilityNode, ?name, ?org, ?orgLabel, ?outputProcess, ?websiteNode\nprefixes: abbreviation_textual_entity, denoted_by, email_address, has_role, has_url, has_value, is_output_of, nfdicore_large_scale_facility, nfdicore_providerrole, nfdicore_website, organization, participant, rdfs, written_name\nquery_skeleton: SELECT DISTINCT ?facility ?name ?acronym ?orgLabel ?Email ?Website\nWHERE {\n {\n SELECT DISTINCT ?facility ?name ?acronym WHERE {\n ?facility a nfdicore_large_scale_facility: .\n OPTIONAL {\n ?facility denoted_by: ?facilityNode .\n ?facilityNode a written_name: ;\n rdfs:TERM ?name .\n }\n OPTIONAL {\n ?facility denoted_by: ?acr .\n ?acr a abbreviation_textual_entity: ;\n rdfs:TERM ?acronym .\n }\n }\n }\n \n \n OPTIONAL {\n SELECT DISTINCT ?facility ?orgLabel ?Email ?Website WHERE {\n ?facility is_output_of: ?outputProcess .\n OPTIONAL {\n ?outputProcess participant: ?org .\n ?org a organization: ;\n rdfs:TERM ?orgLabel .\n }\n OPTIONAL {\n ?outputProcess has_role: ?Role .\n ?Role a nfdicore_providerrole: .\n OPTIONAL {\n ?Role denoted_by: ?emailNode .\n ?emailNode a email_address: ;\n has_value: ?Email .\n }\n OPTIONAL {\n ?Role denoted_by: ?websiteNode .\n ?websiteNode a nfdicore_website: ;\n has_url: ?Website .\n }\n }\n }\n }\n}\nLIMIT 999",
+    "category": "general",
+    "hop_depth": 4,
+    "gold_rows": 8
+  },
+  {
+    "id": "what_are_the_present_metadata_in_the_mse-kg_what_are",
+    "question": "What are the present metadata in the MatWerk KG? What are the names and repository links of these metadata?",
+    "sparql": "PREFIX nfdicore_metadata_specification: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001054>\nPREFIX denoted_by:      <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX written_name:        <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX nfdicore_source_code_repository: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000030>\nPREFIX has_url:         <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX rdfs:              <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?metadata ?name ?repoLink\nWHERE {\n  # the 20 rows of the metadata tab are still typed with this (deprecated) class\n  ?metadata a nfdicore_metadata_specification: .\n\n  OPTIONAL {\n    ?metadata denoted_by: ?metadataNode .\n    ?metadataNode a written_name: ;\n                  rdfs:label ?name .\n  }\n\n  # repository link only (documentation links are separate 'document' nodes)\n  OPTIONAL {\n    ?metadata denoted_by: ?Link .\n    ?Link a nfdicore_source_code_repository: ;\n          has_url: ?repoLink .\n  }\n}\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_metadata_specification": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001054",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "nfdicore_source_code_repository": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000030",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?Link",
+      "?metadata",
+      "?metadataNode",
+      "?name",
+      "?repoLink"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?metadata ?name ?repoLink\nWHERE {\n \n ?metadata a nfdicore_metadata_specification: .\n OPTIONAL {\n ?metadata denoted_by: ?metadataNode .\n ?metadataNode a written_name: ;\n rdfs:TERM ?name .\n }\n \n OPTIONAL {\n ?metadata denoted_by: ?Link .\n ?Link a nfdicore_source_code_repository: ;\n has_url: ?repoLink .\n }\n}",
+    "embedding_text": "question: What are the present metadata in the MatWerk KG? What are the names and repository links of these metadata?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?Link, ?metadata, ?metadataNode, ?name, ?repoLink\nprefixes: denoted_by, has_url, nfdicore_metadata_specification, nfdicore_source_code_repository, rdfs, written_name\nquery_skeleton: SELECT DISTINCT ?metadata ?name ?repoLink\nWHERE {\n \n ?metadata a nfdicore_metadata_specification: .\n OPTIONAL {\n ?metadata denoted_by: ?metadataNode .\n ?metadataNode a written_name: ;\n rdfs:TERM ?name .\n }\n \n OPTIONAL {\n ?metadata denoted_by: ?Link .\n ?Link a nfdicore_source_code_repository: ;\n has_url: ?repoLink .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 20
+  },
+  {
+    "id": "what_are_the_ontologies_present_in_the_mse-kg_what_are",
+    "question": "What are the ontologies present in the MatWerk KG? What are the name and links of these ontologies?",
+    "sparql": "PREFIX nfdicore_ontology: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000023>\nPREFIX denoted_by:       <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX written_name:    <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX has_value:     <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007>\nPREFIX nfdicore_source_code_repository:     <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000030>\nPREFIX has_url:         <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\n\nSELECT DISTINCT ?ontology ?ontoname ?repoLink\nWHERE {\n  ?ontology a nfdicore_ontology: .\n\n  OPTIONAL {\n    ?ontology denoted_by: ?ontologyTitle .\n    ?ontologyTitle a written_name: ;\n                   has_value: ?ontoname .\n  }\n\n  OPTIONAL {\n    ?ontology denoted_by: ?ontologyRepo .\n    ?ontologyRepo a nfdicore_source_code_repository: ;\n                  has_url: ?repoLink .\n  }\n}\nLIMIT 999\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_ontology": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000023",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "has_value": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007",
+      "nfdicore_source_code_repository": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000030",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [],
+    "candidate_iris": [],
+    "variables": [
+      "?ontology",
+      "?ontologyRepo",
+      "?ontologyTitle",
+      "?ontoname",
+      "?repoLink"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?ontology ?ontoname ?repoLink\nWHERE {\n ?ontology a nfdicore_ontology: .\n OPTIONAL {\n ?ontology denoted_by: ?ontologyTitle .\n ?ontologyTitle a written_name: ;\n has_value: ?ontoname .\n }\n OPTIONAL {\n ?ontology denoted_by: ?ontologyRepo .\n ?ontologyRepo a nfdicore_source_code_repository: ;\n has_url: ?repoLink .\n }\n}\nLIMIT 999",
+    "embedding_text": "question: What are the ontologies present in the MatWerk KG? What are the name and links of these ontologies?\nclasses: none\nproperties: none\nterms: none\nvariables: ?ontology, ?ontologyRepo, ?ontologyTitle, ?ontoname, ?repoLink\nprefixes: denoted_by, has_url, has_value, nfdicore_ontology, nfdicore_source_code_repository, written_name\nquery_skeleton: SELECT DISTINCT ?ontology ?ontoname ?repoLink\nWHERE {\n ?ontology a nfdicore_ontology: .\n OPTIONAL {\n ?ontology denoted_by: ?ontologyTitle .\n ?ontologyTitle a written_name: ;\n has_value: ?ontoname .\n }\n OPTIONAL {\n ?ontology denoted_by: ?ontologyRepo .\n ?ontologyRepo a nfdicore_source_code_repository: ;\n has_url: ?repoLink .\n }\n}\nLIMIT 999",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 214
+  },
+  {
+    "id": "what_are_the_international_collaborations_present_in_the_mse-kg_what",
+    "question": "What are the international collaborations present in the MatWerk KG? What are the names of these international collaborations?",
+    "sparql": "PREFIX mwo_collaboration: <http://purls.helmholtz-metadaten.de/mwo/MWO_0001003>\nPREFIX denoted_by:                   <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX nfdicore_title:                 <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019>\nPREFIX has_value:                      <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007>\nPREFIX rdfs:                           <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?int_collaboration ?name\nWHERE {\n  # collaboration and its subclasses (strategic collaboration, joint efforting, networking, ...)\n  ?int_collaboration a mwo_collaboration: .\n\n  # the title value; the title node's rdfs:label is a generated key of the form 'title \"...\"'\n  OPTIONAL {\n    ?int_collaboration denoted_by: ?nameNode .\n    ?nameNode a nfdicore_title: ;\n              has_value: ?name .\n  }\n}\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "mwo_collaboration": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001003",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "nfdicore_title": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001019",
+      "has_value": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [],
+    "candidate_iris": [],
+    "variables": [
+      "?int_collaboration",
+      "?name",
+      "?nameNode"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?int_collaboration ?name\nWHERE {\n \n ?int_collaboration a mwo_collaboration: .\n \n OPTIONAL {\n ?int_collaboration denoted_by: ?nameNode .\n ?nameNode a nfdicore_title: ;\n has_value: ?name .\n }\n}",
+    "embedding_text": "question: What are the international collaborations present in the MatWerk KG? What are the names of these international collaborations?\nclasses: none\nproperties: none\nterms: none\nvariables: ?int_collaboration, ?name, ?nameNode\nprefixes: denoted_by, has_value, mwo_collaboration, nfdicore_title, rdfs\nquery_skeleton: SELECT DISTINCT ?int_collaboration ?name\nWHERE {\n \n ?int_collaboration a mwo_collaboration: .\n \n OPTIONAL {\n ?int_collaboration denoted_by: ?nameNode .\n ?nameNode a nfdicore_title: ;\n has_value: ?name .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 46
+  },
+  {
+    "id": "what_are_the_publications_present_in_the_mse-kg_what_are",
+    "question": "What are the publications present in the MatWerk KG? What are the DOI, authors and authors affiliations of these publications?",
+    "sparql": "PREFIX nfdicore_publication:       <http://purl.obolibrary.org/obo/IAO_0000311>\nPREFIX has_external_identifier:             <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006>\nPREFIX has_url:                  <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX has_part:            <http://purl.obolibrary.org/obo/BFO_0000051>\nPREFIX nfdicore_author_list:       <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001030>\nPREFIX nfdicore_institution_list:  <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001033>\nPREFIX rdfs:                       <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?publications ?name ?DOI ?authorsLabel ?authorsAffiliationLabel\nWHERE {\n  ?publications a nfdicore_publication: .\n\n  OPTIONAL { ?publications rdfs:label ?name . }\n\n  OPTIONAL {\n    ?publications has_external_identifier: ?DOINode .\n    ?DOINode has_url: ?DOI .\n  }\n\n  OPTIONAL {\n    ?publications has_part: ?authors .\n    ?authors a nfdicore_author_list: ;\n             rdfs:label ?authorsLabel .\n  }\n\n  OPTIONAL {\n    ?publications has_part: ?authorsAffiliation .\n    ?authorsAffiliation a nfdicore_institution_list: ;\n                        rdfs:label ?authorsAffiliationLabel .\n  }\n}",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_publication": "http://purl.obolibrary.org/obo/IAO_0000311",
+      "has_external_identifier": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "has_part": "http://purl.obolibrary.org/obo/BFO_0000051",
+      "nfdicore_author_list": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001030",
+      "nfdicore_institution_list": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001033",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?DOI",
+      "?DOINode",
+      "?authors",
+      "?authorsAffiliation",
+      "?authorsAffiliationLabel",
+      "?authorsLabel",
+      "?name",
+      "?publications"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?publications ?name ?DOI ?authorsLabel ?authorsAffiliationLabel\nWHERE {\n ?publications a nfdicore_publication: .\n OPTIONAL { ?publications rdfs:TERM ?name . }\n OPTIONAL {\n ?publications has_external_identifier: ?DOINode .\n ?DOINode has_url: ?DOI .\n }\n OPTIONAL {\n ?publications has_part: ?authors .\n ?authors a nfdicore_author_list: ;\n rdfs:TERM ?authorsLabel .\n }\n OPTIONAL {\n ?publications has_part: ?authorsAffiliation .\n ?authorsAffiliation a nfdicore_institution_list: ;\n rdfs:TERM ?authorsAffiliationLabel .\n }\n}",
+    "embedding_text": "question: What are the publications present in the MatWerk KG? What are the DOI, authors and authors affiliations of these publications?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?DOI, ?DOINode, ?authors, ?authorsAffiliation, ?authorsAffiliationLabel, ?authorsLabel, ?name, ?publications\nprefixes: has_external_identifier, has_part, has_url, nfdicore_author_list, nfdicore_institution_list, nfdicore_publication, rdfs\nquery_skeleton: SELECT DISTINCT ?publications ?name ?DOI ?authorsLabel ?authorsAffiliationLabel\nWHERE {\n ?publications a nfdicore_publication: .\n OPTIONAL { ?publications rdfs:TERM ?name . }\n OPTIONAL {\n ?publications has_external_identifier: ?DOINode .\n ?DOINode has_url: ?DOI .\n }\n OPTIONAL {\n ?publications has_part: ?authors .\n ?authors a nfdicore_author_list: ;\n rdfs:TERM ?authorsLabel .\n }\n OPTIONAL {\n ?publications has_part: ?authorsAffiliation .\n ?authorsAffiliation a nfdicore_institution_list: ;\n rdfs:TERM ?authorsAffiliationLabel .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 280
+  },
+  {
+    "id": "what_are_the_task_areas_in_matwerk_which_are_present",
+    "question": "What are the Task Areas in MatWerk which are present in the MatWerk KG?",
+    "sparql": "PREFIX mwo_nfdi_matwerk_consortium:     <http://purls.helmholtz-metadaten.de/mwo/MWO_0001022>\nPREFIX participates_in:      <http://purl.obolibrary.org/obo/RO_0000056>\nPREFIX concretizes:         <http://purl.obolibrary.org/obo/RO_0000059>\nPREFIX objective_specification:        <http://purl.obolibrary.org/obo/IAO_0000005>\nPREFIX denoted_by:         <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX nfdicore_description: <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001018>\nPREFIX rdfs:                 <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?ta ?label ?description\nWHERE {\n  ?ta a objective_specification: ;\n      rdfs:label ?label .\n\n  ?ta denoted_by: ?descriptionNode .\n  ?descriptionNode a nfdicore_description: ;\n                     rdfs:label ?description .\n}\nLIMIT 999\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "mwo_nfdi_matwerk_consortium": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001022",
+      "participates_in": "http://purl.obolibrary.org/obo/RO_0000056",
+      "concretizes": "http://purl.obolibrary.org/obo/RO_0000059",
+      "objective_specification": "http://purl.obolibrary.org/obo/IAO_0000005",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "nfdicore_description": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001018",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?description",
+      "?descriptionNode",
+      "?label",
+      "?ta"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?ta ?label ?description\nWHERE {\n ?ta a objective_specification: ;\n rdfs:TERM ?label .\n ?ta denoted_by: ?descriptionNode .\n ?descriptionNode a nfdicore_description: ;\n rdfs:TERM ?description .\n}\nLIMIT 999",
+    "embedding_text": "question: What are the Task Areas in MatWerk which are present in the MatWerk KG?\nclasses: none\nproperties: none\nterms: rdfs:label\nvariables: ?description, ?descriptionNode, ?label, ?ta\nprefixes: concretizes, denoted_by, mwo_nfdi_matwerk_consortium, nfdicore_description, objective_specification, participates_in, rdfs\nquery_skeleton: SELECT DISTINCT ?ta ?label ?description\nWHERE {\n ?ta a objective_specification: ;\n rdfs:TERM ?label .\n ?ta denoted_by: ?descriptionNode .\n ?descriptionNode a nfdicore_description: ;\n rdfs:TERM ?description .\n}\nLIMIT 999",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 5
+  },
+  {
+    "id": "what_are_the_infrastructure_use_cases_in_matwerk_which_are",
+    "question": "What are the Infrastructure Use Cases in MatWerk which are present in the MatWerk KG?",
+    "sparql": "PREFIX mwo_iuc:       <http://purls.helmholtz-metadaten.de/mwo/MWO_0001026>\nPREFIX denoted_by:  <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX written_name:    <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX rdfs:          <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?iuc ?label ?name\nWHERE {\n  ?iuc a mwo_iuc: .\n  OPTIONAL { ?iuc rdfs:label ?label . }\n  OPTIONAL {\n    ?iuc denoted_by: ?nameNode .\n    ?nameNode a written_name: ;\n              rdfs:label ?name .\n  }\n}\nLIMIT 999\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "mwo_iuc": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001026",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?iuc",
+      "?label",
+      "?name",
+      "?nameNode"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?iuc ?label ?name\nWHERE {\n ?iuc a mwo_iuc: .\n OPTIONAL { ?iuc rdfs:TERM ?label . }\n OPTIONAL {\n ?iuc denoted_by: ?nameNode .\n ?nameNode a written_name: ;\n rdfs:TERM ?name .\n }\n}\nLIMIT 999",
+    "embedding_text": "question: What are the Infrastructure Use Cases in MatWerk which are present in the MatWerk KG?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?iuc, ?label, ?name, ?nameNode\nprefixes: denoted_by, mwo_iuc, rdfs, written_name\nquery_skeleton: SELECT DISTINCT ?iuc ?label ?name\nWHERE {\n ?iuc a mwo_iuc: .\n OPTIONAL { ?iuc rdfs:TERM ?label . }\n OPTIONAL {\n ?iuc denoted_by: ?nameNode .\n ?nameNode a written_name: ;\n rdfs:TERM ?name .\n }\n}\nLIMIT 999",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 20
+  },
+  {
+    "id": "what_are_the_participant_projects_in_matwerk_which_are_present",
+    "question": "What are the Participant Projects in MatWerk which are present in the MatWerk KG?",
+    "sparql": "PREFIX mwo_pp:        <http://purls.helmholtz-metadaten.de/mwo/MWO_0001029>\nPREFIX denoted_by:  <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX written_name:    <http://purl.obolibrary.org/obo/IAO_0000590>\nPREFIX rdfs:          <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?pp ?label ?name \nWHERE {\n  ?pp a mwo_pp: .\n\n  OPTIONAL { ?pp rdfs:label ?label . }\n  OPTIONAL {\n    ?pp denoted_by: ?nameNode .\n    ?nameNode a written_name: ;\n              rdfs:label ?name .\n  }\n}\n",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "mwo_pp": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001029",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "written_name": "http://purl.obolibrary.org/obo/IAO_0000590",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?label",
+      "?name",
+      "?nameNode",
+      "?pp"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?pp ?label ?name \nWHERE {\n ?pp a mwo_pp: .\n OPTIONAL { ?pp rdfs:TERM ?label . }\n OPTIONAL {\n ?pp denoted_by: ?nameNode .\n ?nameNode a written_name: ;\n rdfs:TERM ?name .\n }\n}",
+    "embedding_text": "question: What are the Participant Projects in MatWerk which are present in the MatWerk KG?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?label, ?name, ?nameNode, ?pp\nprefixes: denoted_by, mwo_pp, rdfs, written_name\nquery_skeleton: SELECT DISTINCT ?pp ?label ?name \nWHERE {\n ?pp a mwo_pp: .\n OPTIONAL { ?pp rdfs:TERM ?label . }\n OPTIONAL {\n ?pp denoted_by: ?nameNode .\n ?nameNode a written_name: ;\n rdfs:TERM ?name .\n }\n}",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 31
+  },
+  {
+    "id": "what_are_the_sparql_endpoints_in_the_mse-kg",
+    "question": "What are the SPARQL endpoints in the MatWerk KG?",
+    "sparql": "PREFIX nfdicore_sparql_endpoint:     <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001095>\nPREFIX has_url:        <https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008>\nPREFIX nfdicore_dataset: <http://purl.obolibrary.org/obo/IAO_0001000>\nPREFIX denoted_by:     <http://purl.obolibrary.org/obo/IAO_0000235>\nPREFIX rdfs:             <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?dataset ?datasetLabel ?endpoint ?endpointLabel ?sparqlURL\nWHERE {\n  ?endpoint a nfdicore_sparql_endpoint: ;\n            rdfs:label ?endpointLabel ;\n            has_url: ?sparqlURL .\n\n  OPTIONAL {\n    ?dataset a nfdicore_dataset: ;\n             denoted_by: ?endpoint .\n    OPTIONAL { ?dataset rdfs:label ?datasetLabel }\n  }\n}\nORDER BY ?dataset ?endpoint",
+    "source": {
+      "type": "matwerk_general_queries",
+      "url": "https://raw.githubusercontent.com/ISE-FIZKarlsruhe/matwerk/main/docs/general_queries.md"
+    },
+    "metadata": {
+      "kind": "competency_question",
+      "tags": []
+    },
+    "prefixes": {
+      "nfdicore_sparql_endpoint": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001095",
+      "has_url": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+      "nfdicore_dataset": "http://purl.obolibrary.org/obo/IAO_0001000",
+      "denoted_by": "http://purl.obolibrary.org/obo/IAO_0000235",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    },
+    "candidate_classes": [],
+    "candidate_properties": [
+      "rdfs:label"
+    ],
+    "candidate_terms": [
+      "rdfs:label"
+    ],
+    "candidate_iris": [],
+    "variables": [
+      "?dataset",
+      "?datasetLabel",
+      "?endpoint",
+      "?endpointLabel",
+      "?sparqlURL"
+    ],
+    "query_skeleton": "SELECT DISTINCT ?dataset ?datasetLabel ?endpoint ?endpointLabel ?sparqlURL\nWHERE {\n ?endpoint a nfdicore_sparql_endpoint: ;\n rdfs:TERM ?endpointLabel ;\n has_url: ?sparqlURL .\n OPTIONAL {\n ?dataset a nfdicore_dataset: ;\n denoted_by: ?endpoint .\n OPTIONAL { ?dataset rdfs:TERM ?datasetLabel }\n }\n}\nORDER BY ?dataset ?endpoint",
+    "embedding_text": "question: What are the SPARQL endpoints in the MatWerk KG?\nclasses: none\nproperties: rdfs:label\nterms: rdfs:label\nvariables: ?dataset, ?datasetLabel, ?endpoint, ?endpointLabel, ?sparqlURL\nprefixes: denoted_by, has_url, nfdicore_dataset, nfdicore_sparql_endpoint, rdfs\nquery_skeleton: SELECT DISTINCT ?dataset ?datasetLabel ?endpoint ?endpointLabel ?sparqlURL\nWHERE {\n ?endpoint a nfdicore_sparql_endpoint: ;\n rdfs:TERM ?endpointLabel ;\n has_url: ?sparqlURL .\n OPTIONAL {\n ?dataset a nfdicore_dataset: ;\n denoted_by: ?endpoint .\n OPTIONAL { ?dataset rdfs:TERM ?datasetLabel }\n }\n}\nORDER BY ?dataset ?endpoint",
+    "category": "general",
+    "hop_depth": 2,
+    "gold_rows": 26
+  }
+]

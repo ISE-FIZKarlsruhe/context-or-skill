@@ -1,0 +1,38 @@
+{
+  "kg": "MatWerk KG v2.2.1 (pinned snapshot)",
+  "endpoint": "http://localhost:8890/sparql",
+  "test": 56,
+  "pool": 22,
+  "dev": 22,
+  "test_by_category": {
+    "aggregation": 11,
+    "one-hop": 4,
+    "two-hop": 16,
+    "multi-hop": 25
+  },
+  "test_by_source": {
+    "gq01": 3,
+    "gq02": 4,
+    "gq03": 4,
+    "gq04": 4,
+    "gq05": 4,
+    "gq06": 4,
+    "gq07": 2,
+    "gq08": 3,
+    "gq09": 3,
+    "gq10": 2,
+    "gq11": 2,
+    "gq12": 3,
+    "gq13": 2,
+    "gq14": 3,
+    "gq16": 3,
+    "gq17": 1,
+    "gq18": 2,
+    "gq19": 1,
+    "gq20": 2,
+    "gq21": 2,
+    "gq22": 2
+  },
+  "pool_source": "general_queries.md of the NFDI-MatWerk KG repository (22 queries)",
+  "templates": "data/patterns/matwerk_maintainer_patterns.json (docs/patterns, 24 patterns)"
+}

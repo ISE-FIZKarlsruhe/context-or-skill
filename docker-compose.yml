@@ -1,0 +1,59 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # The default model (qwen3.5:27b) needs a GPU: with the NVIDIA Container Toolkit installed,
+    # uncomment this block (the evaluation ran one model per 80 GB A100).
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/app/data/hf_cache                 # the embedder model, outside the work tree
+      - ./app:/app/app
+      - ./scripts:/app/scripts
+      - ./.claude/skills:/app/.claude/skills:ro     # the agents' kgq tool
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  docs:
+    image: squidfunk/mkdocs-material:latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./:/docs
+    command: serve --dev-addr=0.0.0.0:8000
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  hf_cache:

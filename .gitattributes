@@ -1,0 +1,2 @@
+# shell scripts run in Linux bash (server, WSL) as well as Git Bash: always LF
+*.sh text eol=lf

@@ -1,0 +1,39 @@
+# secrets and local settings
+.env
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# built by scripts/rebuild_indexes.sh and scripts/crosskg/run.sh (rebuild on every machine)
+data/ontology/
+data/index/
+data/service/
+data/crosskg/matwerk/index/
+
+# downloaded or created at run time
+data/kg_snapshot/
+data/virtuoso/
+data/hf_cache/
+data/kgq_cache/
+
+# logs of runs (the records are eval_raw.json, agent_traces.jsonl, prompt_log.jsonl and the CSVs)
+*.log
+*.out
+nohup.out
+results/*_smoke/
+
+# docs site build (mkdocs)
+site/
+
+# editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

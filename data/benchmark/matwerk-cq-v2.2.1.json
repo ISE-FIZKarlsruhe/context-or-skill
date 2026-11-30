@@ -1,0 +1,744 @@
+[
+  {
+    "id": "cq_gq01_1",
+    "source_id": "gq01",
+    "question": "How many files does the Zenodo record 15744297 contain?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT (COUNT(DISTINCT ?f) AS ?files) WHERE { VALUES ?t { obo:IAO_0001000 obo:IAO_0000311 obo:IAO_0000010 } ?r a ?t ; rdfs:label ?l ; obo:BFO_0000051 ?f . ?f rdfs:label ?fl ; rdfs:seeAlso ?doi . FILTER(STR(?l) = \"https://zenodo.org/records/15744297\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "21"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq01_2",
+    "source_id": "gq01",
+    "question": "Which DOI is given for the file 2407_Data-Schema_Creep_v1.0.xlsx?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?doi WHERE { ?f rdfs:label ?fl ; rdfs:seeAlso ?doi . FILTER(STR(?fl) = \"2407_Data-Schema_Creep_v1.0.xlsx\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://doi.org/10.5281/zenodo.11668376"
+    ],
+    "category": "one-hop",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq01_3",
+    "source_id": "gq01",
+    "question": "Which Zenodo record contains the file TestPiece-TensileTests-HT-CMSX-6.pdf?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?record WHERE { VALUES ?t { obo:IAO_0001000 obo:IAO_0000311 obo:IAO_0000010 } ?r a ?t ; rdfs:label ?record ; obo:BFO_0000051 ?f . ?f rdfs:label ?fl . FILTER(STR(?fl) = \"TestPiece-TensileTests-HT-CMSX-6.pdf\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://zenodo.org/records/17846616"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq02_1",
+    "source_id": "gq02",
+    "question": "What is the persistent identifier (Handle URL) of the FAIR Digital Object BCR-425_cert.pdf?",
+    "gold_sparql": "PREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?url WHERE {\n  ?fdo a nfdi:NFDI_0001037 ;\n       rdfs:label ?l ;\n       nfdi:NFDI_0001008 ?url .\n  FILTER(STR(?l) = \"BCR-425_cert.pdf\")\n}\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://hdl.handle.net/21.11152/fa8ce096-b98b-4ec9-8ca9-fa140454bb86"
+    ],
+    "category": "one-hop",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq02_2",
+    "source_id": "gq02",
+    "question": "Which dataset is the FAIR Digital Object BCR425-280-1.LIS part of?",
+    "gold_sparql": "PREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?datasetTitle WHERE {\n  ?fdo a nfdi:NFDI_0001037 ;\n       rdfs:label ?l ;\n       obo:BFO_0000050 ?dataset .\n  FILTER(STR(?l) = \"BCR425-280-1.LIS\")\n  ?dataset obo:IAO_0000235 ?titleNode .\n  ?titleNode a nfdi:NFDI_0001019 ;\n             rdfs:label ?datasetTitle .\n}\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "BAM reference data: results of ASTM E139 -11 creep tests on a reference material of Nimonic 75 nickel-base alloy_v1.1"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq02_3",
+    "source_id": "gq02",
+    "question": "How many FAIR Digital Objects belong to the dataset 'BAM reference data: results of ASTM E139 -11 creep tests on a reference material of Nimonic 75 nickel-base alloy_v1.1'?",
+    "gold_sparql": "PREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT (COUNT(DISTINCT ?fdo) AS ?numberOfFDOs) WHERE {\n  ?titleNode a nfdi:NFDI_0001019 ;\n             rdfs:label ?t .\n  FILTER(STR(?t) = \"BAM reference data: results of ASTM E139 -11 creep tests on a reference material of Nimonic 75 nickel-base alloy_v1.1\")\n  ?dataset obo:IAO_0000235 ?titleNode .\n  ?fdo a nfdi:NFDI_0001037 ;\n       obo:BFO_0000050 ?dataset .\n}\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "5"
+    ],
+    "category": "aggregation",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq02_4",
+    "source_id": "gq02",
+    "question": "Which licence applies to the dataset that the FAIR Digital Object Ergebnisse-N75-BCR425.pdf is part of?",
+    "gold_sparql": "PREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?licenseLabel WHERE {\n  ?fdo a nfdi:NFDI_0001037 ;\n       rdfs:label ?l ;\n       obo:BFO_0000050 ?dataset .\n  FILTER(STR(?l) = \"Ergebnisse-N75-BCR425.pdf\")\n  ?dataset nfdi:NFDI_0000142 ?license .\n  ?license rdfs:label ?licenseLabel .\n}\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Creative Commons Attribution 4.0 International"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq03_1",
+    "source_id": "gq03",
+    "question": "Under which license is GROMACS distributed?",
+    "gold_sparql": "PREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?licenseLabel WHERE {\n  ?software a obo:IAO_0000010 ;\n            obo:IAO_0000235 ?title ;\n            nfdi:NFDI_0000142 ?license .\n  ?title a nfdi:NFDI_0001019 ;\n         rdfs:label ?name .\n  FILTER(STR(?name) = \"GROMACS\")\n  ?license rdfs:label ?licenseLabel .\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "GNU Lesser General Public License"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq03_2",
+    "source_id": "gq03",
+    "question": "Which software tools in the MatWerk KG are written in Fortran?",
+    "gold_sparql": "PREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?softwareName WHERE {\n  ?software a obo:IAO_0000010 ;\n            nfdi:NFDI_0000187 ?language ;\n            obo:IAO_0000235 ?title .\n  ?language rdfs:label ?languageLabel .\n  FILTER(LCASE(STR(?languageLabel)) = \"fortran\")\n  ?title a nfdi:NFDI_0001019 ;\n         rdfs:label ?softwareName .\n}\nORDER BY ?softwareName",
+    "gold_rows": 9,
+    "answers_preview": [
+      "ABINIT",
+      "CP2K",
+      "Carr Parrinello Molecular Dynamics",
+      "Dusseldorf Advanced Material Simulation Kit",
+      "FLEuropeR"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq03_3",
+    "source_id": "gq03",
+    "question": "Which programming language is used by the most software tools in the MatWerk KG?",
+    "gold_sparql": "PREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?languageLabel WHERE {\n  ?software a obo:IAO_0000010 ;\n            nfdi:NFDI_0000187 ?language .\n  ?language rdfs:label ?languageLabel .\n}\nGROUP BY ?languageLabel\nORDER BY DESC(COUNT(DISTINCT ?software))\nLIMIT 1",
+    "gold_rows": 1,
+    "answers_preview": [
+      "python"
+    ],
+    "category": "aggregation",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq03_4",
+    "source_id": "gq03",
+    "question": "What is the source code repository URL of the software described in the publication 'Automated free-energy calculation from atomistic simulations'?",
+    "gold_sparql": "PREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?repositoryURL WHERE {\n  ?publication a obo:IAO_0000311 ;\n               rdfs:label ?pubTitle .\n  FILTER(STR(?pubTitle) = \"Automated free-energy calculation from atomistic simulations\")\n  ?software a obo:IAO_0000010 ;\n            obo:IAO_0000235 ?publication ;\n            obo:IAO_0000235 ?repository .\n  ?repository a nfdi:NFDI_0001210 ;\n              nfdi:NFDI_0001008 ?repositoryURL .\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://github.com/ICAMS/calphy"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq04_1",
+    "source_id": "gq04",
+    "question": "At which URL can the NFDI-MatWerk Data Repository be accessed?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\n# Service link: the value node (service specification) reached by 'is subject of' that carries 'has url'\nSELECT DISTINCT ?serviceURL WHERE {\n  ?service a nfdi:NFDI_0000232 ;\n           obo:IAO_0000235 ?nameNode ;\n           nfdi:NFDI_0000226 ?urlNode .\n  ?nameNode a obo:IAO_0000590 ;\n            rdfs:label ?name .\n  FILTER(STR(?name) = \"NFDI-MatWerk Data Repository\")\n  ?urlNode nfdi:NFDI_0001008 ?serviceURL .\n}\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://matwerk.datamanager.kit.edu/repo-management.html"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq04_2",
+    "source_id": "gq04",
+    "question": "Where can I find the documentation of the NFDI-MatWerk Dashboard?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\n# Documentation link: a bare IRI on 'is subject of' (no label, no has url) that is not the GitHub code link\nSELECT DISTINCT ?docURL WHERE {\n  ?service a nfdi:NFDI_0000232 ;\n           obo:IAO_0000235 ?nameNode ;\n           nfdi:NFDI_0000226 ?docURL .\n  ?nameNode a obo:IAO_0000590 ;\n            rdfs:label ?name .\n  FILTER(STR(?name) = \"NFDI-MatWerk Dashboard\")\n  FILTER(isIRI(?docURL) && !CONTAINS(STR(?docURL), \"github.com\"))\n  FILTER NOT EXISTS { ?docURL rdfs:label ?docLabel }\n  FILTER NOT EXISTS { ?docURL nfdi:NFDI_0001008 ?docHasUrl }\n}\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://matwerk.datamanager.kit.edu/docs/"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq04_3",
+    "source_id": "gq04",
+    "question": "Which other service uses the same source code repository as MetaStore?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\n# Source-code link: the bare GitHub IRI on 'is subject of'; find the other service that has the same one\nSELECT DISTINCT ?otherServiceName WHERE {\n  ?service a nfdi:NFDI_0000232 ;\n           obo:IAO_0000235 ?nameNode ;\n           nfdi:NFDI_0000226 ?codeURL .\n  ?nameNode a obo:IAO_0000590 ;\n            rdfs:label ?name .\n  FILTER(STR(?name) = \"MetaStore\")\n  FILTER(isIRI(?codeURL) && CONTAINS(STR(?codeURL), \"github.com\"))\n  FILTER NOT EXISTS { ?codeURL rdfs:label ?codeLabel }\n\n  ?other a nfdi:NFDI_0000232 ;\n         nfdi:NFDI_0000226 ?codeURL ;\n         obo:IAO_0000235 ?otherNameNode .\n  ?otherNameNode a obo:IAO_0000590 ;\n                 rdfs:label ?otherServiceName .\n  FILTER(?other != ?service)\n}\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "NFDI-MatWerk Metadata Repository"
+    ],
+    "category": "multi-hop",
+    "hops": 5,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq04_4",
+    "source_id": "gq04",
+    "question": "Which organisation provides the most services?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\n# Provider = the 'has agent' edge (consortium partner column of the service pattern)\nSELECT DISTINCT ?orgName WHERE {\n  {\n    SELECT ?org (COUNT(DISTINCT ?service) AS ?nServices) WHERE {\n      ?service a nfdi:NFDI_0000232 ;\n               nfdi:NFDI_0000240 ?org .\n      ?org a obo:OBI_0000245 .\n    }\n    GROUP BY ?org\n  }\n  ?org rdfs:label ?orgName .\n}\nORDER BY DESC(?nServices)\nLIMIT 1\n",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Karlsruhe Institute of Technology"
+    ],
+    "category": "aggregation",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq05_1",
+    "source_id": "gq05",
+    "question": "What is the acronym of the National Metrology Institute of Germany?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT ?acronym WHERE {\n  ?org a obo:OBI_0000245 ;\n       rdfs:label ?label ;\n       nfdi:NFDI_0010015 ?acronym .\n  FILTER(STR(?label) = \"National Metrology Institute of Germany\")\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "PTB"
+    ],
+    "category": "one-hop",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq05_2",
+    "source_id": "gq05",
+    "question": "What is the ROR ID of the Federal Institute For Materials Research and Testing?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT ?rorID WHERE {\n  ?org a obo:OBI_0000245 ;\n       rdfs:label ?label ;\n       nfdi:NFDI_0001006 ?idNode .\n  FILTER(STR(?label) = \"Federal Institute For Materials Research and Testing\")\n  ?idNode a nfdi:NFDI_0001013 ;\n          nfdi:NFDI_0001008 ?rorID .\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://ror.org/03x516a66"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq05_3",
+    "source_id": "gq05",
+    "question": "In which cities are the organisations whose parent organisation is the Helmholtz-Gemeinschaft located?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT ?city WHERE {\n  ?parent rdfs:label ?parentLabel .\n  FILTER(STR(?parentLabel) = \"Helmholtz-Gemeinschaft\")\n  ?org a obo:OBI_0000245 ;\n       nfdi:NFDI_0000182 ?parent ;\n       obo:RO_0001025 ?cityNode .\n  ?cityNode a nfdi:NFDI_0000106 ;\n            rdfs:label ?city .\n}",
+    "gold_rows": 3,
+    "answers_preview": [
+      "Jülich",
+      "Eggenstein-Leopoldshafen",
+      "Aachen"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq05_4",
+    "source_id": "gq05",
+    "question": "How many organisations in the MatWerk KG are located in Aachen?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT (COUNT(DISTINCT ?org) AS ?count) WHERE {\n  ?org a obo:OBI_0000245 ;\n       obo:RO_0001025 ?cityNode .\n  ?cityNode a nfdi:NFDI_0000106 ;\n            rdfs:label ?cityLabel .\n  FILTER(STR(?cityLabel) = \"Aachen\")\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "4"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq06_1",
+    "source_id": "gq06",
+    "question": "What is the email address of Stephan Wulfinghoff?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT ?email WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?personLabel .\n  FILTER(STR(?personLabel) = \"Prof. Dr.-Ing. Stephan Wulfinghoff\")\n  ?person obo:IAO_0000235 ?emailNode .\n  ?emailNode a obo:IAO_0000429 ;\n             rdfs:label ?email .\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "swu@tf.uni-kiel.de"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq06_2",
+    "source_id": "gq06",
+    "question": "What is the ORCID iD of Erica Lilleodden?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT ?orcid WHERE {\n  ?person a nfdi:NFDI_0000004 ;\n          rdfs:label ?personLabel .\n  FILTER(STR(?personLabel) = \"Prof. Dr. Erica Lilleodden\")\n  ?person nfdi:NFDI_0001006 ?orcid .\n  ?orcid a obo:IAO_0000708 .\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://orcid.org/0000-0002-4014-0986"
+    ],
+    "category": "one-hop",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq06_3",
+    "source_id": "gq06",
+    "question": "What are the email addresses of the researchers affiliated with the Max Planck Institute for Iron Research?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT ?email WHERE {\n  ?org a obo:OBI_0000245 ;\n       rdfs:label ?orgLabel .\n  FILTER(STR(?orgLabel) = \"Max Planck Institute for Iron Research\")\n  ?person a nfdi:NFDI_0000004 ;\n          obo:RO_0002350 ?org ;\n          obo:IAO_0000235 ?emailNode .\n  ?emailNode a obo:IAO_0000429 ;\n             rdfs:label ?email .\n}",
+    "gold_rows": 5,
+    "answers_preview": [
+      "s.menon@mpie.de",
+      "f.roters@mpie.de",
+      "e.bitzek@mpie.de",
+      "hickel@mpie.de",
+      "saxena@mpie.de"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq06_4",
+    "source_id": "gq06",
+    "question": "How many researchers affiliated with the Fraunhofer Institute for Mechanics of Materials have an ORCID iD in the KG?",
+    "gold_sparql": "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX obo:  <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\n\nSELECT DISTINCT (COUNT(DISTINCT ?person) AS ?count) WHERE {\n  ?org a obo:OBI_0000245 ;\n       rdfs:label ?orgLabel .\n  FILTER(STR(?orgLabel) = \"Fraunhofer Institute for Mechanics of Materials\")\n  ?person a nfdi:NFDI_0000004 ;\n          obo:RO_0002350 ?org ;\n          nfdi:NFDI_0001006 ?orcid .\n  ?orcid a obo:IAO_0000708 .\n}",
+    "gold_rows": 1,
+    "answers_preview": [
+      "2"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq07_1",
+    "source_id": "gq07",
+    "question": "Which organisations is Tilmann Hickel a member of?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?org WHERE { ?p a nfdi:NFDI_0000004 ; rdfs:label ?pl ; obo:RO_0002350 ?o . ?o a obo:OBI_0000245 ; rdfs:label ?org . FILTER(STR(?pl) = \"Dr. Tilmann Hickel\") }",
+    "gold_rows": 2,
+    "answers_preview": [
+      "Max Planck Institute for Iron Research",
+      "Federal Institute For Materials Research and Testing"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq07_2",
+    "source_id": "gq07",
+    "question": "How many people in the MatWerk KG are members of the Karlsruhe Institute of Technology?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT (COUNT(DISTINCT ?p) AS ?people) WHERE { ?p a nfdi:NFDI_0000004 ; obo:RO_0002350 ?o . ?o rdfs:label ?ol . FILTER(STR(?ol) = \"Karlsruhe Institute of Technology\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "5"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq08_1",
+    "source_id": "gq08",
+    "question": "Who manufactured the Procon CT-alpha?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?manufacturer WHERE { ?i a pmd:PMD_0000602 ; obo:IAO_0000235 ?nn ; obo:RO_0000056 ?pr . ?nn a obo:IAO_0000590 ; rdfs:label ?name . FILTER(STR(?name) = \"Procon CT-alpha\") ?pr a pmd:PMD_0000833 ; obo:RO_0000057 ?ma ; obo:BFO_0000055 ?ro . ?ro a nfdi:NFDI_0001060 . ?ma rdfs:label ?manufacturer . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "ProCon X-ray"
+    ],
+    "category": "multi-hop",
+    "hops": 4,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq08_2",
+    "source_id": "gq08",
+    "question": "Which organisation owns the LEXT 3D measuring laser microscope OLS4000?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?owner WHERE { ?i a pmd:PMD_0000602 ; obo:IAO_0000235 ?nn ; nfdi:NFDI_0000240 ?o . ?nn a obo:IAO_0000590 ; rdfs:label ?name . FILTER(STR(?name) = \"LEXT 3D measuring laser microscope OLS4000\") ?o a obo:OBI_0000245 ; rdfs:label ?owner . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Forschungszentrum Jülich"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq08_3",
+    "source_id": "gq08",
+    "question": "How many instruments are owned by the Federal Institute For Materials Research and Testing?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT (COUNT(DISTINCT ?i) AS ?instruments) WHERE { ?i a pmd:PMD_0000602 ; nfdi:NFDI_0000240 ?o . ?o a obo:OBI_0000245 ; rdfs:label ?ol . FILTER(STR(?ol) = \"Federal Institute For Materials Research and Testing\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "5"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq09_1",
+    "source_id": "gq09",
+    "question": "What is the website of the workshop 'Workflows for atomistic simulations'?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?url WHERE { ?e a nfdi:NFDI_0000018 ; obo:IAO_0000235 ?tn ; obo:IAO_0000235 ?un . ?tn a nfdi:NFDI_0001019 ; rdfs:label ?t . FILTER(STR(?t) = \"Workshop: Workflows for atomistic simulations\") ?un a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?url . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://pyiron.org/potentials-workshop-2021/README.html"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq09_2",
+    "source_id": "gq09",
+    "question": "Which organisations are involved in the workshop 'From Electrons to Phase Diagrams'?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?org WHERE { ?e a nfdi:NFDI_0000018 ; obo:IAO_0000235 ?tn ; obo:RO_0000057 ?o . ?tn a nfdi:NFDI_0001019 ; rdfs:label ?t . FILTER(STR(?t) = \"Workshop: From Electrons to Phase Diagrams\") ?o a obo:OBI_0000245 ; rdfs:label ?org . FILTER NOT EXISTS { ?o a nfdi:NFDI_0000006 } }",
+    "gold_rows": 2,
+    "answers_preview": [
+      "Max Planck Institute for Iron Research",
+      "Interdisciplinary Centre for Advanced Materials Simulation"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq09_3",
+    "source_id": "gq09",
+    "question": "In how many events in the MatWerk KG does the FAIRmat consortium participate?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT (COUNT(DISTINCT ?e) AS ?events) WHERE { ?e a nfdi:NFDI_0000018 ; obo:RO_0000057 ?c . ?c a nfdi:NFDI_0000006 ; rdfs:label ?cl . FILTER(STR(?cl) = \"FAIRmat\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "7"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq10_1",
+    "source_id": "gq10",
+    "question": "According to its class statistics, how many process instances does the Chemotion Knowledge Graph contain?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?instances WHERE { ?d a obo:IAO_0001000 ; rdfs:label ?dl ; void:classPartition ?cp . FILTER(STR(?dl) = \"Chemotion Knowledge Graph\") ?cp void:class obo:BFO_0000015 ; void:entities ?instances . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "20563"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq10_2",
+    "source_id": "gq10",
+    "question": "According to its class statistics, how many persons does the NFDI4Culture Knowledge Graph contain?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?instances WHERE { ?d a obo:IAO_0001000 ; rdfs:label ?dl ; void:classPartition ?cp . FILTER(STR(?dl) = \"NFDI4Culture Knowledge Graph\") ?cp void:class nfdi:NFDI_0000004 ; void:entities ?instances . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "472"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq11_1",
+    "source_id": "gq11",
+    "question": "Who are the creators of the dataset 'Equivalent 2 Point Correlation Microstructures'?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?creators WHERE { ?d a obo:IAO_0001000 ; obo:IAO_0000235 ?tn ; obo:BFO_0000051 ?c . ?tn a nfdi:NFDI_0001019 ; rdfs:label ?t . FILTER(STR(?t) = \"Equivalent 2 Point Correlation Microstructures\") ?c a nfdi:NFDI_0001032 ; rdfs:label ?creators . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "(a) Mauricio Fernández; (b) Felix Fritzen"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq11_2",
+    "source_id": "gq11",
+    "question": "Which links are given for the dataset 'Equivalent 2 Point Correlation Microstructures'?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?link WHERE { ?d a obo:IAO_0001000 ; obo:IAO_0000235 ?tn ; obo:IAO_0000235 ?ln . ?tn a nfdi:NFDI_0001019 ; rdfs:label ?t . FILTER(STR(?t) = \"Equivalent 2 Point Correlation Microstructures\") ?ln nfdi:NFDI_0001008 ?link . }",
+    "gold_rows": 2,
+    "answers_preview": [
+      "https://github.com/DataAnalyticsEngineering/EQ2PC/tree/master/data",
+      "https://doi.org/10.1098/rspa.2020.0568"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq12_1",
+    "source_id": "gq12",
+    "question": "What is the web address of the data portal Atomistica?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?link WHERE { ?p a nfdi:NFDI_0000123 ; obo:IAO_0000235 ?nn ; nfdi:NFDI_0001008 ?link . ?nn a nfdi:NFDI_0001019 ; rdfs:label ?name . FILTER(STR(?name) = \"Atomistica\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "http://www.atomistica.org/"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq12_2",
+    "source_id": "gq12",
+    "question": "Who is the contact person for the Atomistica data portal?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT (STR(?contact_) AS ?contact) WHERE { ?p a nfdi:NFDI_0000123 ; obo:IAO_0000235 ?nn ; obo:RO_0000056 ?cproc . ?nn a nfdi:NFDI_0001019 ; rdfs:label ?name . FILTER(STR(?name) = \"Atomistica\") ?cproc a nfdi:NFDI_0000111 ; obo:RO_0000057 ?cp . ?cp a nfdi:NFDI_0001005 ; obo:IAO_0000235 ?cpn . ?cpn a obo:IAO_0000590 ; nfdi:NFDI_0001007 ?contact_ . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Lars Pastewka"
+    ],
+    "category": "multi-hop",
+    "hops": 5,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq12_3",
+    "source_id": "gq12",
+    "question": "What is the contact e-mail address of PubChem?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT (STR(?email_) AS ?email) WHERE { ?p a nfdi:NFDI_0000123 ; obo:IAO_0000235 ?nn ; obo:RO_0000056 ?cproc . ?nn a nfdi:NFDI_0001019 ; rdfs:label ?name . FILTER(STR(?name) = \"PubChem\") ?cproc a nfdi:NFDI_0000111 ; obo:BFO_0000055 ?role . ?role obo:IAO_0000235 ?en . ?en a obo:IAO_0000429 ; nfdi:NFDI_0001007 ?email_ . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "info@ncbi.nlm.nih.gov"
+    ],
+    "category": "multi-hop",
+    "hops": 5,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq13_1",
+    "source_id": "gq13",
+    "question": "What is the e-mail address of the contact person for the Procon XRM-II?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT (STR(?email_) AS ?email) WHERE { ?i a pmd:PMD_0000602 ; obo:IAO_0000235 ?nn ; obo:RO_0000056 ?cproc . ?nn a obo:IAO_0000590 ; rdfs:label ?name . FILTER(STR(?name) = \"Procon XRM-II\") ?cproc a nfdi:NFDI_0000111 ; obo:BFO_0000055 ?role . ?role obo:IAO_0000235 ?en . ?en a obo:IAO_0000429 ; nfdi:NFDI_0001007 ?email_ . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "jonas.fell@izfp-extern.fraunhofer.de"
+    ],
+    "category": "multi-hop",
+    "hops": 5,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq13_2",
+    "source_id": "gq13",
+    "question": "Who is the contact person for the Procon CT-alpha?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT (STR(?contact_) AS ?contact) WHERE { ?i a pmd:PMD_0000602 ; obo:IAO_0000235 ?nn ; obo:RO_0000056 ?cproc . ?nn a obo:IAO_0000590 ; rdfs:label ?name . FILTER(STR(?name) = \"Procon CT-alpha\") ?cproc a nfdi:NFDI_0000111 ; obo:RO_0000057 ?cp . ?cp a nfdi:NFDI_0001005 ; obo:IAO_0000235 ?cpn . ?cpn a obo:IAO_0000590 ; nfdi:NFDI_0001007 ?contact_ . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Jonas Fell"
+    ],
+    "category": "multi-hop",
+    "hops": 5,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq14_1",
+    "source_id": "gq14",
+    "question": "What is the acronym of the Jülich Supercomputing Centre?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?acronym WHERE { ?f a nfdi:NFDI_0001206 ; obo:IAO_0000235 ?nn ; obo:IAO_0000235 ?an . ?nn a obo:IAO_0000590 ; rdfs:label ?name . FILTER(STR(?name) = \"Jülich Supercomputing Centre\") ?an a obo:IAO_0000605 ; rdfs:label ?acronym . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "JSC"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq14_2",
+    "source_id": "gq14",
+    "question": "Which organisation provides the Steinbuch Centre for Computing?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?org WHERE { ?f a nfdi:NFDI_0001206 ; obo:IAO_0000235 ?nn ; obo:RO_0002353 ?op . ?nn a obo:IAO_0000590 ; rdfs:label ?name . FILTER(STR(?name) = \"Steinbuch Centre for Computing\") ?op obo:RO_0000057 ?o . ?o a obo:OBI_0000245 ; rdfs:label ?org . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Karlsruhe Institute of Technology"
+    ],
+    "category": "multi-hop",
+    "hops": 4,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq14_3",
+    "source_id": "gq14",
+    "question": "Which large-scale facilities does the Helmholtz-Zentrum Dresden-Rossendorf provide?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?facility WHERE { ?f a nfdi:NFDI_0001206 ; obo:IAO_0000235 ?nn ; obo:RO_0002353 ?op . ?nn a obo:IAO_0000590 ; rdfs:label ?facility . ?op obo:RO_0000057 ?o . ?o rdfs:label ?ol . FILTER(STR(?ol) = \"Helmholtz-Zentrum Dresden-Rossendorf\") }",
+    "gold_rows": 2,
+    "answers_preview": [
+      "Ion Beam Center",
+      "Ion Beam facilities"
+    ],
+    "category": "multi-hop",
+    "hops": 4,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq16_1",
+    "source_id": "gq16",
+    "question": "Where is the source code repository of the Point Defects Ontology?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?repository WHERE { ?o a nfdi:NFDI_0000023 ; obo:IAO_0000235 ?tn ; obo:IAO_0000235 ?rn . ?tn a obo:IAO_0000590 ; nfdi:NFDI_0001007 ?name . FILTER(STR(?name) = \"Point Defects Ontology\") ?rn a nfdi:NFDI_0000030 ; nfdi:NFDI_0001008 ?repository . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://github.com/OCDO/podo"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq16_2",
+    "source_id": "gq16",
+    "question": "Under which licence is the Elemental Multiperspective Material Ontology (EMMO) published?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?licence WHERE { ?o a nfdi:NFDI_0000023 ; obo:IAO_0000235 ?tn ; nfdi:NFDI_0000142 ?l . ?tn a obo:IAO_0000590 ; nfdi:NFDI_0001007 ?name . FILTER(STR(?name) = \"Elemental Multiperspective Material Ontology (EMMO)\") ?l rdfs:label ?licence . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Creative Commons Attribution 4.0 International Public License"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq16_3",
+    "source_id": "gq16",
+    "question": "How many ontologies in the MatWerk KG are licensed under CC BY 4.0?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT (COUNT(DISTINCT ?o) AS ?ontologies) WHERE { ?o a nfdi:NFDI_0000023 ; nfdi:NFDI_0000142 ?l . ?l rdfs:label ?ll . FILTER(STR(?ll) = \"CC BY 4.0\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "35"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq17_1",
+    "source_id": "gq17",
+    "question": "Which organisation takes part in the MADICES Consortium on Interoperability?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?org WHERE { ?c a mwo:MWO_0001003 ; obo:IAO_0000235 ?nn ; obo:RO_0000057 ?o . ?nn a nfdi:NFDI_0001019 ; nfdi:NFDI_0001007 ?name . FILTER(STR(?name) = \"MADICES Consortium on Interoperability\") ?o a obo:OBI_0000245 ; rdfs:label ?org . FILTER NOT EXISTS { ?o a nfdi:NFDI_0000006 } }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Forschungszentrum Jülich"
+    ],
+    "category": "multi-hop",
+    "hops": 3,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq18_1",
+    "source_id": "gq18",
+    "question": "What is the DOI of the publication 'Automated free-energy calculation from atomistic simulations'?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?doi WHERE { ?p a obo:IAO_0000311 ; rdfs:label ?name ; nfdi:NFDI_0001006 ?dn . FILTER(STR(?name) = \"Automated free-energy calculation from atomistic simulations\") ?dn nfdi:NFDI_0001008 ?doi . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://doi.org/10.1103/PhysRevMaterials.5.103801"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq18_2",
+    "source_id": "gq18",
+    "question": "Who are the authors of the publication 'pyscal: A python module for structural analysis of atomic environments'?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?authors WHERE { ?p a obo:IAO_0000311 ; rdfs:label ?name ; obo:BFO_0000051 ?a . FILTER(STRSTARTS(LCASE(STR(?name)), \"pyscal: a python module for structural analysis\")) ?a a nfdi:NFDI_0001030 ; rdfs:label ?authors . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Sarath Menon, Grisell Díaz Leines and Jutta Rogal"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq19_1",
+    "source_id": "gq19",
+    "question": "What is task area TA-SAI responsible for?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?description WHERE { ?ta a obo:IAO_0000005 ; rdfs:label ?l ; obo:IAO_0000235 ?dn . FILTER(STR(?l) = \"TA-SAI\") ?dn a nfdi:NFDI_0001018 ; rdfs:label ?description . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "This TA develops Ontologies and metadata schemes in close cooperation with the stakeholders, tailored to their respective needs."
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq20_1",
+    "source_id": "gq20",
+    "question": "What is the full name of infrastructure use case IUC10?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?name WHERE { ?i a mwo:MWO_0001026 ; rdfs:label ?l ; obo:IAO_0000235 ?nn . FILTER(STR(?l) = \"IUC10\") ?nn a obo:IAO_0000590 ; rdfs:label ?name . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Interoperability of workflow systems (collaboration with NFDI4Ing)"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq20_2",
+    "source_id": "gq20",
+    "question": "How many infrastructure use cases are linked to task area TA-CI?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT (COUNT(DISTINCT ?i) AS ?useCases) WHERE { ?i a mwo:MWO_0001026 ; nfdi:NFDI_0000226 ?t . ?t rdfs:label ?tl . FILTER(STR(?tl) = \"TA-CI\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "7"
+    ],
+    "category": "aggregation",
+    "hops": 1,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq21_1",
+    "source_id": "gq21",
+    "question": "What is the title of participant project PP13?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?title WHERE { ?p a mwo:MWO_0001029 ; rdfs:label ?l ; obo:IAO_0000235 ?nn . FILTER(STR(?l) = \"PP13\") ?nn a obo:IAO_0000590 ; rdfs:label ?title . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "Tomography and Microstructure-based Modelling (Tomography)"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq21_2",
+    "source_id": "gq21",
+    "question": "Which participant project works on magnetoelectric sensors?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?project WHERE { ?p a mwo:MWO_0001029 ; rdfs:label ?project ; obo:IAO_0000235 ?nn . ?nn a obo:IAO_0000590 ; rdfs:label ?name . FILTER(CONTAINS(LCASE(STR(?name)), \"magnetoelectric sensors\")) }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "PP4"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq22_1",
+    "source_id": "gq22",
+    "question": "What is the SPARQL endpoint URL of the MaRDI Knowledge Graph?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?url WHERE { ?d a obo:IAO_0001000 ; rdfs:label ?dl ; obo:IAO_0000235 ?e . FILTER(STR(?dl) = \"MaRDI Knowledge Graph\") ?e a nfdi:NFDI_0001095 ; nfdi:NFDI_0001008 ?url . }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "https://query.portal.mardi4nfdi.de/"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  },
+  {
+    "id": "cq_gq22_2",
+    "source_id": "gq22",
+    "question": "Which knowledge graph is served by the SPARQL endpoint https://data.gesis.org/gesiskg/sparql?",
+    "gold_sparql": "PREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX nfdi: <https://nfdi.fiz-karlsruhe.de/ontology/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX mwo: <http://purls.helmholtz-metadaten.de/mwo/>\nPREFIX pmd: <https://w3id.org/pmd/co/>\nPREFIX void: <http://rdfs.org/ns/void#>\nSELECT DISTINCT ?knowledgeGraph WHERE { ?d a obo:IAO_0001000 ; rdfs:label ?knowledgeGraph ; obo:IAO_0000235 ?e . ?e a nfdi:NFDI_0001095 ; nfdi:NFDI_0001008 ?url . FILTER(STR(?url) = \"https://data.gesis.org/gesiskg/sparql\") }",
+    "gold_rows": 1,
+    "answers_preview": [
+      "GESIS Knowledge Graph (GESIS KG)"
+    ],
+    "category": "two-hop",
+    "hops": 2,
+    "kg_release": "v2.2.1"
+  }
+]

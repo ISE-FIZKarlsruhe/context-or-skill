@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software, the benchmark or the records, please cite them as below."
+title: "Context or Skill? Natural-Language Question Answering over the MatWerk Knowledge Graph"
+abstract: >-
+  A natural-language interface to the MatWerk Knowledge Graph: a REST and MCP service that answers a
+  question with a SPARQL query, either in a single pass with retrieved context (ontology elements,
+  SPARQL query examples, patterns) or with an LLM-guided or a skill-guided agent that explores the
+  endpoint; the sparql-kg-qa skill; a benchmark of 56 questions with gold queries on release v2.2.1
+  of the graph; and the per-question records of seven open-weight models and Claude Opus 5.5.
+type: software
+authors:
+  - family-names: Norouzi
+    given-names: Ebrahim
+    affiliation: "FIZ Karlsruhe -- Leibniz Institute for Information Infrastructure"
+    orcid: "https://orcid.org/0000-0002-2691-6995"
+  - family-names: Waitelonis
+    given-names: Jörg
+    affiliation: "FIZ Karlsruhe -- Leibniz Institute for Information Infrastructure"
+    orcid: "https://orcid.org/0000-0001-7192-7143"
+  - family-names: Sack
+    given-names: Harald
+    affiliation: "FIZ Karlsruhe -- Leibniz Institute for Information Infrastructure; Karlsruhe Institute of Technology (KIT), Institute AIFB"
+    orcid: "https://orcid.org/0000-0001-7069-9804"
+url: "https://github.com/ISE-FIZKarlsruhe/context-or-skill"
+repository-code: "https://github.com/ISE-FIZKarlsruhe/context-or-skill"
+license: MIT
+keywords:
+  - knowledge graph question answering
+  - SPARQL
+  - large language models
+  - LLM agents
+  - Model Context Protocol
+  - materials science
+  - Basic Formal Ontology
+references:
+  - type: dataset
+    title: "MatWerk Knowledge Graph -- RDF Dumps (v2.2.1)"
+    authors:
+      - family-names: Sack
+        given-names: Harald
+      - family-names: Waitelonis
+        given-names: Jörg
+      - family-names: Norouzi
+        given-names: Ebrahim
+      - family-names: Beygi Nasrabadi
+        given-names: Hossein
+    publisher:
+      name: Zenodo
+    year: 2026
+    version: "v2.2.1"
+    doi: "10.5281/zenodo.23531121"
+    license: CC-BY-4.0
+    notes: "The release on which the benchmark's gold queries and all records were computed."

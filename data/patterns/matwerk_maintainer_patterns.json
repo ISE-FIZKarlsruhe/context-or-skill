@@ -1,0 +1,2750 @@
+[
+ {
+  "id": "mwp_agent",
+  "source": "NFDI-MatWerk KG docs/patterns/agent",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000102",
+  "class_label": "agent",
+  "pattern_name": "agent pattern: how a agent is described",
+  "description": "To represent a agent in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which agents (people, organisations, consortia) does the knowledge graph know?",
+   "Which agent is responsible for a given resource?",
+   "label",
+   "denoted by written name",
+   "label",
+   "written name",
+   "written name: has value"
+  ],
+  "competency_questions": [
+   "Which agents (people, organisations, consortia) does the knowledge graph know?",
+   "Which agent is responsible for a given resource?"
+  ],
+  "columns": [
+   {
+    "column": "label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "denoted by written name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?agent rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?agent obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 20.1
+   },
+   {
+    "name": "written name: has value",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?agent obo:IAO_0000235 ?writtenName2 . ?writtenName2 a obo:IAO_0000590 ; nfdi:NFDI_0001007 ?writtenNameHasValueValue .",
+    "coverage": 20.1
+   }
+  ],
+  "sparql_template": "?agent a nfdi:NFDI_0000102 .\n?agent rdfs:label ?label .  # label (100%)\n?agent obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (20.1%)\n?agent obo:IAO_0000235 ?writtenName2 . ?writtenName2 a obo:IAO_0000590 ; nfdi:NFDI_0001007 ?writtenNameHasValueValue .  # written name: has value (20.1%)",
+  "total_instances": 324,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_city",
+  "source": "NFDI-MatWerk KG docs/patterns/city",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000106",
+  "class_label": "city",
+  "pattern_name": "city pattern: how a city is described",
+  "description": "To represent a city in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "In which city and country is a given organisation or facility located?",
+   "Label",
+   "denoted by",
+   "Value",
+   "institutional identification",
+   "institutional identification: has value",
+   "label"
+  ],
+  "competency_questions": [
+   "In which city and country is a given organisation or facility located?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "denoted by",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Value",
+    "property": "nfdi:NFDI_0001007",
+    "meaning": "has value"
+   }
+  ],
+  "paths": [
+   {
+    "name": "institutional identification",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?city obo:IAO_0000235 ?institutionalIdentification . ?institutionalIdentification a obo:IAO_0000303 ; rdfs:label ?institutionalIdentificationVal .",
+    "coverage": 100.0
+   },
+   {
+    "name": "institutional identification: has value",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?city obo:IAO_0000235 ?institutionalIdentification2 . ?institutionalIdentification2 a obo:IAO_0000303 ; nfdi:NFDI_0001007 ?institutionalIdentificationHas .",
+    "coverage": 100.0
+   },
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?city rdfs:label ?label .",
+    "coverage": 100.0
+   }
+  ],
+  "sparql_template": "?city a nfdi:NFDI_0000106 .\n?city obo:IAO_0000235 ?institutionalIdentification . ?institutionalIdentification a obo:IAO_0000303 ; rdfs:label ?institutionalIdentificationVal .  # institutional identification (100%)\n?city obo:IAO_0000235 ?institutionalIdentification2 . ?institutionalIdentification2 a obo:IAO_0000303 ; nfdi:NFDI_0001007 ?institutionalIdentificationHas .  # institutional identification: has value (100%)\n?city rdfs:label ?label .  # label (100%)",
+  "total_instances": 19,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_collaboration",
+  "source": "NFDI-MatWerk KG docs/patterns/collaboration",
+  "class_iri": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001007",
+  "class_label": "joint efforting",
+  "pattern_name": "collaboration pattern: how a joint efforting is described",
+  "description": "To represent a joint efforting in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which international collaborations is NFDI-MatWerk part of?",
+   "Which organisations and researchers take part in a given collaboration?",
+   "Collabration title",
+   "Collabration partner",
+   "Consortium partner",
+   "Target",
+   "Status",
+   "occupies temporal region",
+   "Comment",
+   "collection",
+   "organization",
+   "title",
+   "title: has value",
+   "consortium",
+   "comment textual entity",
+   "one-dimensional temporal region"
+  ],
+  "competency_questions": [
+   "Which international collaborations is NFDI-MatWerk part of?",
+   "Which organisations and researchers take part in a given collaboration?"
+  ],
+  "columns": [
+   {
+    "column": "Collabration title",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Collabration partner",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "Consortium partner",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "Target",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "Status",
+    "property": "obo:RO_0000059",
+    "meaning": "concretizes"
+   },
+   {
+    "column": "occupies temporal region",
+    "property": "obo:BFO_0000199",
+    "meaning": "occupies temporal region"
+   },
+   {
+    "column": "Comment",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   }
+  ],
+  "paths": [
+   {
+    "name": "collection",
+    "property": "http://purl.obolibrary.org/obo/RO_0000057",
+    "template": "?jointEfforting obo:RO_0000057 ?collection . ?collection a nfdi:NFDI_0000107 ; rdfs:label ?collectionValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "organization",
+    "property": "http://purl.obolibrary.org/obo/RO_0000057",
+    "template": "?jointEfforting obo:RO_0000057 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "title",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?jointEfforting obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "title: has value",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?jointEfforting obo:IAO_0000235 ?title2 . ?title2 a nfdi:NFDI_0001019 ; nfdi:NFDI_0001007 ?titleHasValueValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "consortium",
+    "property": "http://purl.obolibrary.org/obo/RO_0000057",
+    "template": "?jointEfforting obo:RO_0000057 ?consortium . ?consortium a nfdi:NFDI_0000006 ; rdfs:label ?consortiumValue .",
+    "coverage": 60.0
+   },
+   {
+    "name": "comment textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?jointEfforting obo:IAO_0000235 ?commentTextualEntity . ?commentTextualEntity a nfdi:NFDI_0001036 ; rdfs:label ?commentTextualEntityValue .",
+    "coverage": 40.0
+   },
+   {
+    "name": "one-dimensional temporal region",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000199",
+    "template": "?jointEfforting obo:BFO_0000199 ?oneDimensionalTemporalRegion . ?oneDimensionalTemporalRegion a obo:BFO_0000038 ; rdfs:label ?oneDimensionalTemporalRegionVa .",
+    "coverage": 40.0
+   }
+  ],
+  "sparql_template": "?jointEfforting a mwo:MWO_0001007 .\n?jointEfforting obo:RO_0000057 ?collection . ?collection a nfdi:NFDI_0000107 ; rdfs:label ?collectionValue .  # collection (100%)\n?jointEfforting obo:RO_0000057 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .  # organization (100%)\n?jointEfforting obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .  # title (100%)\n?jointEfforting obo:IAO_0000235 ?title2 . ?title2 a nfdi:NFDI_0001019 ; nfdi:NFDI_0001007 ?titleHasValueValue .  # title: has value (100%)\n?jointEfforting obo:RO_0000057 ?consortium . ?consortium a nfdi:NFDI_0000006 ; rdfs:label ?consortiumValue .  # consortium (60%)\n?jointEfforting obo:IAO_0000235 ?commentTextualEntity . ?commentTextualEntity a nfdi:NFDI_0001036 ; rdfs:label ?commentTextualEntityValue .  # comment textual entity (40%)\n?jointEfforting obo:BFO_0000199 ?oneDimensionalTemporalRegion . ?oneDimensionalTemporalRegion a obo:BFO_0000038 ; rdfs:label ?oneDimensionalTemporalRegionVa .  # one-dimensional temporal region (40%)",
+  "total_instances": 5,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_dataportal",
+  "source": "NFDI-MatWerk KG docs/patterns/dataportal",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000123",
+  "class_label": "data portal",
+  "pattern_name": "dataportal pattern: how a data portal is described",
+  "description": "To represent a data portal in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which data portals and repositories does NFDI-MatWerk reference?",
+   "Which organisation hosts a given portal, and what access conditions apply?",
+   "Which data formats and PID systems does a given repository support?",
+   "Name",
+   "Link (URL/PID)",
+   "Link to repository",
+   "Short description",
+   "File formats",
+   "Conforms to a standard?",
+   "participates in contacting process",
+   "Associated Publication",
+   "Associated Institute",
+   "License",
+   "has url",
+   "title",
+   "textual description",
+   "contacting process",
+   "publication",
+   "licence",
+   "standard"
+  ],
+  "competency_questions": [
+   "Which data portals and repositories does NFDI-MatWerk reference?",
+   "Which organisation hosts a given portal, and what access conditions apply?",
+   "Which data formats and PID systems does a given repository support?"
+  ],
+  "columns": [
+   {
+    "column": "Name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Link (URL/PID)",
+    "property": "nfdi:NFDI_0001008",
+    "meaning": "has url"
+   },
+   {
+    "column": "Link to repository",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Short description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "File formats",
+    "property": "nfdi:NFDI_0000132",
+    "meaning": ""
+   },
+   {
+    "column": "Conforms to a standard?",
+    "property": "nfdi:NFDI_0000207",
+    "meaning": ""
+   },
+   {
+    "column": "participates in contacting process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "Associated Publication",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Associated Institute",
+    "property": "nfdi:NFDI_0000240",
+    "meaning": ""
+   },
+   {
+    "column": "License",
+    "property": "nfdi:NFDI_0000142",
+    "meaning": ""
+   }
+  ],
+  "paths": [
+   {
+    "name": "has url",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+    "template": "?dataPortal nfdi:NFDI_0001008 ?hasUrl .",
+    "coverage": 100.0
+   },
+   {
+    "name": "title",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataPortal obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .",
+    "coverage": 29.9
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataPortal obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 28.9
+   },
+   {
+    "name": "contacting process",
+    "property": "http://purl.obolibrary.org/obo/RO_0000056",
+    "template": "?dataPortal obo:RO_0000056 ?contactingProcess . ?contactingProcess a nfdi:NFDI_0000111 ; rdfs:label ?contactingProcessValue .",
+    "coverage": 11.3
+   },
+   {
+    "name": "publication",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataPortal obo:IAO_0000235 ?publication . ?publication a obo:IAO_0000311 ; rdfs:label ?publicationValue .",
+    "coverage": 8.8
+   },
+   {
+    "name": "licence",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000142",
+    "template": "?dataPortal nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .",
+    "coverage": 5.4
+   },
+   {
+    "name": "standard",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000207",
+    "template": "?dataPortal nfdi:NFDI_0000207 ?standard . ?standard a nfdi:NFDI_0000206 ; rdfs:label ?standardValue .",
+    "coverage": 4.9
+   }
+  ],
+  "sparql_template": "?dataPortal a nfdi:NFDI_0000123 .\n?dataPortal nfdi:NFDI_0001008 ?hasUrl .  # has url (100%)\n?dataPortal obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .  # title (29.9%)\n?dataPortal obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (28.9%)\n?dataPortal obo:RO_0000056 ?contactingProcess . ?contactingProcess a nfdi:NFDI_0000111 ; rdfs:label ?contactingProcessValue .  # contacting process (11.3%)\n?dataPortal obo:IAO_0000235 ?publication . ?publication a obo:IAO_0000311 ; rdfs:label ?publicationValue .  # publication (8.8%)\n?dataPortal nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .  # licence (5.4%)\n?dataPortal nfdi:NFDI_0000207 ?standard . ?standard a nfdi:NFDI_0000206 ; rdfs:label ?standardValue .  # standard (4.9%)",
+  "total_instances": 204,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_dataset",
+  "source": "NFDI-MatWerk KG docs/patterns/dataset",
+  "class_iri": "http://purl.obolibrary.org/obo/IAO_0001000",
+  "class_label": "data collection",
+  "pattern_name": "dataset pattern: how a data collection is described",
+  "description": "To represent a data collection in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which datasets does NFDI-MatWerk provide, and under which licence?",
+   "Who created a given dataset, and at which organisation?",
+   "Which dataset is described by a given metadata standard?",
+   "Which datasets relate to a given material or academic discipline?",
+   "Title",
+   "Field of research",
+   "Dataset participates in publishing process",
+   "Method",
+   "is about portion of matter",
+   "Short description",
+   "Data type(s)",
+   "License",
+   "Creator(s)",
+   "Creator(s) affiliation",
+   "Contributor(s)",
+   "Contributor(s) affiliation",
+   "Link (URL / PID)",
+   "Link to related Publication(s)",
+   "textual entity",
+   "publishing process",
+   "title",
+   "creator list",
+   "digital object identifier",
+   "digital object identifier: has url",
+   "institution list",
+   "licence",
+   "portion of matter",
+   "technological method specification"
+  ],
+  "competency_questions": [
+   "Which datasets does NFDI-MatWerk provide, and under which licence?",
+   "Who created a given dataset, and at which organisation?",
+   "Which dataset is described by a given metadata standard?",
+   "Which datasets relate to a given material or academic discipline?"
+  ],
+  "columns": [
+   {
+    "column": "Title",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Field of research",
+    "property": "nfdi:NFDI_0000211",
+    "meaning": ""
+   },
+   {
+    "column": "Dataset participates in publishing process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "Method",
+    "property": "nfdi:NFDI_0000216",
+    "meaning": ""
+   },
+   {
+    "column": "is about portion of matter",
+    "property": "obo:IAO_0000136",
+    "meaning": "is about"
+   },
+   {
+    "column": "Short description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Data type(s)",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "License",
+    "property": "nfdi:NFDI_0000142",
+    "meaning": ""
+   },
+   {
+    "column": "Creator(s)",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "Creator(s) affiliation",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "Contributor(s)",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "Contributor(s) affiliation",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "Link (URL / PID)",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Link to related Publication(s)",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   }
+  ],
+  "paths": [
+   {
+    "name": "textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataCollection obo:IAO_0000235 ?textualEntity . ?textualEntity a obo:IAO_0000300 ; rdfs:label ?textualEntityValue .",
+    "coverage": 55.7
+   },
+   {
+    "name": "publishing process",
+    "property": "http://purl.obolibrary.org/obo/RO_0000056",
+    "template": "?dataCollection obo:RO_0000056 ?publishingProcess . ?publishingProcess a obo:IAO_0000444 ; rdfs:label ?publishingProcessValue .",
+    "coverage": 49.2
+   },
+   {
+    "name": "title",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataCollection obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .",
+    "coverage": 45.9
+   },
+   {
+    "name": "creator list",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000051",
+    "template": "?dataCollection obo:BFO_0000051 ?creatorList . ?creatorList a nfdi:NFDI_0001032 ; rdfs:label ?creatorListValue .",
+    "coverage": 44.3
+   },
+   {
+    "name": "digital object identifier",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataCollection obo:IAO_0000235 ?digitalObjectIdentifier . ?digitalObjectIdentifier a nfdi:NFDI_0001037 ; rdfs:label ?digitalObjectIdentifierValue .",
+    "coverage": 44.3
+   },
+   {
+    "name": "digital object identifier: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataCollection obo:IAO_0000235 ?digitalObjectIdentifier2 . ?digitalObjectIdentifier2 a nfdi:NFDI_0001037 ; nfdi:NFDI_0001008 ?digitalObjectIdentifierHasUrlV .",
+    "coverage": 44.3
+   },
+   {
+    "name": "institution list",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000051",
+    "template": "?dataCollection obo:BFO_0000051 ?institutionList . ?institutionList a nfdi:NFDI_0001033 ; rdfs:label ?institutionListValue .",
+    "coverage": 37.7
+   },
+   {
+    "name": "licence",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000142",
+    "template": "?dataCollection nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .",
+    "coverage": 34.4
+   },
+   {
+    "name": "portion of matter",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000136",
+    "template": "?dataCollection obo:IAO_0000136 ?portionOfMatter . ?portionOfMatter a pmdco:PMD_0000001 ; rdfs:label ?portionOfMatterValue .",
+    "coverage": 27.9
+   },
+   {
+    "name": "technological method specification",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000216",
+    "template": "?dataCollection nfdi:NFDI_0000216 ?technologicalMethodSpecificati . ?technologicalMethodSpecificati a nfdi:NFDI_0000215 ; rdfs:label ?technologicalMethodSpecificati2 .",
+    "coverage": 27.9
+   }
+  ],
+  "sparql_template": "?dataCollection a obo:IAO_0001000 .\n?dataCollection obo:IAO_0000235 ?textualEntity . ?textualEntity a obo:IAO_0000300 ; rdfs:label ?textualEntityValue .  # textual entity (55.7%)\n?dataCollection obo:RO_0000056 ?publishingProcess . ?publishingProcess a obo:IAO_0000444 ; rdfs:label ?publishingProcessValue .  # publishing process (49.2%)\n?dataCollection obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .  # title (45.9%)\n?dataCollection obo:BFO_0000051 ?creatorList . ?creatorList a nfdi:NFDI_0001032 ; rdfs:label ?creatorListValue .  # creator list (44.3%)\n?dataCollection obo:IAO_0000235 ?digitalObjectIdentifier . ?digitalObjectIdentifier a nfdi:NFDI_0001037 ; rdfs:label ?digitalObjectIdentifierValue .  # digital object identifier (44.3%)\n?dataCollection obo:IAO_0000235 ?digitalObjectIdentifier2 . ?digitalObjectIdentifier2 a nfdi:NFDI_0001037 ; nfdi:NFDI_0001008 ?digitalObjectIdentifierHasUrlV .  # digital object identifier: has url (44.3%)\n?dataCollection obo:BFO_0000051 ?institutionList . ?institutionList a nfdi:NFDI_0001033 ; rdfs:label ?institutionListValue .  # institution list (37.7%)\n?dataCollection nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .  # licence (34.4%)\n?dataCollection obo:IAO_0000136 ?portionOfMatter . ?portionOfMatter a pmdco:PMD_0000001 ; rdfs:label ?portionOfMatterValue .  # portion of matter (27.9%)\n?dataCollection nfdi:NFDI_0000216 ?technologicalMethodSpecificati . ?technologicalMethodSpecificati a nfdi:NFDI_0000215 ; rdfs:label ?technologicalMethodSpecificati2 .  # technological method specification (27.9%)",
+  "total_instances": 61,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_event",
+  "source": "NFDI-MatWerk KG docs/patterns/event",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000018",
+  "class_label": "academic event",
+  "pattern_name": "event pattern: how a academic event is described",
+  "description": "To represent a academic event in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which academic events has NFDI-MatWerk organised, and when?",
+   "Which organisation or task area organised a given event, and how often does it recur?",
+   "Which publications or educational materials came out of a given event?",
+   "Contribution name",
+   "Short description",
+   "Link (URL / PID)",
+   "occupies temporal region",
+   "Number of participants",
+   "Frequency",
+   "Associated organization",
+   "Other participating consortia",
+   "Target audience",
+   "title",
+   "textual description",
+   "website",
+   "website: has url",
+   "one-dimensional temporal region"
+  ],
+  "competency_questions": [
+   "Which academic events has NFDI-MatWerk organised, and when?",
+   "Which organisation or task area organised a given event, and how often does it recur?",
+   "Which publications or educational materials came out of a given event?"
+  ],
+  "columns": [
+   {
+    "column": "Contribution name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Short description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Link (URL / PID)",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "occupies temporal region",
+    "property": "obo:BFO_0000199",
+    "meaning": "occupies temporal region"
+   },
+   {
+    "column": "Number of participants",
+    "property": "obo:RO_0002233",
+    "meaning": "has input"
+   },
+   {
+    "column": "Frequency",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Associated organization",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "Other participating consortia",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "Target audience",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   }
+  ],
+  "paths": [
+   {
+    "name": "title",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?academicEvent obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .",
+    "coverage": 98.6
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?academicEvent obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 9.5
+   },
+   {
+    "name": "website",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?academicEvent obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .",
+    "coverage": 9.5
+   },
+   {
+    "name": "website: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?academicEvent obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .",
+    "coverage": 9.5
+   },
+   {
+    "name": "one-dimensional temporal region",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000199",
+    "template": "?academicEvent obo:BFO_0000199 ?oneDimensionalTemporalRegion . ?oneDimensionalTemporalRegion a obo:BFO_0000038 ; rdfs:label ?oneDimensionalTemporalRegionVa .",
+    "coverage": 6.8
+   }
+  ],
+  "sparql_template": "?academicEvent a nfdi:NFDI_0000018 .\n?academicEvent obo:IAO_0000235 ?title . ?title a nfdi:NFDI_0001019 ; rdfs:label ?titleValue .  # title (98.6%)\n?academicEvent obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (9.5%)\n?academicEvent obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .  # website (9.5%)\n?academicEvent obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .  # website: has url (9.5%)\n?academicEvent obo:BFO_0000199 ?oneDimensionalTemporalRegion . ?oneDimensionalTemporalRegion a obo:BFO_0000038 ; rdfs:label ?oneDimensionalTemporalRegionVa .  # one-dimensional temporal region (6.8%)",
+  "total_instances": 148,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_fdos",
+  "source": "NFDI-MatWerk KG docs/patterns/fdos",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001037",
+  "class_label": "digital object identifier",
+  "pattern_name": "fdos pattern: how a digital object identifier is described",
+  "description": "To represent a digital object identifier in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which FAIR Digital Objects has NFDI-MatWerk registered?",
+   "What is the persistent identifier of a given FDO, and which dataset does it denote?",
+   "File name",
+   "part of dataset",
+   "has url",
+   "has url",
+   "label"
+  ],
+  "competency_questions": [
+   "Which FAIR Digital Objects has NFDI-MatWerk registered?",
+   "What is the persistent identifier of a given FDO, and which dataset does it denote?"
+  ],
+  "columns": [
+   {
+    "column": "File name",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "part of dataset",
+    "property": "obo:BFO_0000050",
+    "meaning": "part of"
+   },
+   {
+    "column": "has url",
+    "property": "nfdi:NFDI_0001008",
+    "meaning": "has url"
+   }
+  ],
+  "paths": [
+   {
+    "name": "has url",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001008",
+    "template": "?digitalObjectIdentifier nfdi:NFDI_0001008 ?hasUrl .",
+    "coverage": 100.0
+   },
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?digitalObjectIdentifier rdfs:label ?label .",
+    "coverage": 100.0
+   }
+  ],
+  "sparql_template": "?digitalObjectIdentifier a nfdi:NFDI_0001037 .\n?digitalObjectIdentifier nfdi:NFDI_0001008 ?hasUrl .  # has url (100%)\n?digitalObjectIdentifier rdfs:label ?label .  # label (100%)",
+  "total_instances": 176,
+  "frequency_pct": "",
+  "hops": 1
+ },
+ {
+  "id": "mwp_instrument",
+  "source": "NFDI-MatWerk KG docs/patterns/instrument",
+  "class_iri": "https://w3id.org/pmd/co/PMD_0000602",
+  "class_label": "device",
+  "pattern_name": "instrument pattern: how a device is described",
+  "description": "To represent a Gerät in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which instruments are available, and at which organisation or facility?",
+   "Which instrument produced the data in a given dataset?",
+   "Which measurement methods does an instrument support?",
+   "Instrument name",
+   "Description",
+   "Manufacturer",
+   "Model",
+   "Serial Number",
+   "Technology",
+   "Owner",
+   "participates in contacting process",
+   "participates in manufacturing process",
+   "written name",
+   "agent",
+   "manufacturing process",
+   "organization",
+   "textual description",
+   "model number",
+   "organization: has acronym",
+   "contacting process",
+   "academic discipline"
+  ],
+  "competency_questions": [
+   "Which instruments are available, and at which organisation or facility?",
+   "Which instrument produced the data in a given dataset?",
+   "Which measurement methods does an instrument support?"
+  ],
+  "columns": [
+   {
+    "column": "Instrument name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Manufacturer",
+    "property": "nfdi:NFDI_0000240",
+    "meaning": ""
+   },
+   {
+    "column": "Model",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Serial Number",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Technology",
+    "property": "nfdi:NFDI_0000216",
+    "meaning": ""
+   },
+   {
+    "column": "Owner",
+    "property": "nfdi:NFDI_0000240",
+    "meaning": ""
+   },
+   {
+    "column": "participates in contacting process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "participates in manufacturing process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   }
+  ],
+  "paths": [
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?device obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "agent",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?device nfdi:NFDI_0000240 ?agent . ?agent a nfdi:NFDI_0000102 ; rdfs:label ?agentValue .",
+    "coverage": 90.9
+   },
+   {
+    "name": "manufacturing process",
+    "property": "http://purl.obolibrary.org/obo/RO_0000056",
+    "template": "?device obo:RO_0000056 ?manufacturingProcess . ?manufacturingProcess a pmdco:PMD_0000833 ; rdfs:label ?manufacturingProcessValue .",
+    "coverage": 90.9
+   },
+   {
+    "name": "organization",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?device nfdi:NFDI_0000240 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .",
+    "coverage": 81.8
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?device obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 72.7
+   },
+   {
+    "name": "model number",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?device obo:IAO_0000235 ?modelNumber . ?modelNumber a obo:IAO_0000017 ; rdfs:label ?modelNumberValue .",
+    "coverage": 63.6
+   },
+   {
+    "name": "organization: has acronym",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?device nfdi:NFDI_0000240 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .",
+    "coverage": 45.5
+   },
+   {
+    "name": "contacting process",
+    "property": "http://purl.obolibrary.org/obo/RO_0000056",
+    "template": "?device obo:RO_0000056 ?contactingProcess . ?contactingProcess a nfdi:NFDI_0000111 ; rdfs:label ?contactingProcessValue .",
+    "coverage": 36.4
+   },
+   {
+    "name": "academic discipline",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000216",
+    "template": "?device nfdi:NFDI_0000216 ?academicDiscipline . ?academicDiscipline a nfdi:NFDI_0000100 ; rdfs:label ?academicDisciplineValue .",
+    "coverage": 9.1
+   }
+  ],
+  "sparql_template": "?device a pmdco:PMD_0000602 .\n?device obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (100%)\n?device nfdi:NFDI_0000240 ?agent . ?agent a nfdi:NFDI_0000102 ; rdfs:label ?agentValue .  # agent (90.9%)\n?device obo:RO_0000056 ?manufacturingProcess . ?manufacturingProcess a pmdco:PMD_0000833 ; rdfs:label ?manufacturingProcessValue .  # manufacturing process (90.9%)\n?device nfdi:NFDI_0000240 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .  # organization (81.8%)\n?device obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (72.7%)\n?device obo:IAO_0000235 ?modelNumber . ?modelNumber a obo:IAO_0000017 ; rdfs:label ?modelNumberValue .  # model number (63.6%)\n?device nfdi:NFDI_0000240 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .  # organization: has acronym (45.5%)\n?device obo:RO_0000056 ?contactingProcess . ?contactingProcess a nfdi:NFDI_0000111 ; rdfs:label ?contactingProcessValue .  # contacting process (36.4%)\n?device nfdi:NFDI_0000216 ?academicDiscipline . ?academicDiscipline a nfdi:NFDI_0000100 ; rdfs:label ?academicDisciplineValue .  # academic discipline (9.1%)",
+  "total_instances": 11,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_largescalefacility",
+  "source": "NFDI-MatWerk KG docs/patterns/largescalefacility",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001206",
+  "class_label": "large scale facility",
+  "pattern_name": "largescalefacility pattern: how a large scale facility is described",
+  "description": "To represent a large scale facility in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which large-scale facilities are available to the MatWerk community?",
+   "Which organisation hosts a given facility, and which instruments does it house?",
+   "Name",
+   "Acronym",
+   "Description",
+   "is output of process",
+   "service process",
+   "written name",
+   "textual description"
+  ],
+  "competency_questions": [
+   "Which large-scale facilities are available to the MatWerk community?",
+   "Which organisation hosts a given facility, and which instruments does it house?"
+  ],
+  "columns": [
+   {
+    "column": "Name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Acronym",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "is output of process",
+    "property": "obo:RO_0002353",
+    "meaning": "output of"
+   }
+  ],
+  "paths": [
+   {
+    "name": "service process",
+    "property": "http://purl.obolibrary.org/obo/RO_0002353",
+    "template": "?largeScaleFacility obo:RO_0002353 ?serviceProcess . ?serviceProcess a nfdi:NFDI_0000101 ; rdfs:label ?serviceProcessValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?largeScaleFacility obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?largeScaleFacility obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 62.5
+   }
+  ],
+  "sparql_template": "?largeScaleFacility a nfdi:NFDI_0001206 .\n?largeScaleFacility obo:RO_0002353 ?serviceProcess . ?serviceProcess a nfdi:NFDI_0000101 ; rdfs:label ?serviceProcessValue .  # service process (100%)\n?largeScaleFacility obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (100%)\n?largeScaleFacility obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (62.5%)",
+  "total_instances": 8,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_materials",
+  "source": "NFDI-MatWerk KG docs/patterns/materials",
+  "class_iri": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001099",
+  "class_label": "material identifier",
+  "pattern_name": "materials pattern: how a material identifier is described",
+  "description": "To represent a material identifier in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which materials are described in the knowledge graph?",
+   "Which datasets, publications or instruments concern a given material?",
+   "Label",
+   "Value",
+   "has value",
+   "label"
+  ],
+  "competency_questions": [
+   "Which materials are described in the knowledge graph?",
+   "Which datasets, publications or instruments concern a given material?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Value",
+    "property": "nfdi:NFDI_0001007",
+    "meaning": "has value"
+   }
+  ],
+  "paths": [
+   {
+    "name": "has value",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007",
+    "template": "?materialIdentifier nfdi:NFDI_0001007 ?hasValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?materialIdentifier rdfs:label ?label .",
+    "coverage": 100.0
+   }
+  ],
+  "sparql_template": "?materialIdentifier a mwo:MWO_0001099 .\n?materialIdentifier nfdi:NFDI_0001007 ?hasValue .  # has value (100%)\n?materialIdentifier rdfs:label ?label .  # label (100%)",
+  "total_instances": 25,
+  "frequency_pct": "",
+  "hops": 1
+ },
+ {
+  "id": "mwp_matwerkiuc",
+  "source": "NFDI-MatWerk KG docs/patterns/matwerkiuc",
+  "class_iri": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001026",
+  "class_label": "infrastructure use case",
+  "pattern_name": "matwerkiuc pattern: how a infrastructure use case is described",
+  "description": "To represent a infrastructure use case in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which infrastructure use cases exist, and which task area does each belong to?",
+   "Which datasets, software and services does a given use case produce or consume?",
+   "Which organisations collaborate on a given infrastructure use case?",
+   "Label",
+   "IUC Name",
+   "Main task area",
+   "Related task area",
+   "participates in Project collabrations",
+   "Main requirements",
+   "Material/Data description",
+   "Main success scenario",
+   "Added value for matwerk community",
+   "participates in process",
+   "is output of",
+   "has role",
+   "label",
+   "objective specification",
+   "written name",
+   "added value textual entity",
+   "measure textual entity",
+   "requirements textual entity",
+   "textual description"
+  ],
+  "competency_questions": [
+   "Which infrastructure use cases exist, and which task area does each belong to?",
+   "Which datasets, software and services does a given use case produce or consume?",
+   "Which organisations collaborate on a given infrastructure use case?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "IUC Name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Main task area",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Related task area",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "participates in Project collabrations",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "Main requirements",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Material/Data description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Main success scenario",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Added value for matwerk community",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "participates in process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "is output of",
+    "property": "obo:RO_0002353",
+    "meaning": "output of"
+   },
+   {
+    "column": "has role",
+    "property": "obo:RO_0000087",
+    "meaning": "has role"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?infrastructureUseCase rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "objective specification",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000226",
+    "template": "?infrastructureUseCase nfdi:NFDI_0000226 ?objectiveSpecification . ?objectiveSpecification a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?infrastructureUseCase obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "added value textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?infrastructureUseCase obo:IAO_0000235 ?addedValueTextualEntity . ?addedValueTextualEntity a nfdi:NFDI_0001101 ; rdfs:label ?addedValueTextualEntityValue .",
+    "coverage": 85.0
+   },
+   {
+    "name": "measure textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?infrastructureUseCase obo:IAO_0000235 ?measureTextualEntity . ?measureTextualEntity a mwo:MWO_0001101 ; rdfs:label ?measureTextualEntityValue .",
+    "coverage": 85.0
+   },
+   {
+    "name": "requirements textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?infrastructureUseCase obo:IAO_0000235 ?requirementsTextualEntity . ?requirementsTextualEntity a obo:IAO_0000642 ; rdfs:label ?requirementsTextualEntityValue .",
+    "coverage": 85.0
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?infrastructureUseCase obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 85.0
+   }
+  ],
+  "sparql_template": "?infrastructureUseCase a mwo:MWO_0001026 .\n?infrastructureUseCase rdfs:label ?label .  # label (100%)\n?infrastructureUseCase nfdi:NFDI_0000226 ?objectiveSpecification . ?objectiveSpecification a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .  # objective specification (100%)\n?infrastructureUseCase obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (100%)\n?infrastructureUseCase obo:IAO_0000235 ?addedValueTextualEntity . ?addedValueTextualEntity a nfdi:NFDI_0001101 ; rdfs:label ?addedValueTextualEntityValue .  # added value textual entity (85%)\n?infrastructureUseCase obo:IAO_0000235 ?measureTextualEntity . ?measureTextualEntity a mwo:MWO_0001101 ; rdfs:label ?measureTextualEntityValue .  # measure textual entity (85%)\n?infrastructureUseCase obo:IAO_0000235 ?requirementsTextualEntity . ?requirementsTextualEntity a obo:IAO_0000642 ; rdfs:label ?requirementsTextualEntityValue .  # requirements textual entity (85%)\n?infrastructureUseCase obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (85%)",
+  "total_instances": 20,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_matwerkpp",
+  "source": "NFDI-MatWerk KG docs/patterns/matwerkpp",
+  "class_iri": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001029",
+  "class_label": "matwerk participant project",
+  "pattern_name": "matwerkpp pattern: how a matwerk participant project is described",
+  "description": "To represent a matwerk participant project in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which participant projects are part of NFDI-MatWerk?",
+   "Which organisation runs a given participant project, and who leads it?",
+   "Which resources has a participant project contributed to the knowledge graph?",
+   "Label",
+   "Participant Project collabration name",
+   "participates in contacting process",
+   "Material/Methodology Description",
+   "Engagement statistics",
+   "has participant",
+   "Related IUCs",
+   "Project collabration objectives",
+   "has part PP",
+   "participates in project",
+   "label",
+   "textual entity",
+   "written name",
+   "objective specification",
+   "textual description"
+  ],
+  "competency_questions": [
+   "Which participant projects are part of NFDI-MatWerk?",
+   "Which organisation runs a given participant project, and who leads it?",
+   "Which resources has a participant project contributed to the knowledge graph?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Participant Project collabration name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "participates in contacting process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "Material/Methodology Description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Engagement statistics",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "has participant",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "Related IUCs",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "Project collabration objectives",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "has part PP",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "participates in project",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?matwerkParticipantProject rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?matwerkParticipantProject obo:IAO_0000235 ?textualEntity . ?textualEntity a obo:IAO_0000300 ; rdfs:label ?textualEntityValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?matwerkParticipantProject obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "objective specification",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?matwerkParticipantProject obo:IAO_0000235 ?objectiveSpecification . ?objectiveSpecification a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .",
+    "coverage": 96.8
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?matwerkParticipantProject obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 96.8
+   }
+  ],
+  "sparql_template": "?matwerkParticipantProject a mwo:MWO_0001029 .\n?matwerkParticipantProject rdfs:label ?label .  # label (100%)\n?matwerkParticipantProject obo:IAO_0000235 ?textualEntity . ?textualEntity a obo:IAO_0000300 ; rdfs:label ?textualEntityValue .  # textual entity (100%)\n?matwerkParticipantProject obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (100%)\n?matwerkParticipantProject obo:IAO_0000235 ?objectiveSpecification . ?objectiveSpecification a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .  # objective specification (96.8%)\n?matwerkParticipantProject obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (96.8%)",
+  "total_instances": 31,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_matwerkta",
+  "source": "NFDI-MatWerk KG docs/patterns/matwerkta",
+  "class_iri": "http://purl.obolibrary.org/obo/IAO_0000005",
+  "class_label": "objective specification",
+  "pattern_name": "matwerkta pattern: how a objective specification is described",
+  "description": "To represent a objective specification in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which task areas make up NFDI-MatWerk, and what is each responsible for?",
+   "Which researchers and organisations contribute to a given task area?",
+   "Which infrastructure use cases and participant projects does a task area cover?",
+   "Label",
+   "Name",
+   "Main goals",
+   "Description",
+   "participates in process",
+   "Measures",
+   "Work Packages",
+   "has part",
+   "label",
+   "measure textual entity",
+   "objective specification",
+   "textual description",
+   "work package textual entity",
+   "written name"
+  ],
+  "competency_questions": [
+   "Which task areas make up NFDI-MatWerk, and what is each responsible for?",
+   "Which researchers and organisations contribute to a given task area?",
+   "Which infrastructure use cases and participant projects does a task area cover?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Main goals",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "participates in process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "Measures",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Work Packages",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "has part",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?objectiveSpecification rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "measure textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?objectiveSpecification obo:IAO_0000235 ?measureTextualEntity . ?measureTextualEntity a mwo:MWO_0001101 ; rdfs:label ?measureTextualEntityValue .",
+    "coverage": 12.8
+   },
+   {
+    "name": "objective specification",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000226",
+    "template": "?objectiveSpecification nfdi:NFDI_0000226 ?objectiveSpecification2 . ?objectiveSpecification2 a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .",
+    "coverage": 12.8
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?objectiveSpecification obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 12.8
+   },
+   {
+    "name": "work package textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?objectiveSpecification obo:IAO_0000235 ?workPackageTextualEntity . ?workPackageTextualEntity a nfdi:NFDI_0001035 ; rdfs:label ?workPackageTextualEntityValue .",
+    "coverage": 12.8
+   },
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?objectiveSpecification obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 12.8
+   }
+  ],
+  "sparql_template": "?objectiveSpecification a obo:IAO_0000005 .\n?objectiveSpecification rdfs:label ?label .  # label (100%)\n?objectiveSpecification obo:IAO_0000235 ?measureTextualEntity . ?measureTextualEntity a mwo:MWO_0001101 ; rdfs:label ?measureTextualEntityValue .  # measure textual entity (12.8%)\n?objectiveSpecification nfdi:NFDI_0000226 ?objectiveSpecification2 . ?objectiveSpecification2 a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .  # objective specification (12.8%)\n?objectiveSpecification obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (12.8%)\n?objectiveSpecification obo:IAO_0000235 ?workPackageTextualEntity . ?workPackageTextualEntity a nfdi:NFDI_0001035 ; rdfs:label ?workPackageTextualEntityValue .  # work package textual entity (12.8%)\n?objectiveSpecification obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (12.8%)",
+  "total_instances": 39,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_ontologies",
+  "source": "NFDI-MatWerk KG docs/patterns/ontologies",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000023",
+  "class_label": "ontology",
+  "pattern_name": "ontologies pattern: how a ontology is described",
+  "description": "To represent a ontology in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which ontologies are used or developed in NFDI-MatWerk?",
+   "What is the version and licence of a given ontology, and where is it published?",
+   "Which ontology is reused by a given metadata standard or knowledge graph?",
+   "Name",
+   "Link (URL / PID) to repository",
+   "Link (URL / PID) to documentation",
+   "Short description",
+   "License",
+   "Acronym",
+   "written name",
+   "document",
+   "document: has url",
+   "source code repository",
+   "source code repository: has url",
+   "textual description",
+   "licence"
+  ],
+  "competency_questions": [
+   "Which ontologies are used or developed in NFDI-MatWerk?",
+   "What is the version and licence of a given ontology, and where is it published?",
+   "Which ontology is reused by a given metadata standard or knowledge graph?"
+  ],
+  "columns": [
+   {
+    "column": "Name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Link (URL / PID) to repository",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Link (URL / PID) to documentation",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Short description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "License",
+    "property": "nfdi:NFDI_0000142",
+    "meaning": ""
+   },
+   {
+    "column": "Acronym",
+    "property": "nfdi:NFDI_0010015",
+    "meaning": "has acronym"
+   }
+  ],
+  "paths": [
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?ontology obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 96.3
+   },
+   {
+    "name": "document",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?ontology obo:IAO_0000235 ?document . ?document a obo:IAO_0000310 ; rdfs:label ?documentValue .",
+    "coverage": 92.7
+   },
+   {
+    "name": "document: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?ontology obo:IAO_0000235 ?document2 . ?document2 a obo:IAO_0000310 ; nfdi:NFDI_0001008 ?documentHasUrlValue .",
+    "coverage": 92.7
+   },
+   {
+    "name": "source code repository",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?ontology obo:IAO_0000235 ?sourceCodeRepository . ?sourceCodeRepository a nfdi:NFDI_0000030 ; rdfs:label ?sourceCodeRepositoryValue .",
+    "coverage": 92.7
+   },
+   {
+    "name": "source code repository: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?ontology obo:IAO_0000235 ?sourceCodeRepository2 . ?sourceCodeRepository2 a nfdi:NFDI_0000030 ; nfdi:NFDI_0001008 ?sourceCodeRepositoryHasUrlValu .",
+    "coverage": 92.7
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?ontology obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 84.4
+   },
+   {
+    "name": "licence",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000142",
+    "template": "?ontology nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .",
+    "coverage": 63.3
+   }
+  ],
+  "sparql_template": "?ontology a nfdi:NFDI_0000023 .\n?ontology obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (96.3%)\n?ontology obo:IAO_0000235 ?document . ?document a obo:IAO_0000310 ; rdfs:label ?documentValue .  # document (92.7%)\n?ontology obo:IAO_0000235 ?document2 . ?document2 a obo:IAO_0000310 ; nfdi:NFDI_0001008 ?documentHasUrlValue .  # document: has url (92.7%)\n?ontology obo:IAO_0000235 ?sourceCodeRepository . ?sourceCodeRepository a nfdi:NFDI_0000030 ; rdfs:label ?sourceCodeRepositoryValue .  # source code repository (92.7%)\n?ontology obo:IAO_0000235 ?sourceCodeRepository2 . ?sourceCodeRepository2 a nfdi:NFDI_0000030 ; nfdi:NFDI_0001008 ?sourceCodeRepositoryHasUrlValu .  # source code repository: has url (92.7%)\n?ontology obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (84.4%)\n?ontology nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .  # licence (63.3%)",
+  "total_instances": 109,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_organization",
+  "source": "NFDI-MatWerk KG docs/patterns/organization",
+  "class_iri": "http://purl.obolibrary.org/obo/OBI_0000245",
+  "class_label": "organization",
+  "pattern_name": "organization pattern: how a organization is described",
+  "description": "To represent a organization in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which organisations participate in NFDI-MatWerk?",
+   "What is an organisation's ROR identifier, and in which city is it located?",
+   "Which organisation is the parent of a given institute?",
+   "Which researchers, instruments and facilities belong to a given organisation?",
+   "Label",
+   "Institution name",
+   "DE label",
+   "Acronym",
+   "City",
+   "Zip Code",
+   "country",
+   "Institute Website",
+   "Parent organization",
+   "ROR ID",
+   "label",
+   "institutional identification",
+   "institutional identification: has value",
+   "country",
+   "city",
+   "has acronym",
+   "ROR identifier",
+   "ROR identifier: has url",
+   "website",
+   "website: has url",
+   "zone improvement plan code",
+   "organization",
+   "organization: has acronym"
+  ],
+  "competency_questions": [
+   "Which organisations participate in NFDI-MatWerk?",
+   "What is an organisation's ROR identifier, and in which city is it located?",
+   "Which organisation is the parent of a given institute?",
+   "Which researchers, instruments and facilities belong to a given organisation?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Institution name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "DE label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Acronym",
+    "property": "nfdi:NFDI_0010015",
+    "meaning": "has acronym"
+   },
+   {
+    "column": "City",
+    "property": "obo:RO_0001025",
+    "meaning": "located in"
+   },
+   {
+    "column": "Zip Code",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "country",
+    "property": "obo:RO_0001025",
+    "meaning": "located in"
+   },
+   {
+    "column": "Institute Website",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Parent organization",
+    "property": "nfdi:NFDI_0000182",
+    "meaning": ""
+   },
+   {
+    "column": "ROR ID",
+    "property": "nfdi:NFDI_0001006",
+    "meaning": ""
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?organization rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "institutional identification",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?organization obo:IAO_0000235 ?institutionalIdentification . ?institutionalIdentification a obo:IAO_0000303 ; rdfs:label ?institutionalIdentificationVal .",
+    "coverage": 39.3
+   },
+   {
+    "name": "institutional identification: has value",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?organization obo:IAO_0000235 ?institutionalIdentification2 . ?institutionalIdentification2 a obo:IAO_0000303 ; nfdi:NFDI_0001007 ?institutionalIdentificationHas .",
+    "coverage": 39.3
+   },
+   {
+    "name": "country",
+    "property": "http://purl.obolibrary.org/obo/RO_0001025",
+    "template": "?organization obo:RO_0001025 ?country . ?country a nfdi:NFDI_0000119 ; rdfs:label ?countryValue .",
+    "coverage": 29.7
+   },
+   {
+    "name": "city",
+    "property": "http://purl.obolibrary.org/obo/RO_0001025",
+    "template": "?organization obo:RO_0001025 ?city . ?city a nfdi:NFDI_0000106 ; rdfs:label ?cityValue .",
+    "coverage": 26.9
+   },
+   {
+    "name": "has acronym",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0010015",
+    "template": "?organization nfdi:NFDI_0010015 ?hasAcronym .",
+    "coverage": 20.0
+   },
+   {
+    "name": "ROR identifier",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+    "template": "?organization nfdi:NFDI_0001006 ?rorIdentifier . ?rorIdentifier a nfdi:NFDI_0001013 ; rdfs:label ?rorIdentifierValue .",
+    "coverage": 19.3
+   },
+   {
+    "name": "ROR identifier: has url",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+    "template": "?organization nfdi:NFDI_0001006 ?rorIdentifier2 . ?rorIdentifier2 a nfdi:NFDI_0001013 ; nfdi:NFDI_0001008 ?rorIdentifierHasUrlValue .",
+    "coverage": 19.3
+   },
+   {
+    "name": "website",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?organization obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .",
+    "coverage": 18.6
+   },
+   {
+    "name": "website: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?organization obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .",
+    "coverage": 18.6
+   },
+   {
+    "name": "zone improvement plan code",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?organization obo:IAO_0000235 ?zoneImprovementPlanCode . ?zoneImprovementPlanCode a nfdi:NFDI_0001042 ; rdfs:label ?zoneImprovementPlanCodeValue .",
+    "coverage": 18.6
+   },
+   {
+    "name": "organization",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000182",
+    "template": "?organization nfdi:NFDI_0000182 ?organization2 . ?organization2 a obo:OBI_0000245 ; rdfs:label ?organizationValue .",
+    "coverage": 16.6
+   },
+   {
+    "name": "organization: has acronym",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000182",
+    "template": "?organization nfdi:NFDI_0000182 ?organization3 . ?organization3 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .",
+    "coverage": 5.5
+   }
+  ],
+  "sparql_template": "?organization a obo:OBI_0000245 .\n?organization rdfs:label ?label .  # label (100%)\n?organization obo:IAO_0000235 ?institutionalIdentification . ?institutionalIdentification a obo:IAO_0000303 ; rdfs:label ?institutionalIdentificationVal .  # institutional identification (39.3%)\n?organization obo:IAO_0000235 ?institutionalIdentification2 . ?institutionalIdentification2 a obo:IAO_0000303 ; nfdi:NFDI_0001007 ?institutionalIdentificationHas .  # institutional identification: has value (39.3%)\n?organization obo:RO_0001025 ?country . ?country a nfdi:NFDI_0000119 ; rdfs:label ?countryValue .  # country (29.7%)\n?organization obo:RO_0001025 ?city . ?city a nfdi:NFDI_0000106 ; rdfs:label ?cityValue .  # city (26.9%)\n?organization nfdi:NFDI_0010015 ?hasAcronym .  # has acronym (20%)\n?organization nfdi:NFDI_0001006 ?rorIdentifier . ?rorIdentifier a nfdi:NFDI_0001013 ; rdfs:label ?rorIdentifierValue .  # ROR identifier (19.3%)\n?organization nfdi:NFDI_0001006 ?rorIdentifier2 . ?rorIdentifier2 a nfdi:NFDI_0001013 ; nfdi:NFDI_0001008 ?rorIdentifierHasUrlValue .  # ROR identifier: has url (19.3%)\n?organization obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .  # website (18.6%)\n?organization obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .  # website: has url (18.6%)\n?organization obo:IAO_0000235 ?zoneImprovementPlanCode . ?zoneImprovementPlanCode a nfdi:NFDI_0001042 ; rdfs:label ?zoneImprovementPlanCodeValue .  # zone improvement plan code (18.6%)\n?organization nfdi:NFDI_0000182 ?organization2 . ?organization2 a obo:OBI_0000245 ; rdfs:label ?organizationValue .  # organization (16.6%)\n?organization nfdi:NFDI_0000182 ?organization3 . ?organization3 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .  # organization: has acronym (5.5%)",
+  "total_instances": 145,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_people",
+  "source": "NFDI-MatWerk KG docs/patterns/people",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000004",
+  "class_label": "person",
+  "pattern_name": "people pattern: how a person is described",
+  "description": "To represent a person in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which researchers are involved in NFDI-MatWerk, and in which task area?",
+   "What is the ORCID iD of a given researcher, and which organisation are they affiliated with?",
+   "Which academic disciplines does a researcher work in?",
+   "Which datasets, software or publications is a given researcher a creator of?",
+   "Label",
+   "Title",
+   "First name",
+   "Last name",
+   "E-Mail",
+   "Academic discipline",
+   "ORCID ID",
+   "participates in",
+   "member of",
+   "label",
+   "family name",
+   "given name",
+   "organization",
+   "email address",
+   "organization: has acronym",
+   "ORCID identifier"
+  ],
+  "competency_questions": [
+   "Which researchers are involved in NFDI-MatWerk, and in which task area?",
+   "What is the ORCID iD of a given researcher, and which organisation are they affiliated with?",
+   "Which academic disciplines does a researcher work in?",
+   "Which datasets, software or publications is a given researcher a creator of?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Title",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "First name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Last name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "E-Mail",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Academic discipline",
+    "property": "nfdi:NFDI_0000211",
+    "meaning": ""
+   },
+   {
+    "column": "ORCID ID",
+    "property": "nfdi:NFDI_0001006",
+    "meaning": ""
+   },
+   {
+    "column": "participates in",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "member of",
+    "property": "obo:RO_0002350",
+    "meaning": "member of"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?person rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "family name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?person obo:IAO_0000235 ?familyName . ?familyName a obo:IAO_0020017 ; rdfs:label ?familyNameValue .",
+    "coverage": 92.3
+   },
+   {
+    "name": "given name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?person obo:IAO_0000235 ?givenName . ?givenName a obo:IAO_0020016 ; rdfs:label ?givenNameValue .",
+    "coverage": 92.3
+   },
+   {
+    "name": "organization",
+    "property": "http://purl.obolibrary.org/obo/RO_0002350",
+    "template": "?person obo:RO_0002350 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .",
+    "coverage": 92.3
+   },
+   {
+    "name": "email address",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?person obo:IAO_0000235 ?emailAddress . ?emailAddress a obo:IAO_0000429 ; rdfs:label ?emailAddressValue .",
+    "coverage": 86.2
+   },
+   {
+    "name": "organization: has acronym",
+    "property": "http://purl.obolibrary.org/obo/RO_0002350",
+    "template": "?person obo:RO_0002350 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .",
+    "coverage": 80.0
+   },
+   {
+    "name": "ORCID identifier",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+    "template": "?person nfdi:NFDI_0001006 ?orcidIdentifier .",
+    "coverage": 72.3
+   }
+  ],
+  "sparql_template": "?person a nfdi:NFDI_0000004 .\n?person rdfs:label ?label .  # label (100%)\n?person obo:IAO_0000235 ?familyName . ?familyName a obo:IAO_0020017 ; rdfs:label ?familyNameValue .  # family name (92.3%)\n?person obo:IAO_0000235 ?givenName . ?givenName a obo:IAO_0020016 ; rdfs:label ?givenNameValue .  # given name (92.3%)\n?person obo:RO_0002350 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .  # organization (92.3%)\n?person obo:IAO_0000235 ?emailAddress . ?emailAddress a obo:IAO_0000429 ; rdfs:label ?emailAddressValue .  # email address (86.2%)\n?person obo:RO_0002350 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .  # organization: has acronym (80%)\n?person nfdi:NFDI_0001006 ?orcidIdentifier .  # ORCID identifier (72.3%)",
+  "total_instances": 65,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_process",
+  "source": "NFDI-MatWerk KG docs/patterns/process",
+  "class_iri": "http://purl.obolibrary.org/obo/BFO_0000015",
+  "class_label": "process",
+  "pattern_name": "process pattern: how a process is described",
+  "description": "To represent a process in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which processes are recorded in the knowledge graph, and who participates in them?",
+   "Which role is realised in a given process, and over which period?",
+   "label",
+   "has participant",
+   "realizes role",
+   "occupies temporal region",
+   "Standard",
+   "concretizes",
+   "label",
+   "agent",
+   "agent: participates in",
+   "co spokesperson role",
+   "objective specification"
+  ],
+  "competency_questions": [
+   "Which processes are recorded in the knowledge graph, and who participates in them?",
+   "Which role is realised in a given process, and over which period?"
+  ],
+  "columns": [
+   {
+    "column": "label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "has participant",
+    "property": "obo:RO_0000057",
+    "meaning": "has participant"
+   },
+   {
+    "column": "realizes role",
+    "property": "obo:BFO_0000055",
+    "meaning": "realizes"
+   },
+   {
+    "column": "occupies temporal region",
+    "property": "obo:BFO_0000199",
+    "meaning": "occupies temporal region"
+   },
+   {
+    "column": "Standard",
+    "property": "nfdi:NFDI_0000207",
+    "meaning": ""
+   },
+   {
+    "column": "concretizes",
+    "property": "obo:RO_0000059",
+    "meaning": "concretizes"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?process rdfs:label ?label .",
+    "coverage": 51.6
+   },
+   {
+    "name": "agent",
+    "property": "http://purl.obolibrary.org/obo/RO_0000057",
+    "template": "?process obo:RO_0000057 ?agent . ?agent a nfdi:NFDI_0000102 ; rdfs:label ?agentValue .",
+    "coverage": 49.3
+   },
+   {
+    "name": "agent: participates in",
+    "property": "http://purl.obolibrary.org/obo/RO_0000057",
+    "template": "?process obo:RO_0000057 ?agent2 . ?agent2 a nfdi:NFDI_0000102 ; obo:RO_0000056 ?agentParticipatesInValue .",
+    "coverage": 49.3
+   },
+   {
+    "name": "co spokesperson role",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000055",
+    "template": "?process obo:BFO_0000055 ?coSpokespersonRole . ?coSpokespersonRole a nfdi:NFDI_0001058 ; rdfs:label ?coSpokespersonRoleValue .",
+    "coverage": 1.4
+   },
+   {
+    "name": "objective specification",
+    "property": "http://purl.obolibrary.org/obo/RO_0000059",
+    "template": "?process obo:RO_0000059 ?objectiveSpecification . ?objectiveSpecification a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .",
+    "coverage": 1.4
+   }
+  ],
+  "sparql_template": "?process a obo:BFO_0000015 .\n?process rdfs:label ?label .  # label (51.6%)\n?process obo:RO_0000057 ?agent . ?agent a nfdi:NFDI_0000102 ; rdfs:label ?agentValue .  # agent (49.3%)\n?process obo:RO_0000057 ?agent2 . ?agent2 a nfdi:NFDI_0000102 ; obo:RO_0000056 ?agentParticipatesInValue .  # agent: participates in (49.3%)\n?process obo:BFO_0000055 ?coSpokespersonRole . ?coSpokespersonRole a nfdi:NFDI_0001058 ; rdfs:label ?coSpokespersonRoleValue .  # co spokesperson role (1.4%)\n?process obo:RO_0000059 ?objectiveSpecification . ?objectiveSpecification a obo:IAO_0000005 ; rdfs:label ?objectiveSpecificationValue .  # objective specification (1.4%)",
+  "total_instances": 353,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_publication",
+  "source": "NFDI-MatWerk KG docs/patterns/publication",
+  "class_iri": "http://purl.obolibrary.org/obo/IAO_0000311",
+  "class_label": "publication",
+  "pattern_name": "publication pattern: how a publication is described",
+  "description": "To represent a publication in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which publications resulted from a given task area or infrastructure use case?",
+   "What is the DOI of a given publication, and who are its authors in order?",
+   "Which publications describe a given software, dataset or instrument?",
+   "In which year and through which publishing process did a publication appear?",
+   "label",
+   "denoted by title",
+   "Author(s)",
+   "Author(s) affiliation",
+   "DOI",
+   "participates in publishing process",
+   "label",
+   "document title",
+   "document title: has value",
+   "digital object identifier",
+   "digital object identifier: has url",
+   "author list",
+   "publishing process",
+   "institution list"
+  ],
+  "competency_questions": [
+   "Which publications resulted from a given task area or infrastructure use case?",
+   "What is the DOI of a given publication, and who are its authors in order?",
+   "Which publications describe a given software, dataset or instrument?",
+   "In which year and through which publishing process did a publication appear?"
+  ],
+  "columns": [
+   {
+    "column": "label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "denoted by title",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Author(s)",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "Author(s) affiliation",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "DOI",
+    "property": "nfdi:NFDI_0001006",
+    "meaning": ""
+   },
+   {
+    "column": "participates in publishing process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?publication rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "document title",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?publication obo:IAO_0000235 ?documentTitle . ?documentTitle a obo:IAO_0000305 ; rdfs:label ?documentTitleValue .",
+    "coverage": 82.1
+   },
+   {
+    "name": "document title: has value",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?publication obo:IAO_0000235 ?documentTitle2 . ?documentTitle2 a obo:IAO_0000305 ; nfdi:NFDI_0001007 ?documentTitleHasValueValue .",
+    "coverage": 82.1
+   },
+   {
+    "name": "digital object identifier",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+    "template": "?publication nfdi:NFDI_0001006 ?digitalObjectIdentifier . ?digitalObjectIdentifier a nfdi:NFDI_0001037 ; rdfs:label ?digitalObjectIdentifierValue .",
+    "coverage": 49.6
+   },
+   {
+    "name": "digital object identifier: has url",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001006",
+    "template": "?publication nfdi:NFDI_0001006 ?digitalObjectIdentifier2 . ?digitalObjectIdentifier2 a nfdi:NFDI_0001037 ; nfdi:NFDI_0001008 ?digitalObjectIdentifierHasUrlV .",
+    "coverage": 49.6
+   },
+   {
+    "name": "author list",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000051",
+    "template": "?publication obo:BFO_0000051 ?authorList . ?authorList a nfdi:NFDI_0001030 ; rdfs:label ?authorListValue .",
+    "coverage": 49.3
+   },
+   {
+    "name": "publishing process",
+    "property": "http://purl.obolibrary.org/obo/RO_0000056",
+    "template": "?publication obo:RO_0000056 ?publishingProcess . ?publishingProcess a obo:IAO_0000444 ; rdfs:label ?publishingProcessValue .",
+    "coverage": 3.2
+   },
+   {
+    "name": "institution list",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000051",
+    "template": "?publication obo:BFO_0000051 ?institutionList . ?institutionList a nfdi:NFDI_0001033 ; rdfs:label ?institutionListValue .",
+    "coverage": 2.5
+   }
+  ],
+  "sparql_template": "?publication a obo:IAO_0000311 .\n?publication rdfs:label ?label .  # label (100%)\n?publication obo:IAO_0000235 ?documentTitle . ?documentTitle a obo:IAO_0000305 ; rdfs:label ?documentTitleValue .  # document title (82.1%)\n?publication obo:IAO_0000235 ?documentTitle2 . ?documentTitle2 a obo:IAO_0000305 ; nfdi:NFDI_0001007 ?documentTitleHasValueValue .  # document title: has value (82.1%)\n?publication nfdi:NFDI_0001006 ?digitalObjectIdentifier . ?digitalObjectIdentifier a nfdi:NFDI_0001037 ; rdfs:label ?digitalObjectIdentifierValue .  # digital object identifier (49.6%)\n?publication nfdi:NFDI_0001006 ?digitalObjectIdentifier2 . ?digitalObjectIdentifier2 a nfdi:NFDI_0001037 ; nfdi:NFDI_0001008 ?digitalObjectIdentifierHasUrlV .  # digital object identifier: has url (49.6%)\n?publication obo:BFO_0000051 ?authorList . ?authorList a nfdi:NFDI_0001030 ; rdfs:label ?authorListValue .  # author list (49.3%)\n?publication obo:RO_0000056 ?publishingProcess . ?publishingProcess a obo:IAO_0000444 ; rdfs:label ?publishingProcessValue .  # publishing process (3.2%)\n?publication obo:BFO_0000051 ?institutionList . ?institutionList a nfdi:NFDI_0001033 ; rdfs:label ?institutionListValue .  # institution list (2.5%)",
+  "total_instances": 280,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_role",
+  "source": "NFDI-MatWerk KG docs/patterns/role",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000114",
+  "class_label": "contact point role",
+  "pattern_name": "role pattern: how a contact point role is described",
+  "description": "To represent a contact point role in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which role does a given person or organisation bear, and in what context?",
+   "Which contact point is responsible for a given resource?",
+   "label",
+   "role email",
+   "role website",
+   "denoted by written name",
+   "role of",
+   "agent",
+   "label",
+   "email address",
+   "website",
+   "website: has url"
+  ],
+  "competency_questions": [
+   "Which role does a given person or organisation bear, and in what context?",
+   "Which contact point is responsible for a given resource?"
+  ],
+  "columns": [
+   {
+    "column": "label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "role email",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "role website",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "denoted by written name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "role of",
+    "property": "obo:RO_0000081",
+    "meaning": "role of"
+   }
+  ],
+  "paths": [
+   {
+    "name": "agent",
+    "property": "http://purl.obolibrary.org/obo/RO_0000081",
+    "template": "?contactPointRole obo:RO_0000081 ?agent . ?agent a nfdi:NFDI_0000102 ; rdfs:label ?agentValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?contactPointRole rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "email address",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?contactPointRole obo:IAO_0000235 ?emailAddress . ?emailAddress a obo:IAO_0000429 ; rdfs:label ?emailAddressValue .",
+    "coverage": 77.6
+   },
+   {
+    "name": "website",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?contactPointRole obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .",
+    "coverage": 44.9
+   },
+   {
+    "name": "website: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?contactPointRole obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .",
+    "coverage": 44.9
+   }
+  ],
+  "sparql_template": "?contactPointRole a nfdi:NFDI_0000114 .\n?contactPointRole obo:RO_0000081 ?agent . ?agent a nfdi:NFDI_0000102 ; rdfs:label ?agentValue .  # agent (100%)\n?contactPointRole rdfs:label ?label .  # label (100%)\n?contactPointRole obo:IAO_0000235 ?emailAddress . ?emailAddress a obo:IAO_0000429 ; rdfs:label ?emailAddressValue .  # email address (77.6%)\n?contactPointRole obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .  # website (44.9%)\n?contactPointRole obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .  # website: has url (44.9%)",
+  "total_instances": 98,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_service",
+  "source": "NFDI-MatWerk KG docs/patterns/service",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000232",
+  "class_label": "service product",
+  "pattern_name": "service pattern: how a service product is described",
+  "description": "To represent a service product in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which services does NFDI-MatWerk offer, and who provides them?",
+   "Which service supports a given infrastructure use case?",
+   "How is a given service accessed, and by whom is it maintained?",
+   "is output of service process",
+   "Service name",
+   "Consortium partner",
+   "Participating consortia",
+   "Status",
+   "Service link",
+   "Documentation link",
+   "Source code link",
+   "Academic decipline",
+   "Funding",
+   "Sustainability",
+   "Storage Service capacity",
+   "written name",
+   "organization",
+   "organization: has acronym",
+   "academic discipline",
+   "sustainability datum",
+   "data storage capacity datum",
+   "consortium"
+  ],
+  "competency_questions": [
+   "Which services does NFDI-MatWerk offer, and who provides them?",
+   "Which service supports a given infrastructure use case?",
+   "How is a given service accessed, and by whom is it maintained?"
+  ],
+  "columns": [
+   {
+    "column": "is output of service process",
+    "property": "obo:RO_0002353",
+    "meaning": "output of"
+   },
+   {
+    "column": "Service name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Consortium partner",
+    "property": "nfdi:NFDI_0000240",
+    "meaning": ""
+   },
+   {
+    "column": "Participating consortia",
+    "property": "nfdi:NFDI_0000240",
+    "meaning": ""
+   },
+   {
+    "column": "Status",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Service link",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Documentation link",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Source code link",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Academic decipline",
+    "property": "nfdi:NFDI_0000211",
+    "meaning": ""
+   },
+   {
+    "column": "Funding",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Sustainability",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Storage Service capacity",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   }
+  ],
+  "paths": [
+   {
+    "name": "written name",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?serviceProduct obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .",
+    "coverage": 96.8
+   },
+   {
+    "name": "organization",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?serviceProduct nfdi:NFDI_0000240 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .",
+    "coverage": 67.7
+   },
+   {
+    "name": "organization: has acronym",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?serviceProduct nfdi:NFDI_0000240 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .",
+    "coverage": 64.5
+   },
+   {
+    "name": "academic discipline",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000211",
+    "template": "?serviceProduct nfdi:NFDI_0000211 ?academicDiscipline . ?academicDiscipline a nfdi:NFDI_0000100 ; rdfs:label ?academicDisciplineValue .",
+    "coverage": 59.1
+   },
+   {
+    "name": "sustainability datum",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?serviceProduct obo:IAO_0000235 ?sustainabilityDatum . ?sustainabilityDatum a mwo:MWO_0001034 ; rdfs:label ?sustainabilityDatumValue .",
+    "coverage": 38.7
+   },
+   {
+    "name": "data storage capacity datum",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?serviceProduct obo:IAO_0000235 ?dataStorageCapacityDatum . ?dataStorageCapacityDatum a mwo:MWO_0001035 ; rdfs:label ?dataStorageCapacityDatumValue .",
+    "coverage": 25.8
+   },
+   {
+    "name": "consortium",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?serviceProduct nfdi:NFDI_0000240 ?consortium . ?consortium a nfdi:NFDI_0000006 ; rdfs:label ?consortiumValue .",
+    "coverage": 14.0
+   }
+  ],
+  "sparql_template": "?serviceProduct a nfdi:NFDI_0000232 .\n?serviceProduct obo:IAO_0000235 ?writtenName . ?writtenName a obo:IAO_0000590 ; rdfs:label ?writtenNameValue .  # written name (96.8%)\n?serviceProduct nfdi:NFDI_0000240 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .  # organization (67.7%)\n?serviceProduct nfdi:NFDI_0000240 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .  # organization: has acronym (64.5%)\n?serviceProduct nfdi:NFDI_0000211 ?academicDiscipline . ?academicDiscipline a nfdi:NFDI_0000100 ; rdfs:label ?academicDisciplineValue .  # academic discipline (59.1%)\n?serviceProduct obo:IAO_0000235 ?sustainabilityDatum . ?sustainabilityDatum a mwo:MWO_0001034 ; rdfs:label ?sustainabilityDatumValue .  # sustainability datum (38.7%)\n?serviceProduct obo:IAO_0000235 ?dataStorageCapacityDatum . ?dataStorageCapacityDatum a mwo:MWO_0001035 ; rdfs:label ?dataStorageCapacityDatumValue .  # data storage capacity datum (25.8%)\n?serviceProduct nfdi:NFDI_0000240 ?consortium . ?consortium a nfdi:NFDI_0000006 ; rdfs:label ?consortiumValue .  # consortium (14%)",
+  "total_instances": 93,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_software",
+  "source": "NFDI-MatWerk KG docs/patterns/software",
+  "class_iri": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000121",
+  "class_label": "database software",
+  "pattern_name": "software pattern: how a database software is described",
+  "description": "To represent a database software in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which software does NFDI-MatWerk provide, and under which licence?",
+   "Where is the source-code repository of a given software, and what is its version?",
+   "Which software supports a given workflow or academic discipline?",
+   "Who develops and maintains a given software?",
+   "Software name",
+   "Short description",
+   "Subject area",
+   "Method",
+   "latest Version",
+   "Website link",
+   "Repository link",
+   "participates in contacting process",
+   "License",
+   "Runtime environment",
+   "Documentation link",
+   "Related software",
+   "Programming language",
+   "Associated project",
+   "Associated organization",
+   "Related publication",
+   "academic discipline",
+   "software title",
+   "website",
+   "website",
+   "website: has url",
+   "website: has url",
+   "software repository",
+   "software repository: has url",
+   "textual description",
+   "licence",
+   "version number",
+   "programming language",
+   "publication",
+   "contacting process",
+   "organization",
+   "organization: has acronym"
+  ],
+  "competency_questions": [
+   "Which software does NFDI-MatWerk provide, and under which licence?",
+   "Where is the source-code repository of a given software, and what is its version?",
+   "Which software supports a given workflow or academic discipline?",
+   "Who develops and maintains a given software?"
+  ],
+  "columns": [
+   {
+    "column": "Software name",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Short description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Subject area",
+    "property": "nfdi:NFDI_0000211",
+    "meaning": ""
+   },
+   {
+    "column": "Method",
+    "property": "nfdi:NFDI_0000216",
+    "meaning": ""
+   },
+   {
+    "column": "latest Version",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Website link",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "Repository link",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "participates in contacting process",
+    "property": "obo:RO_0000056",
+    "meaning": "participates in"
+   },
+   {
+    "column": "License",
+    "property": "nfdi:NFDI_0000142",
+    "meaning": ""
+   },
+   {
+    "column": "Runtime environment",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Documentation link",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Related software",
+    "property": "nfdi:NFDI_0000226",
+    "meaning": "is subject of"
+   },
+   {
+    "column": "Programming language",
+    "property": "nfdi:NFDI_0000187",
+    "meaning": ""
+   },
+   {
+    "column": "Associated project",
+    "property": "nfdi:NFDI_0000194",
+    "meaning": ""
+   },
+   {
+    "column": "Associated organization",
+    "property": "nfdi:NFDI_0000240",
+    "meaning": ""
+   },
+   {
+    "column": "Related publication",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   }
+  ],
+  "paths": [
+   {
+    "name": "academic discipline",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000211",
+    "template": "?databaseSoftware nfdi:NFDI_0000211 ?academicDiscipline . ?academicDiscipline a nfdi:NFDI_0000100 ; rdfs:label ?academicDisciplineValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "software title",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?softwareTitle . ?softwareTitle a nfdi:NFDI_0001000 ; rdfs:label ?softwareTitleValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "website",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "website",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000226",
+    "template": "?databaseSoftware nfdi:NFDI_0000226 ?website3 . ?website3 a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue2 .",
+    "coverage": 100.0
+   },
+   {
+    "name": "website: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .",
+    "coverage": 100.0
+   },
+   {
+    "name": "website: has url",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000226",
+    "template": "?databaseSoftware nfdi:NFDI_0000226 ?website4 . ?website4 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue2 .",
+    "coverage": 100.0
+   },
+   {
+    "name": "software repository",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?softwareRepository . ?softwareRepository a nfdi:NFDI_0001210 ; rdfs:label ?softwareRepositoryValue .",
+    "coverage": 66.7
+   },
+   {
+    "name": "software repository: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?softwareRepository2 . ?softwareRepository2 a nfdi:NFDI_0001210 ; nfdi:NFDI_0001008 ?softwareRepositoryHasUrlValue .",
+    "coverage": 66.7
+   },
+   {
+    "name": "textual description",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .",
+    "coverage": 66.7
+   },
+   {
+    "name": "licence",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000142",
+    "template": "?databaseSoftware nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .",
+    "coverage": 58.3
+   },
+   {
+    "name": "version number",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?versionNumber . ?versionNumber a obo:IAO_0000129 ; rdfs:label ?versionNumberValue .",
+    "coverage": 50.0
+   },
+   {
+    "name": "programming language",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000187",
+    "template": "?databaseSoftware nfdi:NFDI_0000187 ?programmingLanguage . ?programmingLanguage a obo:IAO_0000025 ; rdfs:label ?programmingLanguageValue .",
+    "coverage": 41.7
+   },
+   {
+    "name": "publication",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?databaseSoftware obo:IAO_0000235 ?publication . ?publication a obo:IAO_0000311 ; rdfs:label ?publicationValue .",
+    "coverage": 41.7
+   },
+   {
+    "name": "contacting process",
+    "property": "http://purl.obolibrary.org/obo/RO_0000056",
+    "template": "?databaseSoftware obo:RO_0000056 ?contactingProcess . ?contactingProcess a nfdi:NFDI_0000111 ; rdfs:label ?contactingProcessValue .",
+    "coverage": 25.0
+   },
+   {
+    "name": "organization",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?databaseSoftware nfdi:NFDI_0000240 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .",
+    "coverage": 16.7
+   },
+   {
+    "name": "organization: has acronym",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000240",
+    "template": "?databaseSoftware nfdi:NFDI_0000240 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .",
+    "coverage": 16.7
+   }
+  ],
+  "sparql_template": "?databaseSoftware a nfdi:NFDI_0000121 .\n?databaseSoftware nfdi:NFDI_0000211 ?academicDiscipline . ?academicDiscipline a nfdi:NFDI_0000100 ; rdfs:label ?academicDisciplineValue .  # academic discipline (100%)\n?databaseSoftware obo:IAO_0000235 ?softwareTitle . ?softwareTitle a nfdi:NFDI_0001000 ; rdfs:label ?softwareTitleValue .  # software title (100%)\n?databaseSoftware obo:IAO_0000235 ?website . ?website a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue .  # website (100%)\n?databaseSoftware nfdi:NFDI_0000226 ?website3 . ?website3 a nfdi:NFDI_0000223 ; rdfs:label ?websiteValue2 .  # website (100%)\n?databaseSoftware obo:IAO_0000235 ?website2 . ?website2 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue .  # website: has url (100%)\n?databaseSoftware nfdi:NFDI_0000226 ?website4 . ?website4 a nfdi:NFDI_0000223 ; nfdi:NFDI_0001008 ?websiteHasUrlValue2 .  # website: has url (100%)\n?databaseSoftware obo:IAO_0000235 ?softwareRepository . ?softwareRepository a nfdi:NFDI_0001210 ; rdfs:label ?softwareRepositoryValue .  # software repository (66.7%)\n?databaseSoftware obo:IAO_0000235 ?softwareRepository2 . ?softwareRepository2 a nfdi:NFDI_0001210 ; nfdi:NFDI_0001008 ?softwareRepositoryHasUrlValue .  # software repository: has url (66.7%)\n?databaseSoftware obo:IAO_0000235 ?textualDescription . ?textualDescription a nfdi:NFDI_0001018 ; rdfs:label ?textualDescriptionValue .  # textual description (66.7%)\n?databaseSoftware nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .  # licence (58.3%)\n?databaseSoftware obo:IAO_0000235 ?versionNumber . ?versionNumber a obo:IAO_0000129 ; rdfs:label ?versionNumberValue .  # version number (50%)\n?databaseSoftware nfdi:NFDI_0000187 ?programmingLanguage . ?programmingLanguage a obo:IAO_0000025 ; rdfs:label ?programmingLanguageValue .  # programming language (41.7%)\n?databaseSoftware obo:IAO_0000235 ?publication . ?publication a obo:IAO_0000311 ; rdfs:label ?publicationValue .  # publication (41.7%)\n?databaseSoftware obo:RO_0000056 ?contactingProcess . ?contactingProcess a nfdi:NFDI_0000111 ; rdfs:label ?contactingProcessValue .  # contacting process (25%)\n?databaseSoftware nfdi:NFDI_0000240 ?organization . ?organization a obo:OBI_0000245 ; rdfs:label ?organizationValue .  # organization (16.7%)\n?databaseSoftware nfdi:NFDI_0000240 ?organization2 . ?organization2 a obo:OBI_0000245 ; nfdi:NFDI_0010015 ?organizationHasAcronymValue .  # organization: has acronym (16.7%)",
+  "total_instances": 12,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_sparql_endpoints",
+  "source": "NFDI-MatWerk KG docs/patterns/sparql_endpoints",
+  "class_iri": "http://purl.obolibrary.org/obo/IAO_0001000",
+  "class_label": "data collection",
+  "pattern_name": "sparql_endpoints pattern: how a data collection is described",
+  "description": "To represent a data collection in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Which SPARQL endpoints can the MatWerk Knowledge Graph be federated with?",
+   "What is the endpoint URL of a given knowledge graph, and under which licence is it offered?",
+   "Who created and maintains a given endpoint's dataset?",
+   "Label",
+   "Short description",
+   "sparql endpoint",
+   "License",
+   "Creator(s)",
+   "Creator(s) affiliation",
+   "textual entity",
+   "label",
+   "creator list",
+   "sparql endpoint",
+   "sparql endpoint: has url",
+   "institution list",
+   "licence"
+  ],
+  "competency_questions": [
+   "Which SPARQL endpoints can the MatWerk Knowledge Graph be federated with?",
+   "What is the endpoint URL of a given knowledge graph, and under which licence is it offered?",
+   "Who created and maintains a given endpoint's dataset?"
+  ],
+  "columns": [
+   {
+    "column": "Label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Short description",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "sparql endpoint",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "License",
+    "property": "nfdi:NFDI_0000142",
+    "meaning": ""
+   },
+   {
+    "column": "Creator(s)",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   },
+   {
+    "column": "Creator(s) affiliation",
+    "property": "obo:BFO_0000051",
+    "meaning": "has part"
+   }
+  ],
+  "paths": [
+   {
+    "name": "textual entity",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataCollection obo:IAO_0000235 ?textualEntity . ?textualEntity a obo:IAO_0000300 ; rdfs:label ?textualEntityValue .",
+    "coverage": 55.7
+   },
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?dataCollection rdfs:label ?label .",
+    "coverage": 50.8
+   },
+   {
+    "name": "creator list",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000051",
+    "template": "?dataCollection obo:BFO_0000051 ?creatorList . ?creatorList a nfdi:NFDI_0001032 ; rdfs:label ?creatorListValue .",
+    "coverage": 44.3
+   },
+   {
+    "name": "sparql endpoint",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataCollection obo:IAO_0000235 ?sparqlEndpoint . ?sparqlEndpoint a nfdi:NFDI_0001095 ; rdfs:label ?sparqlEndpointValue .",
+    "coverage": 42.6
+   },
+   {
+    "name": "sparql endpoint: has url",
+    "property": "http://purl.obolibrary.org/obo/IAO_0000235",
+    "template": "?dataCollection obo:IAO_0000235 ?sparqlEndpoint2 . ?sparqlEndpoint2 a nfdi:NFDI_0001095 ; nfdi:NFDI_0001008 ?sparqlEndpointHasUrlValue .",
+    "coverage": 42.6
+   },
+   {
+    "name": "institution list",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000051",
+    "template": "?dataCollection obo:BFO_0000051 ?institutionList . ?institutionList a nfdi:NFDI_0001033 ; rdfs:label ?institutionListValue .",
+    "coverage": 37.7
+   },
+   {
+    "name": "licence",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0000142",
+    "template": "?dataCollection nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .",
+    "coverage": 34.4
+   }
+  ],
+  "sparql_template": "?dataCollection a obo:IAO_0001000 .\n?dataCollection obo:IAO_0000235 ?textualEntity . ?textualEntity a obo:IAO_0000300 ; rdfs:label ?textualEntityValue .  # textual entity (55.7%)\n?dataCollection rdfs:label ?label .  # label (50.8%)\n?dataCollection obo:BFO_0000051 ?creatorList . ?creatorList a nfdi:NFDI_0001032 ; rdfs:label ?creatorListValue .  # creator list (44.3%)\n?dataCollection obo:IAO_0000235 ?sparqlEndpoint . ?sparqlEndpoint a nfdi:NFDI_0001095 ; rdfs:label ?sparqlEndpointValue .  # sparql endpoint (42.6%)\n?dataCollection obo:IAO_0000235 ?sparqlEndpoint2 . ?sparqlEndpoint2 a nfdi:NFDI_0001095 ; nfdi:NFDI_0001008 ?sparqlEndpointHasUrlValue .  # sparql endpoint: has url (42.6%)\n?dataCollection obo:BFO_0000051 ?institutionList . ?institutionList a nfdi:NFDI_0001033 ; rdfs:label ?institutionListValue .  # institution list (37.7%)\n?dataCollection nfdi:NFDI_0000142 ?licence . ?licence a swo:SWO_0000002 ; rdfs:label ?licenceValue .  # licence (34.4%)",
+  "total_instances": 61,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_temporal",
+  "source": "NFDI-MatWerk KG docs/patterns/temporal",
+  "class_iri": "http://purl.obolibrary.org/obo/BFO_0000038",
+  "class_label": "one-dimensional temporal region",
+  "pattern_name": "temporal pattern: how a one-dimensional temporal region is described",
+  "description": "To represent a one-dimensional temporal region in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "Over which period did a given project, event or role run?",
+   "Which resources were created or published in a given year?",
+   "label",
+   "denoted by",
+   "has first instance",
+   "has last instance",
+   "label",
+   "zero-dimensional temporal region",
+   "zero-dimensional temporal region"
+  ],
+  "competency_questions": [
+   "Over which period did a given project, event or role run?",
+   "Which resources were created or published in a given year?"
+  ],
+  "columns": [
+   {
+    "column": "label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "denoted by",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "has first instance",
+    "property": "obo:BFO_0000222",
+    "meaning": "has first instant"
+   },
+   {
+    "column": "has last instance",
+    "property": "obo:BFO_0000224",
+    "meaning": "has last instant"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?oneDimensionalTemporalRegion rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "zero-dimensional temporal region",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000222",
+    "template": "?oneDimensionalTemporalRegion obo:BFO_0000222 ?zeroDimensionalTemporalRegion . ?zeroDimensionalTemporalRegion a obo:BFO_0000148 ; rdfs:label ?zeroDimensionalTemporalRegionV .",
+    "coverage": 47.4
+   },
+   {
+    "name": "zero-dimensional temporal region",
+    "property": "http://purl.obolibrary.org/obo/BFO_0000224",
+    "template": "?oneDimensionalTemporalRegion obo:BFO_0000224 ?zeroDimensionalTemporalRegion2 . ?zeroDimensionalTemporalRegion2 a obo:BFO_0000148 ; rdfs:label ?zeroDimensionalTemporalRegionV2 .",
+    "coverage": 5.3
+   }
+  ],
+  "sparql_template": "?oneDimensionalTemporalRegion a obo:BFO_0000038 .\n?oneDimensionalTemporalRegion rdfs:label ?label .  # label (100%)\n?oneDimensionalTemporalRegion obo:BFO_0000222 ?zeroDimensionalTemporalRegion . ?zeroDimensionalTemporalRegion a obo:BFO_0000148 ; rdfs:label ?zeroDimensionalTemporalRegionV .  # zero-dimensional temporal region (47.4%)\n?oneDimensionalTemporalRegion obo:BFO_0000224 ?zeroDimensionalTemporalRegion2 . ?zeroDimensionalTemporalRegion2 a obo:BFO_0000148 ; rdfs:label ?zeroDimensionalTemporalRegionV2 .  # zero-dimensional temporal region (5.3%)",
+  "total_instances": 19,
+  "frequency_pct": "",
+  "hops": 2
+ },
+ {
+  "id": "mwp_value-nfdi-matwerk-consortium",
+  "source": "NFDI-MatWerk KG docs/patterns/value-nfdi-matwerk-consortium",
+  "class_iri": "http://purls.helmholtz-metadaten.de/mwo/MWO_0001022",
+  "class_label": "nfdi matwerk consortium",
+  "pattern_name": "value-nfdi-matwerk-consortium pattern: how a nfdi matwerk consortium is described",
+  "description": "To represent a nfdi matwerk consortium in the MatWerk Knowledge Graph: its identity, the value nodes that describe it, and its links to the other entities the NFDI-MatWerk consortium records.",
+  "nl_synonyms": [
+   "label",
+   "Value",
+   "temporal region",
+   "denoted by",
+   "has file format",
+   "has acronym",
+   "has url",
+   "is quality measured as",
+   "has measurement datum",
+   "is about",
+   "label",
+   "has value"
+  ],
+  "competency_questions": [],
+  "columns": [
+   {
+    "column": "label",
+    "property": "rdfs:label",
+    "meaning": "label"
+   },
+   {
+    "column": "Value",
+    "property": "nfdi:NFDI_0001007",
+    "meaning": "has value"
+   },
+   {
+    "column": "temporal region",
+    "property": "obo:BFO_0000199",
+    "meaning": "occupies temporal region"
+   },
+   {
+    "column": "denoted by",
+    "property": "obo:IAO_0000235",
+    "meaning": "denoted by"
+   },
+   {
+    "column": "has file format",
+    "property": "nfdi:NFDI_0000132",
+    "meaning": ""
+   },
+   {
+    "column": "has acronym",
+    "property": "nfdi:NFDI_0010015",
+    "meaning": "has acronym"
+   },
+   {
+    "column": "has url",
+    "property": "nfdi:NFDI_0001008",
+    "meaning": "has url"
+   },
+   {
+    "column": "is quality measured as",
+    "property": "obo:IAO_0000417",
+    "meaning": "is quality measured as"
+   },
+   {
+    "column": "has measurement datum",
+    "property": "mwo:MWO_0001116",
+    "meaning": "has measurement datum"
+   },
+   {
+    "column": "is about",
+    "property": "obo:IAO_0000136",
+    "meaning": "is about"
+   }
+  ],
+  "paths": [
+   {
+    "name": "label",
+    "property": "http://www.w3.org/2000/01/rdf-schema#label",
+    "template": "?nfdiMatwerkConsortium rdfs:label ?label .",
+    "coverage": 100.0
+   },
+   {
+    "name": "has value",
+    "property": "https://nfdi.fiz-karlsruhe.de/ontology/NFDI_0001007",
+    "template": "?nfdiMatwerkConsortium nfdi:NFDI_0001007 ?hasValue .",
+    "coverage": 1.7
+   }
+  ],
+  "sparql_template": "?nfdiMatwerkConsortium a mwo:MWO_0001022 .\n?nfdiMatwerkConsortium rdfs:label ?label .  # label (100%)\n?nfdiMatwerkConsortium nfdi:NFDI_0001007 ?hasValue .  # has value (1.7%)",
+  "total_instances": 60,
+  "frequency_pct": "",
+  "hops": 1
+ }
+]

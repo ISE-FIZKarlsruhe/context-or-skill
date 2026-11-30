@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "matwerk-kg": {
+      "type": "stdio",
+      "command": "docker",
+      "args": ["compose", "exec", "-T", "api", "python", "-m", "app.mcp_server"],
+      "cwd": "."
+    }
+  }
+}
