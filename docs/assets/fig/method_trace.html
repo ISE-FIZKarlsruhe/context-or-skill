@@ -1,0 +1,134 @@
+<details class="info" id="trace-a2"><summary>A recorded A2 episode: Qwen3.5 27B on <em>Who is the contact person for the Atomistica data portal?</em></summary>
+<p><strong>Step 1 · SEARCH</strong> <code>Atomistica; contact person; data portal</code></p>
+<div class="language-text highlight"><pre><span></span><code>&quot;Atomistica&quot;: 8 matching labels
+  ENTITIES (type; incoming links)
+    msekg:174532023265310 &quot;Atomistica&quot;  a nfdi:NFDI_0001019 &quot;title&quot;  &lt;- obo:IAO_0000235 msekg:17453070103079
+    msekg:174532267504511 &quot;contact point of Atomistica&quot;  a nfdi:NFDI_0001005 &quot;contact point&quot;  &lt;- obo:IAO_0000136 msekg:1746359141244113 (+2 more)
+    msekg:1746117452994213 &quot;contacting Atomistica&quot;  a nfdi:NFDI_0000111 &quot;contac
+</code></pre></div>
+<p><strong>Step 2 · CLASS</strong> <code>nfdi:NFDI_0000123</code></p>
+<div class="language-text highlight"><pre><span></span><code>CLASS nfdi:NFDI_0000123 &quot;data portal&quot;: 204 instances
+OUT  predicate -&gt; object  [instances having it, of 204]  e.g.   (&#39;a = b&#39; = same links twice, e.g. a property and its inverse or super-property)
+  nfdi:NFDI_0001008 &quot;has url&quot; -&gt; literal  [204]  e.g. &quot;https://github.com/ICAMS/calphy&quot;^^anyURI
+  rdfs:label &quot;label&quot; -&gt; literal  [142]  e.g. &quot;repository of “Calphy”&quot;
+  obo:IAO_0000136 &quot;is about&quot; -&gt; obo:I
+</code></pre></div>
+<p><strong>Step 3 · PATHS</strong> <code>nfdi:NFDI_0000123 ; msekg:174532267504511</code></p>
+<div class="language-text highlight"><pre><span></span><code>PATHS from nfdi:NFDI_0000123 &quot;data portal&quot; (class) to msekg:174532267504511 &quot;contact point of Atomistica&quot; (entity); [n] = distinct starting instances, from a sample of 200 (40 for 3 hops)
+ 2 hops:
+  [1] ?a obo:RO_0000056 ?x . ?x obo:RO_0000057 msekg:174532267504511 .   # participates in, has participant; ?x e.g. a nfdi:NFDI_0000111 &quot;contacting process&quot;
+  [1] ?a obo:RO_0000056 ?x . msekg:1745322675
+</code></pre></div>
+<p><strong>Step 4 · RUN</strong></p>
+<div class="language-sparql highlight"><pre><span></span><code><span class="k">PREFIX</span> <span class="nn">nfdi</span><span class="p">:</span> <span class="nl">&lt;https://nfdi.fiz-karlsruhe.de/ontology/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">obo</span><span class="p">:</span> <span class="nl">&lt;http://purl.obolibrary.org/obo/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">rdfs</span><span class="p">:</span> <span class="nl">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span>
+
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="nv">?contactPersonName</span> <span class="nv">?email</span>
+<span class="k">WHERE</span> <span class="p">{</span>
+  <span class="nv">?portal</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0000123</span> <span class="p">.</span>
+  <span class="nv">?portal</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?titleNode</span> <span class="p">.</span>
+  <span class="nv">?titleNode</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="nv">?portalLabel</span> <span class="p">.</span>
+  <span class="k">FILTER</span><span class="p">(</span><span class="nf">CONTAINS</span><span class="p">(</span><span class="nf">LCASE</span><span class="p">(</span><span class="nf">STR</span><span class="p">(</span><span class="nv">?portalLabel</span><span class="p">)),</span> <span class="s">&quot;atomistica&quot;</span><span class="p">))</span>
+  
+  <span class="nv">?portal</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">RO_0000056</span> <span class="nv">?contactingProcess</span> <span class="p">.</span>
+  <span class="nv">?contactingProcess</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0000111</span> <span class="p">.</span>
+  
+  <span class="nv">?contactingProcess</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">RO_0000057</span> <span class="nv">?contactPoint</span> <span class="p">.</span>
+  <span class="nv">?contactPoint</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0001005</span> <span class="p">.</span>
+  
+  <span class="k">OPTIONAL</span> <span class="p">{</span>
+    <span class="nv">?contactPoint</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?nameNode</span> <span class="p">.</span>
+    <span class="nv">?nameNode</span> <span class="k">a</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000590</span> <span class="p">;</span>
+              <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="nv">?contactPersonName</span> <span class="p">.</span>
+  <span class="p">}</span>
+  
+  <span class="k">OPTIONAL</span> <span class="p">{</span>
+    <span class="nv">?contactingProcess</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">BFO_0000055</span> <span class="nv">?role</span> <span class="p">.</span>
+    <span class="nv">?role</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?emailNode</span> <span class="p">.</span>
+    <span class="nv">?emailNode</span> <span class="k">a</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000429</span> <span class="p">;</span>
+               <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="nv">?email</span> <span class="p">.</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code>1 rows x 2 columns  (1.6s)
+distinct per column: ?contactPersonName 1, ?email 1
+?contactPersonName | ?email
+&quot;written name of Atomistica&quot; | &quot;email for Atomistica&quot;
+
+Next (steps 5 and 7): compare the row count with the instance counts CLASS reported. If the rows answer the question, FINAL with this query; otherwise correct it and RUN it.
+</code></pre></div>
+<p><strong>Step 5 · RUN</strong></p>
+<div class="language-sparql highlight"><pre><span></span><code><span class="k">PREFIX</span> <span class="nn">nfdi</span><span class="p">:</span> <span class="nl">&lt;https://nfdi.fiz-karlsruhe.de/ontology/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">obo</span><span class="p">:</span> <span class="nl">&lt;http://purl.obolibrary.org/obo/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">rdfs</span><span class="p">:</span> <span class="nl">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span>
+
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="nv">?contactPersonName</span> <span class="nv">?email</span>
+<span class="k">WHERE</span> <span class="p">{</span>
+  <span class="nv">?portal</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0000123</span> <span class="p">.</span>
+  <span class="nv">?portal</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?titleNode</span> <span class="p">.</span>
+  <span class="nv">?titleNode</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="nv">?portalLabel</span> <span class="p">.</span>
+  <span class="k">FILTER</span><span class="p">(</span><span class="nf">CONTAINS</span><span class="p">(</span><span class="nf">LCASE</span><span class="p">(</span><span class="nf">STR</span><span class="p">(</span><span class="nv">?portalLabel</span><span class="p">)),</span> <span class="s">&quot;atomistica&quot;</span><span class="p">))</span>
+  
+  <span class="nv">?portal</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">RO_0000056</span> <span class="nv">?contactingProcess</span> <span class="p">.</span>
+  <span class="nv">?contactingProcess</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0000111</span> <span class="p">.</span>
+  
+  <span class="nv">?contactingProcess</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">RO_0000057</span> <span class="nv">?contactPoint</span> <span class="p">.</span>
+  <span class="nv">?contactPoint</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0001005</span> <span class="p">.</span>
+  
+  <span class="k">OPTIONAL</span> <span class="p">{</span>
+    <span class="nv">?contactPoint</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?nameNode</span> <span class="p">.</span>
+    <span class="nv">?nameNode</span> <span class="k">a</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000590</span> <span class="p">;</span>
+              <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0001007</span> <span class="nv">?contactPersonName</span> <span class="p">.</span>
+  <span class="p">}</span>
+  
+  <span class="k">OPTIONAL</span> <span class="p">{</span>
+    <span class="nv">?contactingProcess</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">BFO_0000055</span> <span class="nv">?role</span> <span class="p">.</span>
+    <span class="nv">?role</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?emailNode</span> <span class="p">.</span>
+    <span class="nv">?emailNode</span> <span class="k">a</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000429</span> <span class="p">;</span>
+               <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0001007</span> <span class="nv">?email</span> <span class="p">.</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code>4 rows x 2 columns  (2.5s)
+distinct per column: ?contactPersonName 1, ?email 1
+WARNING: 3 duplicate rows - add DISTINCT (the store can hold one triple in several graphs).
+?contactPersonName | ?email
+&quot;Lars Pastewka&quot; | &quot;[...]@imtek.uni-freiburg.de&quot;
+&quot;Lars Pastewka&quot; | &quot;[...]@imtek.uni-freiburg.de&quot;
+&quot;Lars Pastewka&quot; | &quot;[...]@imtek.uni-freiburg.de&quot;
+&quot;Lars Pastewka&quot; | &quot;[...]@…
+</code></pre></div>
+<p><strong>Step 6 · FINAL</strong></p>
+<div class="language-sparql highlight"><pre><span></span><code><span class="k">PREFIX</span> <span class="nn">nfdi</span><span class="p">:</span> <span class="nl">&lt;https://nfdi.fiz-karlsruhe.de/ontology/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">obo</span><span class="p">:</span> <span class="nl">&lt;http://purl.obolibrary.org/obo/&gt;</span>
+<span class="k">PREFIX</span> <span class="nn">rdfs</span><span class="p">:</span> <span class="nl">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span>
+
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="nv">?contactPersonName</span> <span class="nv">?email</span>
+<span class="k">WHERE</span> <span class="p">{</span>
+  <span class="nv">?portal</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0000123</span> <span class="p">.</span>
+  <span class="nv">?portal</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?titleNode</span> <span class="p">.</span>
+  <span class="nv">?titleNode</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="nv">?portalLabel</span> <span class="p">.</span>
+  <span class="k">FILTER</span><span class="p">(</span><span class="nf">CONTAINS</span><span class="p">(</span><span class="nf">LCASE</span><span class="p">(</span><span class="nf">STR</span><span class="p">(</span><span class="nv">?portalLabel</span><span class="p">)),</span> <span class="s">&quot;atomistica&quot;</span><span class="p">))</span>
+  
+  <span class="nv">?portal</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">RO_0000056</span> <span class="nv">?contactingProcess</span> <span class="p">.</span>
+  <span class="nv">?contactingProcess</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0000111</span> <span class="p">.</span>
+  
+  <span class="nv">?contactingProcess</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">RO_0000057</span> <span class="nv">?contactPoint</span> <span class="p">.</span>
+  <span class="nv">?contactPoint</span> <span class="k">a</span> <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0001005</span> <span class="p">.</span>
+  
+  <span class="k">OPTIONAL</span> <span class="p">{</span>
+    <span class="nv">?contactPoint</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?nameNode</span> <span class="p">.</span>
+    <span class="nv">?nameNode</span> <span class="k">a</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000590</span> <span class="p">;</span>
+              <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0001007</span> <span class="nv">?contactPersonName</span> <span class="p">.</span>
+  <span class="p">}</span>
+  
+  <span class="k">OPTIONAL</span> <span class="p">{</span>
+    <span class="nv">?contactingProcess</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">BFO_0000055</span> <span class="nv">?role</span> <span class="p">.</span>
+    <span class="nv">?role</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000235</span> <span class="nv">?emailNode</span> <span class="p">.</span>
+    <span class="nv">?emailNode</span> <span class="k">a</span> <span class="nn">obo</span><span class="p">:</span><span class="nt">IAO_0000429</span> <span class="p">;</span>
+               <span class="nn">nfdi</span><span class="p">:</span><span class="nt">NFDI_0001007</span> <span class="nv">?email</span> <span class="p">.</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>

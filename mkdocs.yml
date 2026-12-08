@@ -1,33 +1,113 @@
-site_name: "MatWerk Knowledge Graph — NL→SPARQL"
-site_description: "Query the NFDI MatWerk knowledge graph in natural language"
+site_name: "Context or Skill?"
+site_description: >-
+  Natural-language question answering over the MatWerk Knowledge Graph: a REST and MCP service, the
+  sparql-kg-qa skill, a benchmark of 56 questions, the evaluation of seven open-weight LLMs and
+  Claude Opus 5.5, and an ablation of the agents' actions.
+site_author: Ebrahim Norouzi, Jörg Waitelonis, Harald Sack
+site_url: https://ise-fizkarlsruhe.github.io/context-or-skill/
+repo_url: https://github.com/ISE-FIZKarlsruhe/context-or-skill
+repo_name: ISE-FIZKarlsruhe/context-or-skill
+edit_uri: ""
+copyright: >-
+  FIZ Karlsruhe – Leibniz Institute for Information Infrastructure · code, benchmark and records: MIT licence ·
+  MatWerk KG release v2.2.1: MIT licence (as on its Zenodo record)
 
 theme:
   name: material
+  language: en
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
   palette:
-    - scheme: default
-      primary: indigo
-      accent: deep-purple
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-    - scheme: slate
-      primary: indigo
-      accent: deep-purple
+        icon: material/brightness-4
+        name: Dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
+        icon: material/brightness-7
+        name: Light theme
   features:
-    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
     - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
     - content.code.copy
   icon:
-    logo: material/graph-outline
+    repo: fontawesome/brands/github
 
-nav:
-  - Query Interface: ui.md
+exclude_docs: |
+  assets/tab/
+  assets/fig/
 
-extra_javascript:
-  - javascripts/ui.js
+extra:
+  generator: false
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "¶"
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
 
 extra_css:
+  - https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap
+  - stylesheets/site.css
+  - stylesheets/pages.css
   - stylesheets/ui.css
+  - stylesheets/explore.css
+  - stylesheets/method.css
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/vega@5.30.0/build/vega.min.js
+  - https://cdn.jsdelivr.net/npm/vega-lite@5.21.0/build/vega-lite.min.js
+  - https://cdn.jsdelivr.net/npm/vega-embed@6.26.0/build/vega-embed.min.js
+  - javascripts/charts.js
+  - javascripts/explore.js
+  - javascripts/method.js
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+  - javascripts/ui.js
+
+nav:
+  - Overview: index.md
+  - The MatWerk KG: matwerk.md
+  - Study:
+      - Benchmark: benchmark.md
+      - Method: method.md
+  - Results:
+      - Accuracy: results.md
+      - Time, tokens and cost: cost.md
+      - Models: models.md
+      - Action ablation: ablation.md
+  - Explore: explore.md
+  - Use it:
+      - Deployment: deployment.md
+      - Query interface: ui.md
+      - Reproduce the evaluation: reproduce.md
+  - Cite: cite.md

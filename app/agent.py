@@ -41,6 +41,18 @@ Ablation knobs (the ag_* configs in scripts/eval_odp_ablation.py):
              notation (a term followed by its label, '[; ...]', comma lists); on by default for
              "skill"/"guided"
 
+Action ablation (scripts/crosskg/run_action_ablation.sh): answer(drop=...) runs the free or skill
+method without some of SEARCH, CLASS, PATHS, DESCRIBE and RUN (FINAL always stays). The removed
+actions leave the action list of the system prompt, and one line says they are not available; the
+rest of the prompt is unchanged, so a variant differs from the full agent in its actions alone. A
+removed action the model writes anyway is not run: the reply is spent and the observation says so
+(counted in blocked_actions). The program never names a removed action: the step coach, the gates,
+the NOTE lines and kgq's warnings name only what is left, and without RUN the program does not run
+the final query either (no execution feedback at all). With nothing removed, prompts, parsing and
+observations are the full agent's, byte for byte. Every episode of the free and skill methods also
+records the provenance of its final query: for each IRI it names, where the model saw it first (the
+retrieved context, the schema overview, the observation of an action, or nowhere).
+
 Run-level switch: KGAgent(lenient_skips=True) accepts a class profile or path search in which
 kgq skipped a section after its own timeout (after the usual three attempts), instead of
 discarding the episode as an endpoint failure. Off by default, which is the behaviour of the runs
@@ -59,7 +71,7 @@ import os
 import re
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from .config import get_settings
@@ -681,6 +693,7 @@ _LABELLED = re.compile(r"^[ \t>*_`#-]*(?:(?:NEXT|Next|STEP|Step|REPAIR)\b[^:\n]{
                        r"|(?:OBSERVATION|Observation)[ \t]*:[ \t*_`]*(SEARCH|CLASS|PATHS|DESCRIBE)[ \t*_`]*:)"
                        r"[ \t]*(.*)$", re.M)
 _COACH: list[str] = []                    # the step coach's sentences, normalised (see _coach_texts)
+_COACH_WITHOUT: dict[frozenset, list[str]] = {}   # the same, plus the coach's sentences without some actions
 
 
 def _norm_text(s: str) -> str:
@@ -689,35 +702,47 @@ def _norm_text(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[*`\"]", "", s)).strip(" \t>_#-").lower()
 
 
-def _coach_texts() -> list[str]:
+_COACH_OBS = ["", "no labels contain", "PATHS needs two", "0 rows\nNOTE: x", "no connection within 2 hops",
+              "no connection within 3 hops", "RUN needs the query", "ERROR", "0 rows", "3 rows\nWARNING x",
+              "3 rows", "has no instances", "matching labels", "CLASS x: 3 instances", " 1 hop:"]
+
+
+def _coach_sentences(drop: frozenset = frozenset()) -> set[str]:
+    texts = set()
+    for bits in range(16):
+        ok = Counter({a: (bits >> i) & 1 for i, a in enumerate(("SEARCH", "CLASS", "PATHS", "RUN"))})
+        for act in ("", "SEARCH", "CLASS", "PATHS", "DESCRIBE", "RUN"):
+            texts.update(_norm_text(_next_step(ok, act, o, drop)) for o in _COACH_OBS)
+    return texts
+
+
+def _coach_texts(drop: frozenset = frozenset()) -> list[str]:
     """Every sentence _next_step can return, normalised: a model that echoes an observation also
-    echoes its coach line, which must not be read as the model's action."""
+    echoes its coach line, which must not be read as the model's action. Without some actions (an
+    action ablation), the coach's sentences of that episode are added; the full agent's list is the
+    same as it always was."""
     if not _COACH:
-        obs = ["", "no labels contain", "PATHS needs two", "0 rows\nNOTE: x", "no connection within 2 hops",
-               "no connection within 3 hops", "RUN needs the query", "ERROR", "0 rows", "3 rows\nWARNING x",
-               "3 rows", "has no instances", "matching labels", "CLASS x: 3 instances", " 1 hop:"]
-        texts = set()
-        for bits in range(16):
-            ok = Counter({a: (bits >> i) & 1 for i, a in enumerate(("SEARCH", "CLASS", "PATHS", "RUN"))})
-            for act in ("", "SEARCH", "CLASS", "PATHS", "DESCRIBE", "RUN"):
-                texts.update(_norm_text(_next_step(ok, act, o)) for o in obs)
-        _COACH.extend(sorted(texts))
-    return _COACH
+        _COACH.extend(sorted(_coach_sentences()))
+    if not drop:
+        return _COACH
+    if drop not in _COACH_WITHOUT:
+        _COACH_WITHOUT[drop] = sorted(set(_COACH) | _coach_sentences(drop))
+    return _COACH_WITHOUT[drop]
 
 
-def _labelled_action(text: str) -> tuple[str | None, str, str]:
+def _labelled_action(text: str, drop: frozenset = frozenset()) -> tuple[str | None, str, str]:
     """Tolerant only, after everything else found nothing: the first labelled action (see
     _LABELLED) that is not the coach's own sentence, with or without markdown."""
     for m in _LABELLED.finditer(text):
         line = _norm_text(m.group(0))
-        if any(line.startswith(c[:40]) for c in _coach_texts()):
+        if any(line.startswith(c[:40]) for c in _coach_texts(drop)):
             continue                              # the coach line of an echoed observation
         arg = m.group(3).strip().rstrip(".,;:").strip("`*\"' ")     # 'NEXT: `CLASS organization`.'
         return ((m.group(1) or m.group(2)), arg, "") if arg else (None, "", "")
     return None, "", ""
 
 
-def _after_echo(text: str, seen: re.Match) -> tuple[str | None, str, str]:
+def _after_echo(text: str, seen: re.Match, drop: frozenset = frozenset()) -> tuple[str | None, str, str]:
     """Tolerant only, for a reply with no action before its first OBSERVATION line: a model that
     opens by echoing an observation (mistral restates the last one, then writes its action) is
     read from the line after it, up to the next OBSERVATION line -- the colon protocol, a fenced
@@ -726,7 +751,7 @@ def _after_echo(text: str, seen: re.Match) -> tuple[str | None, str, str]:
     eol = text.find("\n", seen.end())
     rest = text[eol:] if eol >= 0 else ""
     if parse_action(rest)[0] is not None:
-        return parse_action(rest, True)
+        return parse_action(rest, True, drop)
     nxt = re.search(r"^[^\S\n]*OBSERVATION\b", rest, re.M | re.I)
     seg = rest[:nxt.start()] if nxt else rest
     act, arg, query = _tool_call(seg)
@@ -736,14 +761,16 @@ def _after_echo(text: str, seen: re.Match) -> tuple[str | None, str, str]:
     return act, _term_arg(act, arg), query
 
 
-def parse_action(reply: str, tolerant: bool = False) -> tuple[str | None, str, str]:
+def parse_action(reply: str, tolerant: bool = False,
+                 drop: frozenset = frozenset()) -> tuple[str | None, str, str]:
     """(action, argument, query) of one model reply; action None if none was found. `tolerant`
     also reads a reply written as a native tool call (see _tool_call), as an action without its
     colon (see _bare_action), after a label in the coach's style (_labelled_action) or after an
     echoed observation (see _after_echo), takes an unfenced
     query under RUN: / FINAL: and cuts action lines off the top of a query block (_lead_cut), and
     normalises the argument of SEARCH, CLASS, DESCRIBE and PATHS (_term_arg). In a reply the
-    strict parser reads it changes nothing but such an argument and such a query."""
+    strict parser reads it changes nothing but such an argument and such a query. `drop` (an
+    action ablation) only adds the coach's sentences of that episode to the coach filter."""
     text = _THINK.sub("", reply)
     # a model inventing the observation (not ^\s*: linear on runs of blank lines; the parse of
     # the text before it is the same either way)
@@ -761,14 +788,14 @@ def parse_action(reply: str, tolerant: bool = False) -> tuple[str | None, str, s
         if act is None:
             act, arg, query = _bare_action(text)
         if act is None:                           # a label above any OBSERVATION line: the model's own
-            act, arg, query = _labelled_action(text)
+            act, arg, query = _labelled_action(text, drop)
         if act is None and seen:
             full = _THINK.sub("", reply)
-            got = _after_echo(full, seen)
+            got = _after_echo(full, seen, drop)
             if got[0] is not None:
                 return got
             # 'OBSERVATION: PATHS: a ; b', or a label after the echoed observation
-            act, arg, query = _labelled_action(full[seen.start():])
+            act, arg, query = _labelled_action(full[seen.start():], drop)
         return act, _term_arg(act, arg), query
     act, arg = m.group(1).upper().split()[0], m.group(2).strip()
     if not arg:
@@ -792,6 +819,168 @@ def parse_action(reply: str, tolerant: bool = False) -> tuple[str | None, str, s
 def _clip(text: str) -> str:
     text = text.strip() or "(no output)"
     return text if len(text) <= MAX_OBS_CHARS else text[:MAX_OBS_CHARS] + "\n[... output clipped]"
+
+
+# ── action ablation: an episode without some of the actions (answer(drop=...)) ─
+ACTIONS = ("SEARCH", "CLASS", "PATHS", "DESCRIBE", "RUN")           # FINAL cannot be removed
+# The program's aids of method "skill", which answer(aids=...) switches one by one:
+#   triples   PATHS and DESCRIBE observations written as triple patterns to copy (_bind_obs)
+#   notes     NOTE lines under a RUN that returned nothing or failed: what in the query cannot match
+#   protocol  the feedback on a reply the parser cannot read: the plain-line hint ('Write the action
+#             as a plain line, ..., not as a function call') and 'FINAL needs its query'
+#   coach     the next step of the method after every observation (_next_step), the sentence in the
+#             system prompt that announces it, and the opening line that names the first step
+#   checks    the final-answer checks: a FINAL or RUN before any term was grounded, a FINAL never
+#             RUN (the program runs it and shows the rows), a FINAL that returned nothing; each
+#             check's own message says what to do instead, so the checks carry step instructions too
+# triples, notes and protocol are observations and diagnostics, which a free agent can get too
+# (a1_obs: A1 with A2's observations); coach and checks follow the method's steps.
+AIDS = ("triples", "notes", "protocol", "coach", "checks")
+_EXPLORE = ("SEARCH", "CLASS", "PATHS", "DESCRIBE")                 # the actions that ground terms
+_SYNTAX = {"SEARCH": "SEARCH: <text>", "CLASS": "CLASS: <class>", "PATHS": "PATHS: <A> ; <B>",
+           "DESCRIBE": "DESCRIBE: <IRI>", "RUN": "RUN: with the ```sparql block under it"}
+
+
+def drop_set(drop) -> frozenset:
+    """The actions an episode runs without, checked: a subset of ACTIONS."""
+    d = frozenset(str(a).strip().upper() for a in (drop or ()) if str(a).strip())
+    bad = d - set(ACTIONS)
+    if bad:
+        raise ValueError(f"cannot remove {', '.join(sorted(bad))}: the removable actions are "
+                         f"{', '.join(ACTIONS)} (FINAL always stays)")
+    return d
+
+
+def _one_of(names, drop, last: str = " or ", sep: str = ", ") -> str:
+    """'SEARCH, CLASS or PATHS' without the removed actions; '' when none is left."""
+    xs = [n for n in names if n not in drop]
+    return "" if not xs else xs[0] if len(xs) == 1 else sep.join(xs[:-1]) + last + xs[-1]
+
+
+def _system_without(system: str, drop: frozenset) -> str:
+    """A formatted system prompt (SYSTEM_ALL or SYSTEM_SKILL) without the entries of the removed
+    actions in its action list, followed by one line that says they are not available. Nothing else
+    changes: the method keeps its wording, so a variant differs from the full agent in its actions."""
+    if not drop:
+        return system
+    out, in_list, skip = [], False, False
+    for line in system.split("\n"):
+        if line == "Actions:":
+            in_list = True
+        elif in_list:
+            head = re.match(r"  ([A-Z]+):", line)
+            if head:                                   # an action's entry begins
+                skip = head.group(1) in drop
+            elif not line.startswith("   "):           # the first line after the list
+                in_list = skip = False
+                gone = [a for a in ACTIONS if a in drop]
+                out.append(f"Not available in this task: {', '.join(gone)}. Skip what these instructions "
+                           f"say about {'it' if len(gone) == 1 else 'them'}.")
+            if skip:
+                continue
+        out.append(line)
+    text = "\n".join(out)
+    if "RUN" in drop:                                  # SYSTEM_SKILL's FINAL entry
+        text = re.sub(r"the ```sparql block of a query you have RUN, then\s+one sentence",
+                      "the ```sparql block of your query, then one sentence", text)
+    return text
+
+
+_KGQ_HINT = re.compile(r" \(((?:`(?:search|class|paths|describe)`(?:, )?)+)\)")
+# kgq's schema overview ends with a line that names three commands (print_overview)
+_KGQ_NEXT = {"SEARCH": "`search <words>` for the question's concepts and names",
+             "CLASS": "`class <CLASS>` for how instances are described",
+             "PATHS": "`paths <A> <B>` for how two things connect"}
+_KGQ_NEXT_LINE = "NEXT: " + "; ".join(_KGQ_NEXT.values()) + "."
+
+
+def _scrub_overview(text: str, drop: frozenset) -> str:
+    """kgq's schema overview without the commands of removed actions: its NEXT line keeps the ones
+    left (and goes when none is), and its PREFIXES header no longer says `run` declares them."""
+    if not drop or not text:
+        return text
+    left = [v for a, v in _KGQ_NEXT.items() if a not in drop]
+    text = text.replace(_KGQ_NEXT_LINE, ("NEXT: " + "; ".join(left) + ".") if left else "")
+    if "RUN" in drop:
+        text = text.replace("PREFIXES (auto-declared by `run`; declare them yourself in a final query):",
+                            "PREFIXES (declare them yourself in a final query):")
+    return text.rstrip("\n") if not left else text
+
+
+def _scrub(text: str, drop: frozenset) -> str:
+    """kgq's warnings and hints and the NOTE lines without the removed actions they suggest."""
+    if not drop or not text:
+        return text
+
+    def hint(m: re.Match) -> str:
+        keep = [c for c in re.findall(r"`(\w+)`", m.group(1)) if c.upper() not in drop]
+        return " (" + ", ".join(f"`{c}`" for c in keep) + ")" if keep else ""
+    text = _KGQ_HINT.sub(hint, text)                   # 'a class or property ... (`search`, `class`)'
+    if "SEARCH" in drop:
+        text = text.replace(" (`search` the name)", "")
+        text = re.sub(r"; try `search [^`\n]*`", "", text)                # a class label CLASS/PATHS missed
+        text = text.replace(" Use `search` to find the class the data actually uses.",
+                            " The schema overview lists the classes the data uses.")
+        # a label CLASS or PATHS resolved: the other classes whose label matches are a search of its own
+        text = re.sub(r"^(resolved .*?\(\d+ instances\)); also: .*$", r"\1", text, flags=re.M)
+    sc, cp = _one_of(("SEARCH", "CLASS"), drop), _one_of(("CLASS", "PATHS"), drop)
+    text = text.replace("(SEARCH or CLASS shows the classes the data uses)",
+                        f"({sc} shows the classes the data uses)" if sc
+                        else "(the schema overview lists the classes the data uses)")
+    return text.replace("use a property CLASS or PATHS shows",
+                        f"use a property {cp} shows" if cp else "use a property the evidence shows")
+
+
+def _query_iris(query: str, well_known: dict, empty_local: bool = False) -> set[str]:
+    """The IRIs a query names, in full, without the RDF, RDFS, OWL and XSD vocabulary. With
+    `empty_local` (provenance only), also a term written as a declared prefix with nothing after its
+    colon ('denoted_by:', the style of the published example queries); kg_unknown_iris leaves it out."""
+    declared = dict(re.findall(r"(?i)PREFIX\s+([A-Za-z][\w-]*)?:\s*<([^>]*)>", query))
+    prefixes = {**well_known, **declared}
+    body = re.sub(r"(?i)PREFIX\s+[A-Za-z]?[\w-]*:\s*<[^>]*>", "", query)
+    body = re.sub(r"\"[^\"\n]*\"|'[^'\n]*'", '""', body)
+    body = re.sub(r"#[^\n]*", "", body)
+    iris = set(re.findall(r"<([^<>\s]+)>", body))
+    bare = re.sub(r"<[^<>\s]*>", "<>", body)
+    for p, local in re.findall(r"(?<![\w:#?<\"'-])([A-Za-z][\w-]*)?:([A-Za-z0-9_][\w.-]*)", bare):
+        if (p or "") in prefixes:
+            iris.add(prefixes[p or ""] + local.rstrip("."))
+    if empty_local:
+        for p in re.findall(r"(?<![\w:#?<\"'-])([A-Za-z][\w-]*):(?![\w.-])", bare):
+            if p in declared:
+                iris.add(declared[p])
+    return {i for i in iris if i.startswith("http") and not i.startswith(
+        ("http://www.w3.org/2001/XMLSchema#", "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+         "http://www.w3.org/2000/01/rdf-schema#", "http://www.w3.org/2002/07/owl#"))}
+
+
+def _shows(text: str, iri: str, short: str) -> bool:
+    """Whether a text shows an IRI, in full or by the prefixed name kgq writes for it (a whole
+    term: NFDI_0000123 is not shown by NFDI_00001234)."""
+    if re.search(re.escape(iri) + r"(?![\w-]|\.\w)", text):
+        return True
+    return bool(short) and not short.startswith("<") and re.search(
+        r"(?<![\w:/#.-])" + re.escape(short) + r"(?![\w-]|\.\w)", text) is not None
+
+
+def provenance(query: str, overview: str, context: str, steps: list[tuple[str, str, str]], kg,
+               well_known: dict) -> dict:
+    """Where the model saw each IRI of its final query first. The task shows the schema overview and
+    the retrieved context together, so an IRI either of them shows counts as "overview", "context",
+    or "both"; otherwise the first observation that showed it counts under the action that produced
+    it (`steps`: action, observation, request, in order); "unseen" are IRIs nothing showed (from the
+    model's memory, or invented). An observation never shows an IRI its own request named: a RUN's
+    NOTE lines or errors quote its query, and CLASS or DESCRIBE repeat the term they were given."""
+    out = {"iris": 0, "unseen": 0}
+    for iri in sorted(_query_iris(query or "", well_known, empty_local=True)):
+        out["iris"] += 1
+        short = kg.short(iri) if kg is not None else ""
+        ov, ctx = _shows(overview, iri, short), _shows(context, iri, short)
+        first = ("both" if ov and ctx else "overview" if ov else "context" if ctx else
+                 next((src for src, text, request in steps
+                       if _shows(text, iri, short) and not _shows(request, iri, short)), "unseen"))
+        out[first] = out.get(first, 0) + 1
+    return out
 
 
 # ── helpers of method="skill" and method="guided" ─────────────────────────────
@@ -841,8 +1030,11 @@ def _succeeded(action: str, obs: str) -> bool:
     return action == "RUN" and _run_rows(obs) >= 0
 
 
-def _next_step(ok: Counter, action: str, obs: str) -> str:
-    """method="skill": the step of SKILL.md's workflow that comes next, given what succeeded."""
+def _next_step(ok: Counter, action: str, obs: str, drop: frozenset = frozenset()) -> str:
+    """method="skill": the step of SKILL.md's workflow that comes next, given what succeeded
+    (_next_step_without when actions were removed)."""
+    if drop:
+        return _next_step_without(ok, action, obs, drop)
     if action == "SEARCH" and not _succeeded("SEARCH", obs) and "no labels contain" in obs:
         return ("Next (step 2): no label contains these texts. SEARCH one name or one concept per "
                 "text, in fewer words or a synonym, separated by ';'.")
@@ -893,6 +1085,82 @@ def _next_step(ok: Counter, action: str, obs: str) -> str:
                     "entity; otherwise RUN a draft query built from the CLASS profile.")
         return "Next (step 5): RUN a draft query built from the CLASS profile and the paths."
     return "Next (step 5 or 7): RUN the corrected query, or FINAL with the query whose result answers the question."
+
+
+def _next_step_without(ok: Counter, action: str, obs: str, drop: frozenset) -> str:
+    """_next_step for an episode without the actions in `drop`: the same steps in the same order, a
+    step whose action was removed counts as passed, and every sentence names only the actions that
+    are left (without RUN, the step after exploring is FINAL)."""
+    have = lambda a: a not in drop                                      # noqa: E731
+    ok = Counter(ok)
+    for a in drop:
+        ok[a] = max(ok[a], 1)
+    recheck = _one_of(("SEARCH", "CLASS", "PATHS"), drop)               # 'SEARCH, CLASS or PATHS'
+    pair = _one_of(("SEARCH", "CLASS"), drop, last=" / ")               # 'SEARCH / CLASS'
+    then = "RUN a draft query" if have("RUN") else "FINAL with your query"
+    if action == "SEARCH" and not _succeeded("SEARCH", obs) and "no labels contain" in obs:
+        return ("Next (step 2): no label contains these texts. SEARCH one name or one concept per "
+                "text, in fewer words or a synonym, separated by ';'.")
+    if action == "PATHS" and obs.startswith("PATHS needs two"):
+        return "Next (step 4): write PATHS: <A> ; <B> with ';' between the two ends."
+    if action == "RUN" and _run_rows(obs) <= 0 and "\nNOTE: " in obs:
+        return ("Next (step 5): the NOTE lines say what in the query cannot match. Fix that and RUN "
+                "it again" + (f", or re-check the terms with {recheck}." if recheck else "."))
+    if action == "PATHS" and "no connection within 2 hops" in obs:
+        return ("Next (step 4): no path within 2 hops; try PATHS: <A> ; <B> ; 3"
+                + (f", or re-check the two classes with {pair}." if pair else "."))
+    if action == "PATHS" and "no connection within" in obs:
+        alts = ([f"re-check the two classes with {pair}"] if pair else []) + \
+               (["DESCRIBE one instance"] if have("DESCRIBE") else [])
+        return ("Next (step 4): no path within 3 hops either; "
+                + (", or ".join(alts) if alts else then + " from what you have") + ".")
+    if action == "RUN" and obs.startswith("RUN needs the query"):
+        return "Next (step 5): put the query in a ```sparql block under the RUN: line."
+    if action == "RUN":
+        rows = _run_rows(obs)
+        if rows < 0:
+            return ("Next (step 5): the query failed. Fix it (braces, dots, prefixes"
+                    + (f", or a term {pair} showed" if pair else "") + ") and RUN it again.")
+        if rows == 0:
+            return ("Next (step 5): EMPTY - a term, an edge direction or a label filter is wrong; one "
+                    "empty result is not an answer. "
+                    + (f"Re-check with {recheck}, then RUN again." if recheck else "Correct the query and RUN it again."))
+        if "WARNING" in obs:
+            return ("Next (step 5): fix what the WARNING lines report and RUN again, or FINAL if they "
+                    "do not apply to this question.")
+        counts = ("the instance counts CLASS reported" if have("CLASS") else
+                  "the instance counts SEARCH reported" if have("SEARCH") else
+                  "the class counts in the schema overview")
+        return (f"Next (steps 5 and 7): compare the row count with {counts}. If the rows answer the "
+                "question, FINAL with this query; otherwise correct it and RUN it.")
+    listed = "a class SEARCH listed with instances" if have("SEARCH") else "a class the schema overview lists"
+    if action == "CLASS" and not _succeeded("CLASS", obs):
+        if not ok["SEARCH"]:
+            return ("Next (step 2): SEARCH the question's concepts and names first, then CLASS a class "
+                    "SEARCH listed with instances, by its prefixed name.")
+        if "has no instances" in obs:
+            return ("Next (step 3): the data has no instances of that term, so it is not the class to "
+                    "profile: " + ("DESCRIBE it if it is an entity, " if have("DESCRIBE") else "")
+                    + f"use it in a query if it is a property, or CLASS {listed}.")
+        return f"Next (step 3): that class did not resolve. CLASS {listed}, by its prefixed name."
+    if not ok["SEARCH"]:
+        return "Next (step 2): SEARCH the question's concepts and names, and their synonyms."
+    if not ok["CLASS"]:
+        by = "by the prefixed name SEARCH showed" if have("SEARCH") else "by its prefixed name in the schema overview"
+        return f"Next (step 3): CLASS the anchor class (the things the question asks for), {by}."
+    basis = ("the CLASS profile" if have("CLASS") else "the schema overview and the retrieved context") + \
+            (" and the paths" if have("PATHS") and ok["PATHS"] else "")
+    if have("RUN"):
+        if not ok["RUN"]:
+            if not ok["PATHS"]:
+                return ("Next (step 4 or 5): PATHS if the question connects two classes or a class and an "
+                        f"entity; otherwise RUN a draft query built from {basis}.")
+            return f"Next (step 5): RUN a draft query built from {basis}."
+        return "Next (step 5 or 7): RUN the corrected query, or FINAL with the query whose result answers the question."
+    if not ok["PATHS"]:
+        return ("Next (step 4 or 7): PATHS if the question connects two classes or a class and an entity; "
+                f"otherwise FINAL with the query built from {basis}.")
+    return f"Next (step 7): FINAL with the query built from {basis}."
 
 
 def _json_obj(text: str) -> dict | None:
@@ -1190,6 +1458,107 @@ def _bgp_triples(full: str) -> list | None:
     return out
 
 
+# ── what a hand-written RUN explores (the action ablation: a removed action rebuilt by a query) ─
+PROBE_KINDS = ("search", "class", "paths", "describe", "schema")
+_PROBE_BASE = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": _RDFS, "owl": _OWL,
+               "xsd": "http://www.w3.org/2001/XMLSchema#", "skos": "http://www.w3.org/2004/02/skos/core#",
+               "obo": "http://purl.obolibrary.org/obo/", "schema": "http://schema.org/",
+               "dcterms": "http://purl.org/dc/terms/", "dc": "http://purl.org/dc/elements/1.1/",
+               "foaf": "http://xmlns.com/foaf/0.1/"}
+_LABEL_IRIS = {_RDFS + "label", "http://www.w3.org/2004/02/skos/core#prefLabel",
+               "http://www.w3.org/2004/02/skos/core#altLabel", "http://schema.org/name",
+               "http://xmlns.com/foaf/0.1/name", "http://purl.org/dc/terms/title",
+               "http://purl.org/dc/elements/1.1/title", "http://purl.obolibrary.org/obo/IAO_0000590"}
+_SCHEMA_IRIS = {_RDFS + "subClassOf", _RDFS + "subPropertyOf", _RDFS + "domain", _RDFS + "range",
+                _RDFS + "Class", _OWL + "Class", _OWL + "equivalentClass", _OWL + "ObjectProperty",
+                _OWL + "DatatypeProperty", _OWL + "AnnotationProperty",
+                "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"}
+_TEXT_TEST = re.compile(r"(?i)\b(?:CONTAINS|REGEX|STRSTARTS|STRENDS)\s*\(|=\s*[\"']")
+
+
+def run_probe_kinds(query: str, prefixes: dict | None = None) -> list[str]:
+    """What a model-written RUN query explores instead of answering: the action ablation records
+    when a model rebuilds a removed action with a query of its own. Kinds, sorted:
+      search    a text test on labels or literals, with at most two triple patterns, all on one
+                subject: finds an entity or a class by its name (SEARCH)
+      class     a variable predicate next to an instance of a named class: what describes the
+                class's instances (CLASS)
+      paths     a variable predicate between two anchored nodes (typed variables or IRIs), or a chain
+                of variable predicates joining two of them (PATHS)
+      describe  a variable predicate next to a fixed IRI, its other end untyped (DESCRIBE)
+      schema    types listed by a variable (?x a ?t), the ontology's own terms (subClassOf, domain,
+                owl:Class, ...), or a variable predicate between untyped nodes
+    [] for a query that explores none of this (an answer draft); ["unread"] for one rdflib cannot
+    read (the endpoint may still have run it). Prefixes the query uses without declaring them get
+    `prefixes` or a placeholder namespace: only the kind of each term matters here."""
+    if not query or not query.strip():
+        return []
+    masked = _mask(query)
+    declared = set(re.findall(r"(?i)PREFIX\s+([A-Za-z][\w-]*)\s*:", query))
+    used = set(re.findall(r"(?<![\w:#?$<\"'/.-])([A-Za-z][\w-]*):(?=[A-Za-z0-9_])", masked)) - declared
+    known = {**_PROBE_BASE, **(prefixes or {})}
+    prologue = "".join(f"PREFIX {p}: <{known.get(p, f'urn:x-undeclared:{p}#')}>\n" for p in sorted(used))
+    triples = _bgp_triples(prologue + query)
+    if triples is None:
+        return ["unread"]
+    if not triples:
+        return []
+    from rdflib import URIRef, Variable
+    rdf_type = URIRef(_RDF_TYPE)
+    is_var = lambda t: isinstance(t, Variable)                  # noqa: E731
+    is_iri = lambda t: isinstance(t, URIRef)                    # noqa: E731
+    tests = [query[a:b] for a, b in _filter_spans(masked) if _TEXT_TEST.search(query[a:b])]
+    subjects = {s for s, _, _ in triples}
+
+    def labelish(p) -> bool:
+        return is_var(p) or p == rdf_type or (is_iri(p) and (
+            str(p) in _LABEL_IRIS or re.search(r"(?i)(label|name|title)$", str(p)) is not None))
+    if (tests and len(triples) <= 2 and len(subjects) == 1 and is_var(next(iter(subjects)))
+            and all(labelish(p) for _, p, _ in triples)):
+        return ["search"]
+    kinds = set()
+    typed = {s for s, p, o in triples if p == rdf_type and is_var(s) and is_iri(o) and str(o) not in _SCHEMA_IRIS}
+    for s, p, o in triples:
+        if (is_iri(p) and str(p) in _SCHEMA_IRIS) or (is_iri(o) and str(o) in _SCHEMA_IRIS):
+            kinds.add("schema")
+        if p == rdf_type and is_var(o):
+            kinds.add("schema")
+    edges = [(s, o) for s, p, o in triples if is_var(p)]
+    # chains of variable predicates joining two anchored nodes (typed variables or IRIs) through
+    # untyped variables are path searches; their edges are not read one by one
+    parent: dict = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for s, o in edges:
+        parent[find(s)] = find(o)
+    comp_edges, comp_anchors = Counter(), defaultdict(set)
+    for s, o in edges:
+        comp_edges[find(s)] += 1
+        for t in (s, o):
+            if is_iri(t) or t in typed:
+                comp_anchors[find(s)].add(t)
+    chains = {c for c, n in comp_edges.items() if n >= 2 and len(comp_anchors[c]) >= 2}
+    if chains:
+        kinds.add("paths")
+    for s, o in edges:
+        if find(s) in chains:
+            continue
+        if is_iri(s) or is_iri(o):
+            other = o if is_iri(s) else s
+            kinds.add("paths" if other in typed or is_iri(other) else "describe")
+        elif s in typed and o in typed:
+            kinds.add("paths")
+        elif s in typed or o in typed:
+            kinds.add("class")
+        else:
+            kinds.add("schema")
+    return sorted(kinds)
+
+
 def _overview_block(overview: str, head: str) -> str:
     """One block of the schema overview: the line starting with `head` and its indented lines."""
     lines = overview.splitlines()
@@ -1288,19 +1657,7 @@ def _check_prompt(question: str, evidence: str, ctx: str, attempts: list, note: 
 def kg_unknown_iris(kgq, endpoint: str, query: str) -> list[str]:
     """IRIs in the query that occur nowhere in the graph (subject, predicate or object): the
     graph-grounded hallucination check, applicable to every config's final query."""
-    declared = dict(re.findall(r"(?i)PREFIX\s+([A-Za-z][\w-]*)?:\s*<([^>]*)>", query))
-    prefixes = {**kgq.WELL_KNOWN, **declared}
-    body = re.sub(r"(?i)PREFIX\s+[A-Za-z]?[\w-]*:\s*<[^>]*>", "", query)
-    body = re.sub(r"\"[^\"\n]*\"|'[^'\n]*'", '""', body)
-    body = re.sub(r"#[^\n]*", "", body)
-    iris = set(re.findall(r"<([^<>\s]+)>", body))
-    for p, local in re.findall(r"(?<![\w:#?<\"'-])([A-Za-z][\w-]*)?:([A-Za-z0-9_][\w.-]*)",
-                               re.sub(r"<[^<>\s]*>", "<>", body)):
-        if (p or "") in prefixes:
-            iris.add(prefixes[p or ""] + local.rstrip("."))
-    iris = {i for i in iris if i.startswith("http") and not i.startswith(
-        ("http://www.w3.org/2001/XMLSchema#", "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-         "http://www.w3.org/2000/01/rdf-schema#", "http://www.w3.org/2002/07/owl#"))}
+    iris = _query_iris(query, kgq.WELL_KNOWN)
     if not iris:
         return []
     vals = " ".join(f"<{i}>" for i in sorted(iris))
@@ -1713,45 +2070,68 @@ class KGAgent:
                 "it does not occur in the graph (check the term and its namespace)" if ent is False else None)
 
     @staticmethod
-    def _ground_gate(ok: Counter, used: list):
-        """method="skill": the first RUN or FINAL before any term was grounded goes back once."""
+    def _ground_gate(ok: Counter, used: list, drop: frozenset = frozenset()):
+        """method="skill": the first RUN or FINAL before any term was grounded goes back once (never
+        when every action that grounds a term was removed)."""
+        if set(_EXPLORE) <= drop:
+            return None
         if "ground" not in used and not (ok["SEARCH"] or ok["CLASS"] or ok["PATHS"] or ok["DESCRIBE"]):
+            if not drop:
+                todo = "SEARCH the question's concepts and names first, then CLASS the anchor class."
+            elif "SEARCH" not in drop:
+                todo = ("SEARCH the question's concepts and names first"
+                        + (", then CLASS the anchor class." if "CLASS" not in drop else "."))
+            elif "CLASS" not in drop:
+                todo = "CLASS the anchor class first."
+            else:
+                todo = f"Use {_one_of(('PATHS', 'DESCRIBE'), drop)} first."
             return "ground", ("Not yet (steps 2-4): the method grounds every term in the endpoint "
-                              "before it runs or answers. SEARCH the question's concepts and names "
-                              "first, then CLASS the anchor class."), None
+                              "before it runs or answers. " + todo), None
         return None
 
-    def _skill_gate(self, query: str, ok: Counter, ran: dict, used: list, tools: str, kg):
+    def _skill_gate(self, query: str, ok: Counter, ran: dict, used: list, tools: str, kg,
+                    drop: frozenset = frozenset(), with_notes: bool = True):
         """method="skill": check a FINAL against SKILL.md's workflow before accepting it. Each
         check fires at most once per episode, so a model can always insist. Returns (kind,
         observation, rows if the gate ran the query) or None to accept the FINAL. A FINAL the
-        gate runs gets the NOTE lines of a RUN when it returns nothing or fails."""
-        gate = self._ground_gate(ok, used)
-        if gate:
+        gate runs gets the NOTE lines of a RUN when it returns nothing or fails (with_notes). Without
+        RUN (an action ablation) only the grounding check remains: the program runs no query either."""
+        gate = self._ground_gate(ok, used, drop)
+        if gate or "RUN" in drop:
             return gate
         key = _query_key(query, kg.prefixes)
         if "unrun" not in used and key not in ran:
-            obs = self.act("RUN", "", query, tools)
+            obs = _scrub(self.act("RUN", "", query, tools), drop)
             rows = _run_rows(obs)
-            notes = self._notes(kg, query, obs) if rows <= 0 else []
+            notes = ([_scrub(n, drop) for n in self._notes(kg, query, obs)]
+                     if rows <= 0 and with_notes else [])
             obs += "".join("\nNOTE: " + n for n in notes)
             return "unrun", (obs + "\n\nThat is the result of your FINAL query, which you had not RUN " + (
                 "(step 5): the NOTE lines say what in it cannot match. Correct it and RUN it." if notes else
                 "(step 5: read the warnings before you trust the rows). If it answers the question, reply "
                 "FINAL with the same query; otherwise correct it and RUN it.")), rows
         if "empty" not in used and ran.get(key, 1) <= 0:
+            recheck = _one_of(("SEARCH", "CLASS", "PATHS"), drop)
             return "empty", ("Your FINAL query returned no rows or failed: one empty result is not an "
                              "answer (step 5). A term, an edge direction or a label filter is wrong; "
-                             "re-check with SEARCH, CLASS or PATHS, correct the query and RUN it."), None
+                             + (f"re-check with {recheck}, correct the query and RUN it." if recheck
+                                else "correct the query and RUN it.")), None
         return None
 
     # ── the loop ──────────────────────────────────────────────────────────────
     def answer(self, question: str, provider: str | None = None, model: str | None = None,
                tools: str = "all", context=(), max_steps: int = 10,
                exclude_example_ids: list[str] | None = None, method: str = "free",
-               tolerant: bool | None = None, **retrieval) -> dict:
+               tolerant: bool | None = None, drop=(), aids: dict | None = None, **retrieval) -> dict:
         """`tolerant` (default: on for method "skill" and "guided", off for "free") also reads
-        replies that bend the plain protocol (see parse_action)."""
+        replies that bend the plain protocol (see parse_action). `drop`: the actions this episode
+        runs without (an action ablation). `aids` switches the program's aids of method "skill" one by
+        one (see AIDS); the defaults are the method's: all on for "skill", all off for "free". Both
+        need method "free" or "skill" with tools "all"."""
+        drop = drop_set(drop)
+        if (drop or aids) and (method == "guided" or tools != "all"):
+            raise ValueError("an action ablation (drop) or a change of the aids needs method 'free' or "
+                             "'skill' with tools 'all'")
         if method == "guided":
             return self.answer_guided(question, provider, model, context, max_steps,
                                       exclude_example_ids, **retrieval)
@@ -1760,41 +2140,65 @@ class KGAgent:
         self.gen.cache_conversation = True
         try:
             return self._answer_react(question, provider, model, tools, context, max_steps,
-                                      exclude_example_ids, method, tolerant, **retrieval)
+                                      exclude_example_ids, method, tolerant, drop, aids, **retrieval)
         finally:
             self.gen.cache_conversation = False
 
     def _answer_react(self, question: str, provider: str | None, model: str | None, tools: str,
                       context, max_steps: int, exclude_example_ids: list[str] | None, method: str,
-                      tolerant: bool | None, **retrieval) -> dict:
+                      tolerant: bool | None, drop: frozenset = frozenset(), aids: dict | None = None,
+                      **retrieval) -> dict:
         skill = method == "skill"
         tolerant = skill if tolerant is None else tolerant
         if skill and tools != "all":
             raise ValueError("method='skill' needs tools='all'")
-        system = (SYSTEM_SKILL if skill else SYSTEM_ALL if tools == "all" else SYSTEM_RUN).format(
-            rules=_RULES, max_steps=max_steps)
+        aid = {k: skill for k in AIDS}                # the method's own aids, then the caller's changes
+        if aids:
+            unknown = set(aids) - set(AIDS)
+            if unknown:
+                raise ValueError(f"unknown aid(s) {', '.join(sorted(unknown))}: use {', '.join(AIDS)}")
+            aid.update({k: bool(v) for k, v in aids.items()})
+        if not skill and (aid["coach"] or aid["checks"]):
+            raise ValueError("the next-step coach and the final-answer checks follow the skill's method: "
+                             "method 'skill' only")
+        system = _system_without((SYSTEM_SKILL if skill else SYSTEM_ALL if tools == "all" else SYSTEM_RUN).format(
+            rules=_RULES, max_steps=max_steps), drop)
+        if skill and not aid["coach"]:        # no coach: the prompt does not promise one
+            system = system.replace("the system answers with an OBSERVATION and names the next step.",
+                                    "the system answers with an OBSERVATION.")
         self._transport_failures = self._partial_served = self._slow_queries = 0
         self._slow_retry_seconds = 0.0
         self._transport_last = ""
+        if skill and aid["coach"] and drop:   # the coach names the method's first step that is left
+            first = next(((n, a) for n, a in ((2, "SEARCH"), (3, "CLASS"), (4, "PATHS"), (5, "RUN"))
+                          if a not in drop), None)
+            begin = f"Begin with step {first[0]} of the method: {first[1]}." if first else "Begin with your first action."
+        else:
+            begin = ("Begin with step 2 of the method: SEARCH." if skill and aid["coach"]
+                     else "Begin with your first action.")
+        overview = _scrub_overview(self.overview(), drop) if tools == "all" else ""
+        ctx = self.context(question, context, exclude_example_ids, **retrieval)
         task = "\n\n".join(p for p in [
             f"Question: {question}",
             f"SPARQL endpoint: {self.endpoint}",
-            ("Schema overview of the endpoint:\n" + self.overview()) if tools == "all" else "",
-            self.context(question, context, exclude_example_ids, **retrieval),
-            "Begin with step 2 of the method: SEARCH." if skill else "Begin with your first action.",
+            ("Schema overview of the endpoint:\n" + overview) if tools == "all" else "",
+            ctx,
+            begin,
         ] if p)
         messages = [{"role": "user", "content": task}]
-        usage, calls, trace = Counter(), Counter(), []
+        usage, calls, trace, blocked = Counter(), Counter(), [], Counter()
+        sources = []                          # the observations the model saw, in order (provenance)
         final, last_run, last_rows_run, fmt_errors = "", "", "", 0
         final_labelled = False
-        ok, ran, gates = Counter(), {}, []    # method="skill": results, RUN queries -> rows, gates fired
-        kg = self.kgq.KG(self.endpoint) if skill else None
+        ok, ran, gates = Counter(), {}, []    # the aids' state: results, RUN queries -> rows, gates fired
+        kg = self.kgq.KG(self.endpoint) if skill or any(aid.values()) else None
         prefixes = kg.prefixes if kg else {}
+        left = [a for a in ACTIONS if a not in drop]
         for step in range(1, max_steps + 2):  # +1: the reply after the last-action notice
             self.gen.last_usage = {}
             reply = self.gen.chat_messages(system, messages, provider, model)
             usage.update({k: int(v or 0) for k, v in (self.gen.last_usage or {}).items()})
-            action, arg, query = parse_action(reply, tolerant)
+            action, arg, query = parse_action(reply, tolerant, drop)
             messages.append({"role": "assistant", "content": _THINK.sub("", reply).strip() or reply})
             trace.append({"step": step, "action": action, "arg": arg[:200], "query": query[:3000]})
             if action is None:
@@ -1804,13 +2208,13 @@ class KGAgent:
             gate = None
             # FINAL ends the task; after the last-action notice any query in the reply is the answer
             if query and (action == "FINAL" or step > max_steps):
-                gate = (self._skill_gate(query, ok, ran, gates, tools, kg)
-                        if skill and step <= max_steps else None)
+                gate = (self._skill_gate(query, ok, ran, gates, tools, kg, drop, aid["notes"])
+                        if aid["checks"] and step <= max_steps else None)
                 if gate is None:
                     final, final_labelled = query, action == "FINAL"
                     break
-            elif skill and action == "RUN" and query and step <= max_steps:
-                gate = self._ground_gate(ok, gates)
+            elif aid["checks"] and action == "RUN" and query and step <= max_steps and "RUN" not in drop:
+                gate = self._ground_gate(ok, gates, drop)
             if step > max_steps:
                 break
             if gate:
@@ -1827,36 +2231,50 @@ class KGAgent:
                     last_run = query
                     if rows > 0:
                         last_rows_run = query
+                    sources.append(("RUN", obs, query))
             elif action is None or action == "FINAL":
                 fmt_errors += 1
-                if skill and action == "FINAL":           # the action was read, only its query is missing
-                    obs = ("FINAL needs its query: write FINAL:, then the ```sparql block of the query you "
-                           "RAN, then one sentence.\n\n" + _next_step(ok, "", ""))
+                coach = ("\n\n" + _next_step(ok, "", "", drop)) if aid["coach"] else ""
+                if aid["protocol"] and action == "FINAL":    # the action was read, only its query is missing
+                    obs = ("FINAL needs its query: write FINAL:, then the ```sparql block of "
+                           + ("the query you RAN" if skill and "RUN" not in drop else "your query")
+                           + ", then one sentence." + coach)
                 else:
                     obs = ("No action found. Reply with one line of reasoning and exactly one action from "
                            "the list, or FINAL: followed by a ```sparql block.")
-                    if skill:
-                        obs += (" Write the action as a plain line, for example SEARCH: <text>, not as a "
-                                "function call.\n\n" + _next_step(ok, "", ""))
+                    if aid["protocol"]:
+                        example = _SYNTAX[left[0]] if left else "FINAL: with the ```sparql block under it"
+                        obs += (f" Write the action as a plain line, for example {example}, not as a "
+                                "function call.")
+                    obs += coach
+            elif action in drop:                          # a removed action: the reply is spent
+                blocked[action] += 1
+                obs = (f"Not available in this task: {action}. Use "
+                       + (", ".join(left) + " or FINAL." if left else "FINAL."))
+                if aid["coach"]:
+                    obs += "\n\n" + _next_step(ok, "", "", drop)
             else:
                 calls[action] += 1
-                obs = self.act(action, arg, query, tools)
+                obs = _scrub(self.act(action, arg, query, tools), drop)
                 if action == "RUN" and query:
                     last_run = query
                     m = _ROWS.search(obs)
                     if m and int(m.group(1)) > 0:
                         last_rows_run = query
-                if skill:
-                    if action == "RUN" and query and _run_rows(obs) <= 0:
-                        notes = self._notes(kg, query, obs)
+                if kg is not None:                        # the aids (all of them for method "skill")
+                    if aid["notes"] and action == "RUN" and query and _run_rows(obs) <= 0:
+                        notes = [_scrub(n, drop) for n in self._notes(kg, query, obs)]
                         if notes:
                             trace[-1]["notes"] = notes
                         obs += "".join("\nNOTE: " + n for n in notes)
-                    obs = _bind_obs(action, obs)
+                    if aid["triples"]:
+                        obs = _bind_obs(action, obs)
                     ok[action] += _succeeded(action, obs)
                     if action == "RUN" and query:
                         ran[_query_key(query, prefixes)] = _run_rows(obs)
-                    obs += "\n\n" + _next_step(ok, action, obs)
+                    if aid["coach"]:
+                        obs += "\n\n" + _next_step(ok, action, obs, drop)
+                sources.append((action, obs, query if action == "RUN" else arg))
             trace[-1]["observation"] = obs[:400]
             if step == max_steps:
                 obs += ("\n\nThat was your last action. Reply now with FINAL: and the ```sparql block "
@@ -1869,9 +2287,13 @@ class KGAgent:
         forced = not final_labelled
         final = final or last_rows_run or last_run
         injected: list[str] = []
+        prov = None
         if final and tools == "all":
+            kg_all = self.kgq.KG(self.endpoint)
+            # where the model saw each IRI of its query first (before the program adds prefixes)
+            prov = provenance(final, overview, ctx, sources, kg_all, {**self.kgq.WELL_KNOWN, **kg_all.prefixes})
             # `run` auto-declares the overview's prefixes; give the final query the same ones.
-            final, injected = self.kgq.inject_prefixes(final, self.kgq.KG(self.endpoint).prefixes)
+            final, injected = self.kgq.inject_prefixes(final, kg_all.prefixes)
         return {
             "question": question,
             "sparql": final,
@@ -1881,6 +2303,9 @@ class KGAgent:
             "forced_final": forced, "prefixes_injected": injected,
             **({"method": method, "gate_pushbacks": len(gates), "gates": gates} if skill else {}),
             **({"tolerant": True} if tolerant else {}),
+            **({"dropped_actions": sorted(drop), "blocked_actions": dict(blocked)} if drop else {}),
+            **({"aids": dict(aid)} if aids else {}),
+            **({"provenance": prov} if prov is not None else {}),
             "partial_observations": self._partial_served, "slow_queries": self._slow_queries,
             "slow_retry_seconds": round(self._slow_retry_seconds, 1),
             "usage": {"input_tokens": usage.get("input_tokens", 0),

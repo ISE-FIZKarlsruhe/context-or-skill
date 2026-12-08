@@ -324,6 +324,31 @@ AGENT_CONFIGS = {
     "a3": dict(tools="all", context=("terms", "examples", "odps"), method="guided",
                retrieval=dict(odp_retrieval="semantic", top_k_odp=3)),                 # fixed workflow
 }
+# The action ablation (scripts/crosskg/run_action_ablation.sh): A1 and A2 without one action each
+# (leave one out); without CLASS and PATHS together (either can show the intermediate node a value
+# sits on, so removing one alone can hide what they share); without CLASS, PATHS and DESCRIBE (all
+# that show structure); and with RUN alone (no action that explores the graph). A removed action
+# leaves the prompt's action list and is refused if the model writes it; the program never names it,
+# and without RUN it runs no query either (app/agent.py, answer(drop=...)).
+ACTION_VARIANTS = {
+    "nosearch": ("SEARCH",), "noclass": ("CLASS",), "nopaths": ("PATHS",),
+    "nodescribe": ("DESCRIBE",), "norun": ("RUN",),
+    "noclasspaths": ("CLASS", "PATHS"),
+    "nostructure": ("CLASS", "PATHS", "DESCRIBE"),
+    "runonly": ("SEARCH", "CLASS", "PATHS", "DESCRIBE"),
+}
+for _agent in ("a1", "a2"):
+    for _variant, _drop in ACTION_VARIANTS.items():
+        AGENT_CONFIGS[f"{_agent}_{_variant}"] = dict(AGENT_CONFIGS[_agent], drop=_drop)
+# A2's aids taken apart (app/agent.py AIDS), and A1 with A2's observations: a1_obs and A2 see the
+# same observation formatting and diagnostics (copyable triple patterns, NOTE lines, the feedback on
+# an unreadable reply), so they differ in the written method, the next-step coach and the
+# final-answer checks; a2_method keeps the written method and those observations; a2_nocoach and
+# a2_nochecks leave out one of the two program aids.
+AGENT_CONFIGS["a1_obs"] = dict(AGENT_CONFIGS["a1"], aids={"triples": True, "notes": True, "protocol": True})
+AGENT_CONFIGS["a2_method"] = dict(AGENT_CONFIGS["a2"], aids={"coach": False, "checks": False})
+AGENT_CONFIGS["a2_nocoach"] = dict(AGENT_CONFIGS["a2"], aids={"coach": False})
+AGENT_CONFIGS["a2_nochecks"] = dict(AGENT_CONFIGS["a2"], aids={"checks": False})
 CONFIG_ORDER += list(AGENT_CONFIGS)
 
 DEFAULT_LLMS = [
@@ -571,7 +596,7 @@ def main():
                             tools=c["tools"], context=c["context"], max_steps=args.max_steps,
                             exclude_example_ids=[q["id"]] if args.loo else None,
                             method=c.get("method", "free"), tolerant=c.get("tolerant"),
-                            **c.get("retrieval", {}),
+                            drop=c.get("drop", ()), aids=c.get("aids"), **c.get("retrieval", {}),
                         )
                         usage = resp["usage"]
                         corr = resp["steps"]
@@ -580,7 +605,8 @@ def main():
                                                       "tolerant", "gate_pushbacks", "gates", "fallbacks",
                                                       "checks", "free_refusals", "final_override",
                                                       "partial_observations", "slow_queries",
-                                                      "slow_retry_seconds")
+                                                      "slow_retry_seconds", "dropped_actions",
+                                                      "blocked_actions", "aids", "provenance")
                                  if k in resp}
                         if args.lenient_skips:
                             extra["lenient_skips"] = True

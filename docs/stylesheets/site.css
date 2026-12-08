@@ -1,0 +1,333 @@
+/* ─────────────────────────────────────────────────────────────────────────────────────────────
+   Context or Skill? — site style. A quiet scientific layout: serif prose, sans headings, tables,
+   captions and figures; hairline rules; figures in framed panels with a data table each.
+   Colour tokens: light and dark are chosen separately (the dark steps are not an inversion).
+   ───────────────────────────────────────────────────────────────────────────────────────────── */
+:root {
+  --cos-ink: #1c1c1c;
+  --cos-ink-2: #5c5f66;
+  --cos-rule: #e3e2dd;
+  --cos-rule-strong: #c9c7c0;
+  --cos-paper: #fbfaf7;
+  --cos-panel: #ffffff;
+  --cos-link: #1d5fbf;
+  --cos-single: #257de0;
+  --cos-agent: #f47230;
+  --cos-mark: #fdf3d7;
+  --md-primary-fg-color: #1f2a37;
+  --md-primary-fg-color--light: #334155;
+  --md-primary-fg-color--dark: #111827;
+  --md-primary-bg-color: #f8fafc;
+  --md-accent-fg-color: #1d5fbf;
+  --md-default-bg-color: var(--cos-paper);
+  --md-default-fg-color: var(--cos-ink);
+  --md-typeset-a-color: var(--cos-link);
+  --cos-serif: "Source Serif 4", "Source Serif Pro", Charter, "Bitstream Charter", Georgia, serif;
+  --cos-sans: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[data-md-color-scheme="slate"] {
+  --cos-ink: #e9e7e2;
+  --cos-ink-2: #a3a6ad;
+  --cos-rule: #2d2f33;
+  --cos-rule-strong: #44474d;
+  --cos-paper: #141517;
+  --cos-panel: #191919;
+  --cos-link: #7fb0f0;
+  --cos-single: #338ced;
+  --cos-agent: #e76624;
+  --cos-mark: #3a3220;
+  --md-primary-fg-color: #101418;
+  --md-primary-fg-color--light: #1f2933;
+  --md-primary-fg-color--dark: #0b0d10;
+  --md-accent-fg-color: #7fb0f0;
+  --md-default-bg-color: var(--cos-paper);
+  --md-default-fg-color: var(--cos-ink);
+  --md-default-fg-color--light: #b9bbc0;
+  --md-typeset-a-color: var(--cos-link);
+  --md-code-bg-color: #1d1f22;
+}
+
+/* ── type ──────────────────────────────────────────────────────────────────────────────────── */
+.md-typeset {
+  font-family: var(--cos-serif);
+  font-size: 0.86rem;
+  line-height: 1.68;
+  color: var(--cos-ink);
+  font-feature-settings: "kern", "liga", "onum";
+}
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4,
+.md-typeset table, .md-typeset figcaption, .md-typeset .admonition, .md-typeset details,
+.md-typeset .facts, .md-typeset .titleblock .subtitle, .md-typeset .titleblock .authors,
+.md-typeset .titleblock .links, .md-typeset .kicker, .md-typeset dt {
+  font-family: var(--cos-sans);
+  font-feature-settings: "kern", "liga", "lnum";
+}
+.md-typeset h1 {
+  font-weight: 600;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+  color: var(--cos-ink);
+  margin-bottom: 0.4em;
+}
+.md-typeset h2 {
+  font-weight: 600;
+  font-size: 1.28rem;
+  color: var(--cos-ink);
+  margin-top: 2.2em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--cos-rule);
+}
+.md-typeset h3 { font-weight: 600; font-size: 1.02rem; color: var(--cos-ink); margin-top: 1.8em; }
+.md-typeset h4 { font-weight: 600; font-size: 0.9rem; color: var(--cos-ink-2); }
+.md-typeset a { text-decoration: none; }
+.md-typeset a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.md-typeset code { font-size: 0.82em; }
+.md-typeset mark { background: var(--cos-mark); color: inherit; }
+.md-typeset hr { border-bottom: 1px solid var(--cos-rule); }
+
+/* a lead paragraph under the page title */
+.md-typeset .lead { font-size: 1.04rem; line-height: 1.6; color: var(--cos-ink); margin: 0.2em 0 1.4em; }
+.md-typeset .kicker {
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.66rem; font-weight: 600;
+  color: var(--cos-ink-2); margin: 0 0 0.3em;
+}
+
+/* ── title block of the overview page ─────────────────────────────────────────────────────── */
+.md-typeset .titleblock { border-bottom: 1px solid var(--cos-rule-strong); padding-bottom: 1.2em; margin-bottom: 1.6em; }
+.md-typeset .titleblock h1 { font-size: 2.3rem; margin: 0.2em 0 0.15em; }
+.md-typeset .titleblock .subtitle { font-size: 1.15rem; color: var(--cos-ink-2); margin: 0 0 0.9em; }
+.md-typeset .titleblock .authors { font-size: 0.82rem; margin: 0; }
+.md-typeset .titleblock .authors span { color: var(--cos-ink-2); }
+.md-typeset .titleblock .links { font-size: 0.8rem; margin: 0.9em 0 0; }
+.md-typeset .titleblock .links a { margin-right: 1.1em; font-weight: 600; }
+
+/* ── key numbers ───────────────────────────────────────────────────────────────────────────── */
+.md-typeset .facts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+  border-top: 1.5px solid var(--cos-ink); border-bottom: 1px solid var(--cos-rule); margin: 1.4em 0 2em;
+}
+.md-typeset .facts > div { padding: 0.8em 1em 0.9em 0; }
+.md-typeset .facts > div + div { padding-left: 1em; border-left: 1px solid var(--cos-rule); }
+.md-typeset .facts .num { font-size: 1.75rem; font-weight: 600; line-height: 1.1; color: var(--cos-ink); }
+.md-typeset .facts .num small { font-size: 0.55em; font-weight: 400; color: var(--cos-ink-2); }
+.md-typeset .facts .lab { font-size: 0.7rem; line-height: 1.35; color: var(--cos-ink-2); margin-top: 0.35em; }
+.md-typeset .facts .single { box-shadow: inset 0 3px 0 -1px var(--cos-single); }
+.md-typeset .facts .agent { box-shadow: inset 0 3px 0 -1px var(--cos-agent); }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-typeset .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+
+/* ── figures: numbered per page, in reading order ─────────────────────────────────────────── */
+.md-content__inner { counter-reset: fig; }
+.md-typeset figure.fig { counter-increment: fig; }
+.md-typeset figure.fig figcaption::before {
+  content: "Figure " counter(fig) ". "; font-weight: 600; color: var(--cos-ink);
+}
+
+/* the method diagram (inline SVG, themed through the tokens) */
+.md-typeset svg.diagram { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; font-family: var(--cos-sans); }
+.md-typeset svg.diagram .d-box { fill: var(--cos-panel); stroke: var(--cos-rule-strong); stroke-width: 1.2; }
+.md-typeset svg.diagram .d-single { stroke: var(--cos-single); stroke-width: 1.8; }
+.md-typeset svg.diagram .d-agent { stroke: var(--cos-agent); stroke-width: 1.8; }
+.md-typeset svg.diagram .d-chip { fill: var(--cos-paper); stroke: var(--cos-rule); }
+.md-typeset svg.diagram .d-t { font-size: 15px; font-weight: 600; fill: var(--cos-ink); }
+.md-typeset svg.diagram .d-c { font-size: 13px; font-weight: 600; fill: var(--cos-ink); }
+.md-typeset svg.diagram .d-s { font-size: 12px; fill: var(--cos-ink-2); }
+.md-typeset svg.diagram .d-line { stroke: var(--cos-ink-2); stroke-width: 1.4; fill: none; }
+.md-typeset svg.diagram .d-dash { stroke-dasharray: 4 3; }
+.md-typeset svg.diagram .d-arrowhead { fill: var(--cos-ink-2); }
+
+/* ── figures ───────────────────────────────────────────────────────────────────────────────── */
+.md-typeset figure.fig {
+  display: block; margin: 1.8em 0 2.2em; padding: 0.9rem 1rem 0.6rem;
+  background: var(--cos-panel); border: 1px solid var(--cos-rule); border-radius: 4px;
+  max-width: 100%; width: 100%;
+}
+.md-typeset figure.fig { text-align: left; }
+.md-typeset figure.fig .vl-chart { width: 100%; overflow-x: auto; }
+.md-typeset figure.fig .vl-target { width: 100%; text-align: center; }
+.md-typeset figure.fig .vega-embed { width: 100%; }
+.md-typeset figure.fig .vega-embed .vega-actions a { font-family: var(--cos-sans); }
+.md-typeset figure.fig figcaption {
+  max-width: none; margin: 0.6em 0 0; text-align: left; font-size: 0.72rem; line-height: 1.5;
+  color: var(--cos-ink-2);
+}
+.md-typeset figure.fig figcaption b { color: var(--cos-ink); font-weight: 600; }
+.md-typeset details.fig-data {
+  margin: 0.5em 0 0; border: 0; box-shadow: none; background: transparent; font-size: 0.68rem; padding: 0;
+}
+.md-typeset details.fig-data > summary {
+  display: inline-block; padding: 0; margin: 0; color: var(--cos-link); cursor: pointer; font-weight: 600;
+  background: none; border: 0; font-size: 0.68rem;
+}
+.md-typeset details.fig-data > summary::before, .md-typeset details.fig-data > summary::after { display: none; }
+.md-typeset details.fig-data > summary:focus-visible { outline: 2px solid var(--cos-link); outline-offset: 2px; }
+.md-typeset details.fig-data table { font-size: 0.68rem; margin-top: 0.5em; }
+
+/* the toolbar charts.js puts above each figure: how to read it, "Enlarge", "Copy data" */
+.md-typeset .fig-tools {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 1.2em; margin: 0 0 0.55em;
+  font-family: var(--cos-sans); font-size: 0.68rem; line-height: 1.45; color: var(--cos-ink-2);
+}
+.md-typeset .fig-tools .fig-hint { flex: 1 1 22em; margin: 0; }
+.fig-actions { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0.4em 0.5em; margin-left: auto; }
+.fig-status { font-family: var(--cos-sans); font-size: 0.68rem; color: var(--cos-ink-2); }
+.fig-status:empty { display: none; }
+.fig-btn {
+  font-family: var(--cos-sans); font-size: 0.68rem; font-weight: 600; line-height: 1.3; color: var(--cos-link);
+  background: transparent; border: 1px solid var(--cos-rule-strong); border-radius: 3px; padding: 0.2em 0.65em;
+  cursor: pointer; white-space: nowrap;
+}
+.fig-btn:hover { border-color: var(--cos-link); }
+.fig-btn:focus-visible { outline: 2px solid var(--cos-link); outline-offset: 2px; }
+.fig-btn[hidden] { display: none; }
+.md-typeset .vl-chart:focus { outline: none; }
+.md-typeset .vl-chart:focus-visible { outline: 2px solid var(--cos-link); outline-offset: 3px; border-radius: 2px; }
+
+/* ── tables ────────────────────────────────────────────────────────────────────────────────── */
+.md-typeset table:not([class]) {
+  font-size: 0.74rem; border: 0; border-radius: 0; box-shadow: none; border-top: 1.5px solid var(--cos-ink);
+  border-bottom: 1.5px solid var(--cos-ink); font-variant-numeric: tabular-nums;
+}
+.md-typeset table:not([class]) th {
+  background: transparent; color: var(--cos-ink); font-weight: 600; border-bottom: 1px solid var(--cos-ink);
+  padding: 0.45em 0.9em;
+}
+.md-typeset table:not([class]) td { border-top: 1px solid var(--cos-rule); padding: 0.4em 0.9em; vertical-align: top; }
+.md-typeset table:not([class]) tbody tr:hover { background: transparent; }
+.md-typeset .tablecap { font-family: var(--cos-sans); font-size: 0.72rem; color: var(--cos-ink-2); margin: 0.5em 0 1.8em; }
+.md-typeset .tablecap b { color: var(--cos-ink); }
+.md-typeset .wide-table { overflow-x: auto; }
+/* tab-compact (the wrapper build_site_figures.write_tab gives a table of many columns): Material gives every header
+   at least 5rem, so eight or nine columns overflow the text; here the headers take only the room they need and wrap,
+   the numbers stay on one line, and the table fits the text width */
+.md-typeset .tab-compact table:not([class]) th { min-width: 0; padding: 0.45em 0.6em; vertical-align: bottom; }
+.md-typeset .tab-compact table:not([class]) td { padding: 0.4em 0.6em; white-space: nowrap; }
+.md-typeset .tab-compact table:not([class]) td:first-child { white-space: normal; min-width: 7em; }
+/* tab-text: a compact table with columns of text, which wrap as well; only right-aligned numbers stay on one line */
+.md-typeset .tab-compact.tab-text table:not([class]) td { white-space: normal; }
+.md-typeset .tab-compact.tab-text table:not([class]) td[style*="right"] { white-space: nowrap; }
+
+/* ── decisions (definition list) ───────────────────────────────────────────────────────────── */
+.md-typeset dl.decisions dt { font-weight: 600; font-size: 0.86rem; margin-top: 1em; }
+.md-typeset dl.decisions dd { margin-left: 0; padding-left: 1em; border-left: 2px solid var(--cos-rule-strong); }
+
+/* ── admonitions: quiet ────────────────────────────────────────────────────────────────────── */
+.md-typeset .admonition, .md-typeset details:not(.fig-data) {
+  border-width: 0 0 0 3px; border-radius: 0; box-shadow: none; background: transparent;
+  font-size: 0.76rem; padding: 0.2em 0 0.2em 1em; margin: 1.4em 0;
+}
+.md-typeset .admonition > .admonition-title, .md-typeset details:not(.fig-data) > summary {
+  background: transparent; font-weight: 600; padding-left: 0; margin: 0 0 0.2em; border: 0;
+}
+.md-typeset .admonition > .admonition-title::before, .md-typeset details:not(.fig-data) > summary::before { display: none; }
+.md-typeset details:not(.fig-data) > summary { cursor: pointer; padding-right: 1.6em; }
+.md-typeset .admonition.note, .md-typeset details.note { border-color: var(--cos-single); }
+.md-typeset .admonition.info, .md-typeset details.info { border-color: var(--cos-rule-strong); }
+.md-typeset .admonition.warning, .md-typeset details.warning { border-color: #d69a00; }
+.md-typeset .admonition.abstract, .md-typeset details.abstract { border-color: var(--cos-agent); }
+
+/* ── figure notes and the figures' own controls (after the rules above, which they override) ─ */
+/* "How it is computed" under a figure: a quiet disclosure like "Data", not a note */
+.md-typeset details.fig-how {
+  margin: 0.35em 0 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 0; font-size: 0.7rem;
+}
+.md-typeset details.fig-how > summary {
+  display: inline-block; padding: 0; margin: 0; min-height: 0; color: var(--cos-link); cursor: pointer; font-weight: 600;
+  background: none; border: 0; font-size: 0.68rem;
+}
+.md-typeset details.fig-how > summary::before, .md-typeset details.fig-how > summary::after { display: none; }
+.md-typeset details.fig-how > summary:focus-visible { outline: 2px solid var(--cos-link); outline-offset: 2px; }
+.md-typeset details.fig-how ul {
+  font-family: var(--cos-sans); font-size: 0.7rem; line-height: 1.5; color: var(--cos-ink); margin: 0.45em 0 0.3em 1.1em;
+}
+.md-typeset details.fig-how li { margin: 0.2em 0; }
+.md-typeset details.fig-how b { font-weight: 600; }
+
+/* vega-embed's export menu is a <details>: keep it to its round button at the chart's top right, without the
+   note styling above or Material's (that styling left a small blue bar under every figure) */
+.md-typeset .vega-embed.vega-embed details {
+  display: block; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  font-size: inherit; overflow: visible;
+}
+.md-typeset .vega-embed.vega-embed details > summary {
+  position: absolute; top: 0; right: 0; z-index: 2; margin: 0; padding: 5px; min-height: 0; line-height: 0;
+  color: var(--cos-ink-2); background: var(--cos-panel); border: 1px solid var(--cos-rule-strong); border-radius: 999px;
+  box-shadow: none; opacity: 0.45; font-weight: 400; overflow: visible;
+}
+.md-typeset .vega-embed.vega-embed details > summary::before,
+.md-typeset .vega-embed.vega-embed details > summary::after { display: none; content: none; }
+.md-typeset .vega-embed.vega-embed details > summary:focus-visible { outline: 2px solid var(--cos-link); outline-offset: 2px; opacity: 1; }
+.md-typeset .vega-embed.vega-embed:hover details > summary,
+.md-typeset .vega-embed.vega-embed:focus-within details > summary,
+.md-typeset .vega-embed.vega-embed details[open] > summary { opacity: 1; }
+.md-typeset .vega-embed.vega-embed .vega-actions {
+  z-index: 3; background: var(--cos-panel); border-color: var(--cos-rule-strong); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.md-typeset .vega-embed.vega-embed .vega-actions a { font-family: var(--cos-sans); font-size: 0.68rem; color: var(--cos-ink); }
+.md-typeset .vega-embed.vega-embed .vega-actions a:hover,
+.md-typeset .vega-embed.vega-embed .vega-actions a:focus { background: var(--cos-paper); color: var(--cos-ink); }
+.md-typeset .vega-embed.vega-embed .vega-actions::before { border-bottom-color: var(--cos-rule-strong); }
+.md-typeset .vega-embed.vega-embed .vega-actions::after { border-bottom-color: var(--cos-panel); }
+
+/* numbers in the data tables: right-aligned, in figures of one width */
+.md-typeset table:not([class]) th.num:not([align]), .md-typeset table:not([class]) td.num:not([align]) {
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+/* the data table under a figure: compact headers (as tab-compact); a row stays on one line except a column of long
+   text (td.txt), which wraps; a table still wider than the column scrolls inside it */
+.md-typeset details.fig-data table:not([class]) th { min-width: 0; padding: 0.4em 0.55em; vertical-align: bottom; }
+.md-typeset details.fig-data table:not([class]) td { padding: 0.3em 0.55em; white-space: nowrap; }
+.md-typeset details.fig-data table:not([class]) td.txt { white-space: normal; min-width: 16em; }
+
+/* tooltips (vega-tooltip appends them to <body>): the site's sans and tokens; a heading names the mark */
+body #vg-tooltip-element.vg-tooltip {
+  font-family: var(--cos-sans); font-size: 12px; line-height: 1.35; color: var(--cos-ink);
+  background: var(--cos-panel); border: 1px solid var(--cos-rule-strong); border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16); padding: 8px 10px 7px; max-width: 380px; z-index: 1000;
+}
+body #vg-tooltip-element.vg-tooltip h2 {
+  font-family: var(--cos-sans); font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--cos-ink);
+  margin: 0 0 5px; padding: 0 0 5px; border-bottom: 1px solid var(--cos-rule);
+}
+body #vg-tooltip-element.vg-tooltip table { border-spacing: 0; border-collapse: collapse; }
+body #vg-tooltip-element.vg-tooltip table tr td { padding: 1.5px 0; vertical-align: top; overflow: visible; white-space: normal; }
+body #vg-tooltip-element.vg-tooltip table tr td.key {
+  color: var(--cos-ink-2); text-align: left; padding-right: 12px; max-width: 190px; font-weight: 400;
+}
+body #vg-tooltip-element.vg-tooltip table tr td.value {
+  display: table-cell; color: var(--cos-ink); font-weight: 600; text-align: left; max-width: 240px; max-height: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the enlarged figure: a panel across the window over a dimmed page; Esc, the button or a click outside close it */
+html.fig-overlay-open { overflow: hidden; }
+.fig-overlay {
+  position: fixed; inset: 0; z-index: 900; display: flex; align-items: flex-start; justify-content: center;
+  padding: 2.5vh 2vw; background: rgba(17, 18, 20, 0.58); overflow: auto; overscroll-behavior: contain;
+}
+.fig-overlay .fig-overlay__panel {
+  width: 100%; max-width: 1680px; margin: 0; background: var(--cos-panel); color: var(--cos-ink);
+  border: 1px solid var(--cos-rule-strong); border-radius: 4px; padding: 0.8rem 1.2rem 1rem;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.28);
+}
+.fig-overlay .fig-overlay__head { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.fig-overlay .fig-overlay__title { font-family: var(--cos-sans); font-size: 0.86rem; font-weight: 600; margin: 0; color: var(--cos-ink); }
+.fig-overlay .fig-hint { font-family: var(--cos-sans); font-size: 0.7rem; line-height: 1.45; color: var(--cos-ink-2); margin: 0.25em 0 0.7em; }
+.fig-overlay .vl-chart { width: 100%; overflow-x: auto; }
+.fig-overlay .vl-target, .fig-overlay .vega-embed { width: 100%; }
+.fig-overlay .fig-overlay__caption {
+  font-family: var(--cos-sans); font-size: 0.74rem; line-height: 1.5; color: var(--cos-ink-2); margin: 0.7em 0 0; max-width: 72em;
+}
+
+/* ── code ──────────────────────────────────────────────────────────────────────────────────── */
+.md-typeset pre > code { font-size: 0.74rem; line-height: 1.55; }
+.md-typeset .highlight { margin: 1em 0 1.4em; }
+
+/* ── header and navigation ─────────────────────────────────────────────────────────────────── */
+.md-header__title { font-family: var(--cos-sans); font-weight: 600; }
+.md-tabs { font-family: var(--cos-sans); }
+.md-nav { font-family: var(--cos-sans); }
+.md-footer-meta { font-family: var(--cos-sans); }

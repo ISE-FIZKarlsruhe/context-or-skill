@@ -37,3 +37,6 @@ site/
 *.swp
 .DS_Store
 Thumbs.db
+
+# run.sh: the lock of a records folder (one writing chain per model)
+results/**/.lock

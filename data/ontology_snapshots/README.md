@@ -11,3 +11,8 @@ store served next to the v2.2.1 data on 2026-10-22, dumped with `scripts/fetch_o
 The Zenodo release dumps contain only the data graphs. This file completes a pinned local
 snapshot (`scripts/kg_snapshot.py fetch` copies it in as graph `.../matwerk/ontologies`) and
 lets `scripts/rebuild_indexes.sh` build the term index without the live endpoint.
+
+Licences: the MIT licence of this repository does not cover this file. Each graph keeps its own
+licence, as its ontology header in the file states (with the ontology's authors): BFO 2020
+CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), MWO 3.0.2 and the NFDIcore extension
+3.0.5 CC0 1.0 (<https://creativecommons.org/publicdomain/zero/1.0/>).

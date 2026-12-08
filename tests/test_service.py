@@ -315,3 +315,16 @@ def test_health(monkeypatch, tmp_path):
     monkeypatch.setattr(app.main.importlib.util, "find_spec", lambda name: None)
     r = TestClient(app.main.app).get("/health")
     assert r.status_code == 503 and r.json()["status"] == "error"
+
+
+def test_models_ignore_the_templates_placeholder_keys(monkeypatch):
+    """.env.example's 'sk-...' and 'AIza...' are no API keys: those providers are not offered."""
+    from fastapi.testclient import TestClient
+    import app.main
+    s = SimpleNamespace(llm_provider="ollama", gen_model="qwen3.5:27b", ollama_base_url="http://127.0.0.1:9",
+                        openai_api_key="sk-...", openai_gen_model="gpt-4o", gemini_api_key="AIza...",
+                        gemini_gen_model="gemini-2.0-flash", anthropic_api_key="sk-ant-a-real-looking-key",
+                        anthropic_gen_model="claude-opus-5-5", hf_api_key="", hf_gen_model="m")
+    monkeypatch.setattr(app.main, "get_settings", lambda: s)
+    avail = {m["provider"]: m["available"] for m in TestClient(app.main.app).get("/models").json()["models"]}
+    assert avail == {"ollama": False, "openai": False, "gemini": False, "anthropic": True, "huggingface": False}

@@ -49,5 +49,5 @@ references:
     year: 2026
     version: "v2.2.1"
     doi: "10.5281/zenodo.23531121"
-    license: CC-BY-4.0
+    license: MIT
     notes: "The release on which the benchmark's gold queries and all records were computed."

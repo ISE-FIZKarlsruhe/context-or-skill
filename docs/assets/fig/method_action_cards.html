@@ -1,0 +1,199 @@
+<div class="mt-cards" id="action-cards">
+<article class="mt-card" id="action-search" data-action="SEARCH">
+<header class="mt-card-head"><code class="mt-syntax">SEARCH: &lt;text&gt; [; &lt;text&gt; ...]</code><span class="mt-card-tags"><span>skill step 2</span><span><code>kgq.py search</code></span></span></header>
+<p class="mt-card-desc">Classes, properties and entities whose label contains each text.</p>
+<dl class="mt-dl">
+<dt>runs</dt><dd><code>kgq search <span class="mt-nw">--limit 10</span></code>: one label search per text; the action&#x27;s texts are split at semicolons (at most 4)</dd>
+<dt>returns</dt><dd>per text: the number of labels that contain it, then up to 10 CLASSES with their distinct instances, 10 PROPERTIES with their triples and 10 ENTITIES with their type and one incoming link; classes flagged !obsolete; a text no label contains is reported with the advice to try a synonym.</dd>
+<dt>limits</dt><dd><ul><li>at most 4 texts per action</li><li>80 labels fetched per text (<code><span class="mt-nw">--limit</span></code> × 8), 90 s per label query</li><li>labels cut at 70 characters</li><li>kgq&#x27;s own default is <code><span class="mt-nw">--limit 12</span></code></li></ul></dd>
+</dl>
+<div class="mt-use" role="group" aria-label="Use by the open models">
+<div class="mt-use-row mt-a1"><span class="mt-use-lab">A1</span><span class="mt-use-track"><span class="mt-use-bar" style="width:64.6%"></span></span><span class="mt-use-num">3.08 per episode, in 93% of episodes</span></div>
+<div class="mt-use-row mt-a2"><span class="mt-use-lab">A2</span><span class="mt-use-track"><span class="mt-use-bar" style="width:38.7%"></span></span><span class="mt-use-num">1.85 per episode, in 100% of episodes</span></div>
+</div>
+<details class="mt-more"><summary>Per model</summary><div class="mt-table mt-sortable"><table><thead><tr><th>model</th><th>A1 per episode</th><th>A1 episodes</th><th>A2 per episode</th><th>A2 episodes</th></tr></thead><tbody><tr><td data-v="Ministral 3 8B">Ministral 3 8B</td><td data-v="3.5536">3.55</td><td data-v="0.9643">96%</td><td data-v="1.3036">1.30</td><td data-v="1.0000">100%</td></tr><tr><td data-v="Qwen3.5 9B">Qwen3.5 9B</td><td data-v="3.7500">3.75</td><td data-v="1.0000">100%</td><td data-v="2.2857">2.29</td><td data-v="1.0000">100%</td></tr><tr><td data-v="Gemma 4 12B">Gemma 4 12B</td><td data-v="1.3750">1.38</td><td data-v="0.9286">93%</td><td data-v="1.6964">1.70</td><td data-v="1.0000">100%</td></tr><tr><td data-v="gpt-oss 20B">gpt-oss 20B</td><td data-v="2.9286">2.93</td><td data-v="0.7143">71%</td><td data-v="1.2679">1.27</td><td data-v="1.0000">100%</td></tr><tr><td data-v="Qwen3.5 27B">Qwen3.5 27B</td><td data-v="1.4643">1.46</td><td data-v="0.9643">96%</td><td data-v="1.0536">1.05</td><td data-v="1.0000">100%</td></tr><tr><td data-v="OLMo 3.1 32B">OLMo 3.1 32B</td><td data-v="4.7679">4.77</td><td data-v="1.0000">100%</td><td data-v="2.4464">2.45</td><td data-v="1.0000">100%</td></tr><tr><td data-v="gpt-oss 120B">gpt-oss 120B</td><td data-v="3.7143">3.71</td><td data-v="0.9643">96%</td><td data-v="2.8750">2.88</td><td data-v="1.0000">100%</td></tr><tr><td data-v="Claude Opus 5.5 (API)">Claude Opus 5.5 (API)</td><td data-v="0.8929">0.89</td><td data-v="0.8750">88%</td><td data-v="1.0000">1.00</td><td data-v="1.0000">100%</td></tr></tbody></table></div><p class="mt-note">Episodes of the 56 questions per model, from the records (<code>tool_calls</code>). Open-model means above: the seven open models' 392 episodes per agent.</p></details>
+<details class="mt-more"><summary>Recorded: Qwen3.5 27B, A1, reply 1 on <i>Who is the contact person for the Atomistica data portal?</i></summary><div class="mt-lab">argument</div><pre class="mt-pre"><code>SEARCH: Atomistica data portal; contact person</code></pre><div class="mt-lab">observation</div><pre class="mt-pre mt-obs"><code>&quot;Atomistica data portal&quot;: no labels contain this text - try a synonym, a shorter word, or another spelling.
+
+&quot;contact person&quot;: 2 matching labels
+  ENTITIES (type; incoming links)
+    msekg:39a693afbe058850 &quot;contact person&quot;  &lt;- void:classPartition msekg:176113442890310
+    msekg:17454165120864 &quot;WP CI-1.1 Organizing; WP CI-1.2 Training courses for international stu&quot;  a nfdi:NFDI_0001035 &quot;work package textual entity&quot;  &lt;- obo:IAO_0000235 msekg:17454032279924</code></pre><p class="mt-note">kgq&#8217;s output as A1 sees it.</p></details>
+</article>
+<article class="mt-card" id="action-class" data-action="CLASS">
+<header class="mt-card-head"><code class="mt-syntax">CLASS: &lt;class&gt;</code><span class="mt-card-tags"><span>skill step 3</span><span><code>kgq.py class</code></span></span></header>
+<p class="mt-card-desc">How instances of a class are described: each outgoing predicate, the type of node it reaches, literal values one hop further, and incoming links.</p>
+<p class="mt-card-alt"><span class="mt-k">A2&#8217;s prompt</span> how instances of a class are described</p>
+<dl class="mt-dl">
+<dt>runs</dt><dd><code>kgq class <span class="mt-nw">--sample 300</span> <span class="mt-nw">--top 25</span> <span class="mt-nw">--top-in 12</span></code></dd>
+<dt>returns</dt><dd>the class&#x27;s number of instances; for a sample of them the most used outgoing predicates, each with the share of instances that have it, the type of node it reaches and the literal values one hop further (names, URLs and e-mails often sit on an intermediate node); the incoming links by subject type; a term without instances is reported as such.</dd>
+<dt>limits</dt><dd><ul><li>profile of at most 300 instances</li><li>the 25 most used predicates, 12 kinds of incoming link</li><li>40,000 rows per profile query, 120 s each</li><li>literal examples cut at 50 characters</li><li>profiles are cached per endpoint</li></ul></dd>
+</dl>
+<div class="mt-use" role="group" aria-label="Use by the open models">
+<div class="mt-use-row mt-a1"><span class="mt-use-lab">A1</span><span class="mt-use-track"><span class="mt-use-bar" style="width:9.3%"></span></span><span class="mt-use-num">0.44 per episode, in 38% of episodes</span></div>
+<div class="mt-use-row mt-a2"><span class="mt-use-lab">A2</span><span class="mt-use-track"><span class="mt-use-bar" style="width:25.9%"></span></span><span class="mt-use-num">1.23 per episode, in 95% of episodes</span></div>
+</div>
+<details class="mt-more"><summary>Per model</summary><div class="mt-table mt-sortable"><table><thead><tr><th>model</th><th>A1 per episode</th><th>A1 episodes</th><th>A2 per episode</th><th>A2 episodes</th></tr></thead><tbody><tr><td data-v="Ministral 3 8B">Ministral 3 8B</td><td data-v="0.3393">0.34</td><td data-v="0.3393">34%</td><td data-v="1.1607">1.16</td><td data-v="1.0000">100%</td></tr><tr><td data-v="Qwen3.5 9B">Qwen3.5 9B</td><td data-v="1.2143">1.21</td><td data-v="0.9643">96%</td><td data-v="1.4464">1.45</td><td data-v="1.0000">100%</td></tr><tr><td data-v="Gemma 4 12B">Gemma 4 12B</td><td data-v="0.0714">0.07</td><td data-v="0.0714">7%</td><td data-v="1.0000">1.00</td><td data-v="0.9643">96%</td></tr><tr><td data-v="gpt-oss 20B">gpt-oss 20B</td><td data-v="0.2500">0.25</td><td data-v="0.1964">20%</td><td data-v="1.0179">1.02</td><td data-v="0.9464">95%</td></tr><tr><td data-v="Qwen3.5 27B">Qwen3.5 27B</td><td data-v="0.3750">0.38</td><td data-v="0.3214">32%</td><td data-v="1.0714">1.07</td><td data-v="1.0000">100%</td></tr><tr><td data-v="OLMo 3.1 32B">OLMo 3.1 32B</td><td data-v="0.7857">0.79</td><td data-v="0.7143">71%</td><td data-v="1.7857">1.79</td><td data-v="0.9821">98%</td></tr><tr><td data-v="gpt-oss 120B">gpt-oss 120B</td><td data-v="0.0714">0.07</td><td data-v="0.0714">7%</td><td data-v="1.1607">1.16</td><td data-v="0.7500">75%</td></tr><tr><td data-v="Claude Opus 5.5 (API)">Claude Opus 5.5 (API)</td><td data-v="0.0000">0.00</td><td data-v="0.0000">0%</td><td data-v="0.0179">0.02</td><td data-v="0.0179">2%</td></tr></tbody></table></div><p class="mt-note">Episodes of the 56 questions per model, from the records (<code>tool_calls</code>). Open-model means above: the seven open models' 392 episodes per agent.</p></details>
+<details class="mt-more"><summary>Recorded: Qwen3.5 27B, A2, reply 2 on <i>Who is the contact person for the Atomistica data portal?</i></summary><div class="mt-lab">argument</div><pre class="mt-pre"><code>CLASS: nfdi:NFDI_0000123</code></pre><div class="mt-lab">observation (kgq&#8217;s output, as A2 sees it)</div><pre class="mt-pre mt-obs"><code>CLASS nfdi:NFDI_0000123 &quot;data portal&quot;: 204 instances
+OUT  predicate -&gt; object  [instances having it, of 204]  e.g.   (&#x27;a = b&#x27; = same links twice, e.g. a property and its inverse or super-property)
+  nfdi:NFDI_0001008 &quot;has url&quot; -&gt; literal  [204]  e.g. &quot;https://github.com/ICAMS/calphy&quot;^^anyURI
+  rdfs:label &quot;label&quot; -&gt; literal  [142]  e.g. &quot;repository of “Calphy”&quot;
+  obo:IAO_0000136 &quot;is about&quot; -&gt; obo:IAO_0000595 &quot;software script&quot;  [16]
+  obo:IAO_0000136 &quot;is about&quot; -&gt; nfdi:NFDI_0001049 &quot;workflow management software&quot;  [13]
+  obo:IAO_0000136 &quot;is about&quot; -&gt; obo:IAO_0000592 &quot;software module&quot;  [13]
+  obo:IAO_0000136 &quot;is about&quot; -&gt; obo:IAO_0000591 &quot;software method&quot;  [12]
+  obo:IAO_0000219 &quot;denotes&quot; -&gt; obo:IAO_0000595 &quot;software script&quot;  [16]
+  obo:IAO_0000219 &quot;denotes&quot; -&gt; nfdi:NFDI_0001049 &quot;workflow management software&quot;  [13]
+  obo:IAO_0000219 &quot;denotes&quot; -&gt; obo:IAO_0000592 &quot;software module&quot;  [13]
+  obo:IAO_0000219 &quot;denotes&quot; -&gt; obo:IAO_0000591 &quot;software method&quot;  [12]
+  obo:IAO_0000235 &quot;denoted by&quot; -&gt; nfdi:NFDI_0001019 &quot;title&quot;  [61]
+      then rdfs:label &quot;label&quot; = nfdi:NFDI_0001007 &quot;has value&quot; -&gt; literal  [61]  e.g. &quot;Github&quot;
+  obo:IAO_0000235 &quot;denoted by&quot; -&gt; nfdi:NFDI_0001018 &quot;textual description&quot;  [59]
+      then rdfs:label &quot;label&quot; = nfdi:NFDI_0001007 &quot;has value&quot; -&gt; literal  [59]  e.g. &quot;GitHub, Inc., is an Internet hosting service for s...&quot;
+  obo:IAO_0000235 &quot;denoted by&quot; -&gt; obo:IAO_0000311 &quot;publication&quot;  [18]
+      then rdfs:label &quot;label&quot; -&gt; literal  [18]  e.g. &quot;C.A. Becker, F. Tavazza, Z.T. Trautt, and R.A. Bua...&quot;
+  obo:IAO_0000235 &quot;denoted by&quot; -&gt; nfdi:NFDI_0001202 &quot;repository hosting data portal&quot;  [7]
+      then rdfs:label &quot;label&quot; -&gt; literal  [7]  e.g. &quot;repository of “OSF”&quot;
+      then nfdi:NFDI_0001008 &quot;has url&quot; -&gt; literal  [7]  e.g. &quot;https://github.com/CenterForOpenScience/&quot;^^anyURI
+[... 3,428 more characters]</code></pre><div class="mt-lab">then the coach (A2)</div><pre class="mt-pre mt-coach"><code>Next (step 4 or 5): PATHS if the question connects two classes or a class and an entity; otherwise RUN a draft query built from the CLASS profile.</code></pre></details>
+</article>
+<article class="mt-card" id="action-paths" data-action="PATHS">
+<header class="mt-card-head"><code class="mt-syntax">PATHS: &lt;A&gt; ; &lt;B&gt; [; 3]</code><span class="mt-card-tags"><span>skill step 4</span><span><code>kgq.py paths</code></span></span></header>
+<p class="mt-card-desc">How instances of class A connect to B (a class or one entity), in 1-2 hops (or 3).</p>
+<p class="mt-card-alt"><span class="mt-k">A2&#8217;s prompt</span> how instances of class A connect to B (a class or one entity)</p>
+<dl class="mt-dl">
+<dt>runs</dt><dd><code>kgq paths <span class="mt-nw">--hops 2</span> <span class="mt-nw">--top 8</span></code> (<code><span class="mt-nw">--hops 3</span></code> when the action adds &#x27;; 3&#x27;)</dd>
+<dt>returns</dt><dd>the triple patterns that connect instances of class A to B (a class or one entity) in 1 and 2 hops (or 3), with the number of distinct starting instances and an example type of the intermediate node, or &#x27;no connection within 2 hops - try <code><span class="mt-nw">--hops 3</span></code>&#x27;.</dd>
+<dt>limits</dt><dd><ul><li>a sample of 200 instances of A (40 for 3 hops)</li><li>the 8 most frequent paths per length</li><li>60 s per 1-hop and 90 s per longer query</li></ul></dd>
+</dl>
+<div class="mt-use" role="group" aria-label="Use by the open models">
+<div class="mt-use-row mt-a1"><span class="mt-use-lab">A1</span><span class="mt-use-track"><span class="mt-use-bar" style="width:10.3%"></span></span><span class="mt-use-num">0.49 per episode, in 33% of episodes</span></div>
+<div class="mt-use-row mt-a2"><span class="mt-use-lab">A2</span><span class="mt-use-track"><span class="mt-use-bar" style="width:16.5%"></span></span><span class="mt-use-num">0.79 per episode, in 54% of episodes</span></div>
+</div>
+<details class="mt-more"><summary>Per model</summary><div class="mt-table mt-sortable"><table><thead><tr><th>model</th><th>A1 per episode</th><th>A1 episodes</th><th>A2 per episode</th><th>A2 episodes</th></tr></thead><tbody><tr><td data-v="Ministral 3 8B">Ministral 3 8B</td><td data-v="1.1071">1.11</td><td data-v="0.5536">55%</td><td data-v="1.1429">1.14</td><td data-v="0.8571">86%</td></tr><tr><td data-v="Qwen3.5 9B">Qwen3.5 9B</td><td data-v="1.1964">1.20</td><td data-v="0.8571">86%</td><td data-v="1.4107">1.41</td><td data-v="0.8929">89%</td></tr><tr><td data-v="Gemma 4 12B">Gemma 4 12B</td><td data-v="0.0179">0.02</td><td data-v="0.0179">2%</td><td data-v="1.0000">1.00</td><td data-v="0.5714">57%</td></tr><tr><td data-v="gpt-oss 20B">gpt-oss 20B</td><td data-v="0.0536">0.05</td><td data-v="0.0536">5%</td><td data-v="0.0714">0.07</td><td data-v="0.0536">5%</td></tr><tr><td data-v="Qwen3.5 27B">Qwen3.5 27B</td><td data-v="0.0714">0.07</td><td data-v="0.0714">7%</td><td data-v="0.3750">0.38</td><td data-v="0.3393">34%</td></tr><tr><td data-v="OLMo 3.1 32B">OLMo 3.1 32B</td><td data-v="0.7321">0.73</td><td data-v="0.5357">54%</td><td data-v="0.9643">0.96</td><td data-v="0.7143">71%</td></tr><tr><td data-v="gpt-oss 120B">gpt-oss 120B</td><td data-v="0.2679">0.27</td><td data-v="0.1964">20%</td><td data-v="0.5536">0.55</td><td data-v="0.3571">36%</td></tr><tr><td data-v="Claude Opus 5.5 (API)">Claude Opus 5.5 (API)</td><td data-v="0.0357">0.04</td><td data-v="0.0357">4%</td><td data-v="0.1786">0.18</td><td data-v="0.1786">18%</td></tr></tbody></table></div><p class="mt-note">Episodes of the 56 questions per model, from the records (<code>tool_calls</code>). Open-model means above: the seven open models' 392 episodes per agent.</p></details>
+<details class="mt-more"><summary>Recorded: Qwen3.5 27B, A2, reply 3 on <i>Who is the contact person for the Atomistica data portal?</i></summary><div class="mt-lab">argument</div><pre class="mt-pre"><code>PATHS: nfdi:NFDI_0000123 ; msekg:174532267504511</code></pre><div class="mt-lab">observation (kgq&#8217;s output, as A2 sees it)</div><pre class="mt-pre mt-obs"><code>PATHS from nfdi:NFDI_0000123 &quot;data portal&quot; (class) to msekg:174532267504511 &quot;contact point of Atomistica&quot; (entity); [n] = distinct starting instances, from a sample of 200 (40 for 3 hops)
+ 2 hops:
+  [1] ?a obo:RO_0000056 ?x . ?x obo:RO_0000057 msekg:174532267504511 .   # participates in, has participant; ?x e.g. a nfdi:NFDI_0000111 &quot;contacting process&quot;
+  [1] ?a obo:RO_0000056 ?x . msekg:174532267504511 obo:RO_0000056 ?x .   # participates in, participates in; ?x e.g. a nfdi:NFDI_0000111 &quot;contacting process&quot;
+  [1] ?x obo:RO_0000057 ?a . ?x obo:RO_0000057 msekg:174532267504511 .   # has participant, has participant; ?x e.g. a nfdi:NFDI_0000111 &quot;contacting process&quot;
+  [1] ?x obo:RO_0000057 ?a . msekg:174532267504511 obo:RO_0000056 ?x .   # has participant, participates in; ?x e.g. a nfdi:NFDI_0000111 &quot;contacting process&quot;</code></pre><div class="mt-lab">then the coach (A2)</div><pre class="mt-pre mt-coach"><code>Next (step 5): RUN a draft query built from the CLASS profile and the paths.</code></pre><p class="mt-note">A2 sees PATHS and DESCRIBE as triple patterns, with an entity written in place of its variable (the triple-pattern aid).</p></details>
+</article>
+<article class="mt-card" id="action-describe" data-action="DESCRIBE">
+<header class="mt-card-head"><code class="mt-syntax">DESCRIBE: &lt;IRI&gt;</code><span class="mt-card-tags"><span>skill step 6</span><span><code>kgq.py describe</code></span></span></header>
+<p class="mt-card-desc">Every triple around one entity.</p>
+<dl class="mt-dl">
+<dt>runs</dt><dd><code>kgq describe <span class="mt-nw">--limit 60</span></code></dd>
+<dt>returns</dt><dd>the triples around one entity: its outgoing predicates and objects (with labels), then its incoming links, and a note when the list was cut.</dd>
+<dt>limits</dt><dd><ul><li>60 outgoing and 60 incoming triples</li><li>60 s per query</li><li>kgq&#x27;s own default is <code><span class="mt-nw">--limit 80</span></code></li></ul></dd>
+</dl>
+<div class="mt-use" role="group" aria-label="Use by the open models">
+<div class="mt-use-row mt-a1"><span class="mt-use-lab">A1</span><span class="mt-use-track"><span class="mt-use-bar" style="width:18.1%"></span></span><span class="mt-use-num">0.86 per episode, in 49% of episodes</span></div>
+<div class="mt-use-row mt-a2"><span class="mt-use-lab">A2</span><span class="mt-use-track"><span class="mt-use-bar" style="width:9.6%"></span></span><span class="mt-use-num">0.46 per episode, in 32% of episodes</span></div>
+</div>
+<details class="mt-more"><summary>Per model</summary><div class="mt-table mt-sortable"><table><thead><tr><th>model</th><th>A1 per episode</th><th>A1 episodes</th><th>A2 per episode</th><th>A2 episodes</th></tr></thead><tbody><tr><td data-v="Ministral 3 8B">Ministral 3 8B</td><td data-v="0.9464">0.95</td><td data-v="0.6786">68%</td><td data-v="0.4286">0.43</td><td data-v="0.3571">36%</td></tr><tr><td data-v="Qwen3.5 9B">Qwen3.5 9B</td><td data-v="1.9643">1.96</td><td data-v="0.7500">75%</td><td data-v="1.0000">1.00</td><td data-v="0.5893">59%</td></tr><tr><td data-v="Gemma 4 12B">Gemma 4 12B</td><td data-v="1.0357">1.04</td><td data-v="0.7143">71%</td><td data-v="0.4107">0.41</td><td data-v="0.3571">36%</td></tr><tr><td data-v="gpt-oss 20B">gpt-oss 20B</td><td data-v="0.1429">0.14</td><td data-v="0.0893">9%</td><td data-v="0.0000">0.00</td><td data-v="0.0000">0%</td></tr><tr><td data-v="Qwen3.5 27B">Qwen3.5 27B</td><td data-v="1.3571">1.36</td><td data-v="0.7500">75%</td><td data-v="0.7143">0.71</td><td data-v="0.3571">36%</td></tr><tr><td data-v="OLMo 3.1 32B">OLMo 3.1 32B</td><td data-v="0.2679">0.27</td><td data-v="0.2500">25%</td><td data-v="0.4464">0.45</td><td data-v="0.3571">36%</td></tr><tr><td data-v="gpt-oss 120B">gpt-oss 120B</td><td data-v="0.3214">0.32</td><td data-v="0.2143">21%</td><td data-v="0.2143">0.21</td><td data-v="0.1964">20%</td></tr><tr><td data-v="Claude Opus 5.5 (API)">Claude Opus 5.5 (API)</td><td data-v="0.6429">0.64</td><td data-v="0.5179">52%</td><td data-v="0.5179">0.52</td><td data-v="0.4464">45%</td></tr></tbody></table></div><p class="mt-note">Episodes of the 56 questions per model, from the records (<code>tool_calls</code>). Open-model means above: the seven open models' 392 episodes per agent.</p></details>
+<details class="mt-more"><summary>Recorded: Qwen3.5 27B, A1, reply 3 on <i>Who is the contact person for the Atomistica data portal?</i></summary><div class="mt-lab">argument</div><pre class="mt-pre"><code>DESCRIBE: msekg:174532267504511</code></pre><div class="mt-lab">observation</div><pre class="mt-pre mt-obs"><code>ENTITY msekg:174532267504511 &quot;contact point of Atomistica&quot;
+  rdf:type -&gt; owl:Thing &quot;Thing&quot;
+  rdf:type -&gt; obo:BFO_0000001 &quot;entity&quot;
+  rdf:type -&gt; obo:BFO_0000002 &quot;continuant&quot;
+  rdf:type -&gt; obo:BFO_0000004 &quot;independent continuant&quot;
+  rdf:type -&gt; owl:NamedIndividual
+  rdf:type -&gt; nfdi:NFDI_0000102 &quot;agent&quot;
+  rdf:type -&gt; nfdi:NFDI_0001005 &quot;contact point&quot;
+  obo:IAO_0000235 &quot;denoted by&quot; -&gt; msekg:1746359141244113 &quot;written name of Atomistica&quot;
+  obo:RO_0000053 &quot;has characteristic&quot; -&gt; msekg:1746117749608212 &quot;contact point role for Atomistica&quot;
+  obo:RO_0000056 &quot;participates in&quot; -&gt; msekg:1746117452994213 &quot;contacting Atomistica&quot;
+  obo:RO_0000087 &quot;has role&quot; -&gt; msekg:1746117749608212 &quot;contact point role for Atomistica&quot;
+  rdfs:label &quot;label&quot; -&gt; &quot;contact point of Atomistica&quot;
+  nfdi:NFDI_0000226 &quot;is subject of&quot; -&gt; msekg:1746359141244113 &quot;written name of Atomistica&quot;
+INCOMING
+  msekg:1746359141244113 &quot;written name of Atomistica&quot; -&gt; obo:IAO_0000136 &quot;is about&quot; -&gt; this
+  msekg:1746359141244113 &quot;written name of Atomistica&quot; -&gt; obo:IAO_0000219 &quot;denotes&quot; -&gt; this
+  msekg:1746117749608212 &quot;contact point role for Atomistica&quot; -&gt; obo:RO_0000052 &quot;characteristic of&quot; -&gt; this
+  msekg:1746117452994213 &quot;contacting Atomistica&quot; -&gt; obo:RO_0000057 &quot;has participant&quot; -&gt; this
+  msekg:1746117749608212 &quot;contact point role for Atomistica&quot; -&gt; obo:RO_0000081 &quot;role of&quot; -&gt; this</code></pre><p class="mt-note">kgq&#8217;s output as A1 sees it.</p></details>
+</article>
+<article class="mt-card" id="action-run" data-action="RUN">
+<header class="mt-card-head"><code class="mt-syntax">RUN:</code><span class="mt-card-tags"><span>skill step 5</span><span><code>kgq.py run</code></span></span></header>
+<p class="mt-card-desc">Execute the query in a ```sparql block under this line; returns row count, distinct values per column, warnings, first rows.</p>
+<p class="mt-card-alt"><span class="mt-k">A2&#8217;s prompt</span> execute the query in a ```sparql block under this line</p>
+<dl class="mt-dl">
+<dt>runs</dt><dd><code>kgq run <span class="mt-nw">--max-rows 15</span> <span class="mt-nw">--timeout 120</span></code></dd>
+<dt>returns</dt><dd>rows x columns and the time; distinct values per column; WARNING lines for an empty result, duplicate rows, a LIMIT or server cap reached, rows far above every column&#x27;s distinct count, a column never bound and COUNT without DISTINCT; then the first rows. The overview&#x27;s prefixes are declared when the query uses them undeclared.</dd>
+<dt>limits</dt><dd><ul><li>the first 15 rows shown</li><li>120 s per query</li><li>literals cut at 50 characters</li></ul></dd>
+</dl>
+<div class="mt-use" role="group" aria-label="Use by the open models">
+<div class="mt-use-row mt-a1"><span class="mt-use-lab">A1</span><span class="mt-use-track"><span class="mt-use-bar" style="width:27.8%"></span></span><span class="mt-use-num">1.33 per episode, in 57% of episodes</span></div>
+<div class="mt-use-row mt-a2"><span class="mt-use-lab">A2</span><span class="mt-use-track"><span class="mt-use-bar" style="width:58.0%"></span></span><span class="mt-use-num">2.77 per episode, in 90% of episodes; without the program&#x27;s runs of final queries the model had not run, 2.51 per episode, in 85%</span></div>
+</div>
+<details class="mt-more"><summary>Per model</summary><div class="mt-table mt-sortable"><table><thead><tr><th>model</th><th>A1 per episode</th><th>A1 episodes</th><th>A2 per episode</th><th>A2 episodes</th></tr></thead><tbody><tr><td data-v="Ministral 3 8B">Ministral 3 8B</td><td data-v="1.5536">1.55</td><td data-v="0.7500">75%</td><td data-v="3.0536">3.05</td><td data-v="0.9643">96%</td></tr><tr><td data-v="Qwen3.5 9B">Qwen3.5 9B</td><td data-v="0.5357">0.54</td><td data-v="0.1786">18%</td><td data-v="3.5179">3.52</td><td data-v="0.8571">86%</td></tr><tr><td data-v="Gemma 4 12B">Gemma 4 12B</td><td data-v="2.0000">2.00</td><td data-v="0.5893">59%</td><td data-v="4.6964">4.70</td><td data-v="0.9643">96%</td></tr><tr><td data-v="gpt-oss 20B">gpt-oss 20B</td><td data-v="0.8036">0.80</td><td data-v="0.4107">41%</td><td data-v="1.2321">1.23</td><td data-v="0.6964">70%</td></tr><tr><td data-v="Qwen3.5 27B">Qwen3.5 27B</td><td data-v="0.8929">0.89</td><td data-v="0.5893">59%</td><td data-v="1.6071">1.61</td><td data-v="1.0000">100%</td></tr><tr><td data-v="OLMo 3.1 32B">OLMo 3.1 32B</td><td data-v="1.2857">1.29</td><td data-v="0.6071">61%</td><td data-v="2.7857">2.79</td><td data-v="0.8929">89%</td></tr><tr><td data-v="gpt-oss 120B">gpt-oss 120B</td><td data-v="2.2143">2.21</td><td data-v="0.8929">89%</td><td data-v="2.4643">2.46</td><td data-v="0.9286">93%</td></tr><tr><td data-v="Claude Opus 5.5 (API)">Claude Opus 5.5 (API)</td><td data-v="1.1429">1.14</td><td data-v="1.0000">100%</td><td data-v="1.4821">1.48</td><td data-v="1.0000">100%</td></tr></tbody></table></div><p class="mt-note">Episodes of the 56 questions per model, from the records (<code>tool_calls</code>). Open-model means above: the seven open models' 392 episodes per agent.</p></details>
+<details class="mt-more"><summary>Recorded: Qwen3.5 27B, A2, reply 5 on <i>Who is the contact person for the Atomistica data portal?</i></summary><div class="mt-lab">RUN with</div><pre class="mt-pre"><code>PREFIX nfdi: &lt;https://nfdi.fiz-karlsruhe.de/ontology/&gt;
+PREFIX obo: &lt;http://purl.obolibrary.org/obo/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+
+SELECT DISTINCT ?contactPersonName ?email
+WHERE {
+  ?portal a nfdi:NFDI_0000123 .
+  ?portal obo:IAO_0000235 ?titleNode .
+  ?titleNode rdfs:label ?portalLabel .
+  FILTER(CONTAINS(LCASE(STR(?portalLabel)), &quot;atomistica&quot;))
+  
+  ?portal obo:RO_0000056 ?contactingProcess .
+  ?contactingProcess a nfdi:NFDI_0000111 .
+  
+  ?contactingProcess obo:RO_0000057 ?contactPoint .
+  ?contactPoint a nfdi:NFDI_0001005 .
+  
+  OPTIONAL {
+    ?contactPoint obo:IAO_0000235 ?nameNode .
+    ?nameNode a obo:IAO_0000590 ;
+              nfdi:NFDI_0001007 ?contactPersonName .
+  }
+  
+  OPTIONAL {
+    ?contactingProcess obo:BFO_0000055 ?role .
+    ?role obo:IAO_0000235 ?emailNode .
+    ?emailNode a obo:IAO_0000429 ;
+               nfdi:NFDI_0001007 ?email .
+  }
+}</code></pre><div class="mt-lab">observation (kgq&#8217;s output, as A2 sees it)</div><pre class="mt-pre mt-obs"><code>4 rows x 2 columns  (2.5s)
+distinct per column: ?contactPersonName 1, ?email 1
+WARNING: 3 duplicate rows - add DISTINCT (the store can hold one triple in several graphs).
+?contactPersonName | ?email
+&quot;Lars Pastewka&quot; | &quot;[...]@imtek.uni-freiburg.de&quot;
+&quot;Lars Pastewka&quot; | &quot;[...]@imtek.uni-freiburg.de&quot;
+&quot;Lars Pastewka&quot; | &quot;[...]@imtek.uni-freiburg.de&quot;
+&quot;Lars Pastewka&quot; | &quot;[...]@imtek.uni-freiburg.de&quot;</code></pre><div class="mt-lab">then the coach (A2)</div><pre class="mt-pre mt-coach"><code>Next (step 5): fix what the WARNING lines report and RUN again, or FINAL if they do not apply to this question.</code></pre></details>
+</article>
+<article class="mt-card" id="action-final" data-action="FINAL">
+<header class="mt-card-head"><code class="mt-syntax">FINAL:</code><span class="mt-card-tags"><span>skill step 7</span><span><code>kgq.py run --final</code></span></span></header>
+<p class="mt-card-desc">Your answer: the ```sparql block whose result answers the question, then one sentence.</p>
+<p class="mt-card-alt"><span class="mt-k">A2&#8217;s prompt</span> your answer: the ```sparql block of a query you have RUN, then one sentence</p>
+<dl class="mt-dl">
+<dt>runs</dt><dd>no tool: the episode ends with this query</dd>
+<dt>returns</dt><dd>nothing for A1; A2&#x27;s checks can send it back once each (see the aids below). The overview&#x27;s prefixes the query uses are declared before it is scored.</dd>
+<dt>limits</dt><dd><ul><li>after the 10th reply the model is asked once for its final query</li><li>an episode that ends without writing FINAL takes the query of its last reply as the answer, without running it; when that reply holds none, the last query that returned rows, else the last query run</li></ul></dd>
+</dl>
+<div class="mt-use" role="group" aria-label="Use by the open models">
+<div class="mt-use-row mt-a1"><span class="mt-use-lab">A1</span><span class="mt-use-track"><span class="mt-use-bar" style="width:92.3%"></span></span><span class="mt-use-num">92% of episodes end with a FINAL the program accepted</span></div>
+<div class="mt-use-row mt-a2"><span class="mt-use-lab">A2</span><span class="mt-use-track"><span class="mt-use-bar" style="width:86.5%"></span></span><span class="mt-use-num">86% of episodes end with a FINAL the program accepted</span></div>
+</div>
+<details class="mt-more"><summary>Per model</summary><div class="mt-table mt-sortable"><table><thead><tr><th>model</th><th>A1: ended by FINAL</th><th>A2: ended by FINAL</th></tr></thead><tbody><tr><td data-v="Ministral 3 8B">Ministral 3 8B</td><td data-v="0.8929">89%</td><td data-v="0.8750">88%</td></tr><tr><td data-v="Qwen3.5 9B">Qwen3.5 9B</td><td data-v="0.9286">93%</td><td data-v="0.5714">57%</td></tr><tr><td data-v="Gemma 4 12B">Gemma 4 12B</td><td data-v="0.8571">86%</td><td data-v="0.7679">77%</td></tr><tr><td data-v="gpt-oss 20B">gpt-oss 20B</td><td data-v="0.8929">89%</td><td data-v="0.9464">95%</td></tr><tr><td data-v="Qwen3.5 27B">Qwen3.5 27B</td><td data-v="1.0000">100%</td><td data-v="0.9821">98%</td></tr><tr><td data-v="OLMo 3.1 32B">OLMo 3.1 32B</td><td data-v="1.0000">100%</td><td data-v="0.9643">96%</td></tr><tr><td data-v="gpt-oss 120B">gpt-oss 120B</td><td data-v="0.8929">89%</td><td data-v="0.9464">95%</td></tr><tr><td data-v="Claude Opus 5.5 (API)">Claude Opus 5.5 (API)</td><td data-v="1.0000">100%</td><td data-v="1.0000">100%</td></tr></tbody></table></div><p class="mt-note">Episodes of the 56 questions per model, from the records (<code>tool_calls</code>). Open-model means above: the seven open models' 392 episodes per agent.</p></details>
+<details class="mt-more"><summary>Recorded: Qwen3.5 27B, A1, reply 5 on <i>Who is the contact person for the Atomistica data portal?</i></summary><div class="mt-lab">FINAL with</div><pre class="mt-pre"><code>PREFIX nfdi: &lt;https://nfdi.fiz-karlsruhe.de/ontology/&gt;
+PREFIX obo: &lt;http://purl.obolibrary.org/obo/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+
+SELECT DISTINCT ?contactPersonName
+WHERE {
+  ?portal a nfdi:NFDI_0000123 .
+  ?portal obo:IAO_0000235 ?titleNode .
+  ?titleNode a nfdi:NFDI_0001019 ; rdfs:label ?portalLabel .
+  FILTER(CONTAINS(LCASE(?portalLabel), &quot;atomistica&quot;))
+  
+  ?portal obo:RO_0000056 ?contactingProcess .
+  ?contactingProcess a nfdi:NFDI_0000111 .
+  ?contactingProcess obo:RO_0000057 ?contactPoint .
+  ?contactPoint a nfdi:NFDI_0001005 .
+  ?contactPoint obo:IAO_0000235 ?writtenNameNode .
+  ?writtenNameNode a obo:IAO_0000590 ; nfdi:NFDI_0001007 ?contactPersonName .
+}</code></pre><p class="mt-note">A1 accepts every FINAL: the episode ended with this query.</p></details>
+</article>
+</div>

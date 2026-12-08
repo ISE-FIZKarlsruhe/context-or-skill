@@ -9,3 +9,6 @@ mcp[cli]==1.6.0
 datasets
 # the evaluated embedder (all-mpnet-base-v2, EMBED_PROVIDER=local); the Dockerfile installs a CPU torch first
 sentence-transformers==5.0.0
+# the Anthropic provider (app/rag.py): 0.120 or later for output_config (the effort), as
+# scripts/crosskg/run_api.sh requires
+anthropic>=0.120,<1

@@ -3,6 +3,9 @@
 Code, benchmark, prompts and per-question records of the paper *Context or Skill? Natural-Language
 Question Answering over the MatWerk Knowledge Graph* (E. Norouzi, J. Waitelonis, H. Sack; under review).
 
+**Site:** <https://ise-fizkarlsruhe.github.io/context-or-skill/>: the results with interactive figures, every
+record to browse, the action ablation, the deployment guide and the query interface.
+
 The [MatWerk Knowledge Graph](https://nfdi.fiz-karlsruhe.de/matwerk/) indexes the people, organisations,
 datasets, software, instruments and facilities of NFDI-MatWerk. Its BFO-based modelling puts names,
 identifiers and contact details on nodes of their own, so a large language model (LLM) that guesses IRIs
@@ -51,7 +54,7 @@ bash run.sh                   # builds and starts the stack, pulls the model, bu
 or step by step:
 
 ```bash
-docker compose up -d --build                               # ollama, api (port 8000), docs (port 8001)
+docker compose up -d --build                               # ollama, api (port 8000), docs (port 8001), on 127.0.0.1
 docker compose exec ollama ollama pull qwen3.5:27b         # the default model; it needs a GPU
 docker compose exec api bash scripts/rebuild_indexes.sh    # ontology elements + SPARQL query examples
 curl -s localhost:8000/ask -H 'Content-Type: application/json' \
@@ -61,8 +64,10 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' \
 The service queries the live endpoint (`SPARQL_ENDPOINT` in `.env`). The Docker image runs with the
 evaluated settings (`SERVICE_PROFILE=evaluated`, see `app/service_profile.py`): the prompt, the embedder,
 the indexes, the patterns and the decoding of the evaluation; `GET /health` reports any deviation. To use
-the GPU in the Ollama container, uncomment its `deploy` block in `docker-compose.yml`. The web UI is
-served at `http://localhost:8001` (`docs/`).
+the GPU in the Ollama container, uncomment its `deploy` block in `docker-compose.yml`. The documentation
+site is served at `http://localhost:8001/context-or-skill/` (`docs/`), with the query interface at
+`http://localhost:8001/context-or-skill/ui/`. The three ports are published on 127.0.0.1 only, because the
+API has no authentication ([Running it for others](https://ise-fizkarlsruhe.github.io/context-or-skill/deployment/#running-it-for-others)).
 
 ### REST API
 
@@ -101,8 +106,12 @@ specific to the MatWerk KG.
 - **Any LLM, without tools of its own**: the skill-guided agent A2 (`app/agent.py`) runs the skill's
   method for the model, with the same actions over a plain-text protocol, as evaluated with the open
   models. Through the service: `{"question": "...", "config": "A2", "model": "ollama|qwen3.5:27b"}`. In
-  Python, for any endpoint and without the MatWerk context:
+  Python, for any endpoint and without the MatWerk context: in the `api` container (`docker compose exec
+  api python`), or from the repository's root on the host after `pip install -r requirements.txt`, with
+  Ollama's address set before the import:
   ```python
+  import os
+  os.environ.setdefault("OLLAMA_BASE_URL", "http://localhost:11434")  # on the host; the api container has it from .env
   from app.agent import KGAgent
   agent = KGAgent(endpoint="https://nfdi.fiz-karlsruhe.de/matwerk/sparql", lenient_skips=True)
   out = agent.answer("Which software tools are written in Fortran?",
@@ -142,6 +151,39 @@ F1 (`f1_values`, the paper's primary metric), row F1 (`f1`), precision, recall, 
 seconds, tokens and, for the agents, steps; `agent_traces.jsonl` the agents' episodes; `prompt_log.jsonl`
 every prompt of two example questions; `eval_summary.csv` and `eval_per_llm.csv` the means.
 
+### What carries the agents' gain: the action ablation
+
+`scripts/crosskg/run_action_ablation.sh` runs A1 and A2 again in full and without one action each
+(SEARCH, CLASS, PATHS, DESCRIBE, RUN), without CLASS and PATHS together (either can show the
+intermediate node a value sits on), and with RUN alone. Of A2's five aids, the three observation aids
+(copyable triple patterns, NOTE lines, protocol feedback on an unreadable reply) are given to A1
+together (`a1_obs`), so that it differs from A2 only in the written method, the next-step coach and
+the final-answer checks; A2 runs without the coach (`a2_nocoach`), without the checks (`a2_nochecks`)
+and without both (`a2_method`, which keeps the written method and the observation aids). No
+configuration isolates one of the three observation aids. A removed action leaves the prompt's action
+list, is refused when the model writes it (the reply is spent), and is never named by the program;
+without RUN, no query the model wrote runs during the episode: A2's program does not run its final
+query either. The full agents run again with the current endpoint tool (SEARCH corrected on
+28 November 2026), so every difference is against that re-run, not against the paper's records.
+
+```bash
+OLLAMA_BASE_URL=http://127.0.0.1:11434 MODELS="qwen3.5:27b ministral-3:8b" \
+  nohup bash scripts/crosskg/run_action_ablation.sh > action_gpu0.out 2>&1 &
+python3 scripts/crosskg/rescore.py --root results/action_ablation --timeouts     # when it has finished
+python3 scripts/crosskg/action_tables.py --root results/action_ablation
+```
+
+`action_tables.py` reports which actions the agents use per complexity class, the effect of removing
+each (paired tests, Holm's correction) overall, per class, per model and per question, what A2's
+observation aids (together), its written method, its coach and its checks add, where the model saw
+each IRI of its final query first (provenance), and how often a model rebuilds a removed action with a
+RUN query of its own. On the paper's records (`--root results/crosskg_v2`) it gives the usage tables.
+
+The ablation's records are in `results/action_ablation/`: the seven open models in 20 configurations
+(`eval_raw.json`, `agent_traces.jsonl` and the CSVs; the prompt logs are left out for their size). A cell
+with fewer than 90% of the 56 questions enters no mean and no test; the site's
+[action ablation](https://ise-fizkarlsruhe.github.io/context-or-skill/ablation/) page lists them.
+
 ## Data
 
 | path | content |
@@ -166,14 +208,20 @@ scripts/              snapshot, indexes, patterns, gold repair, evaluator (eval_
 scripts/crosskg/      the evaluation runs, rescoring, tables (kg_env.sh, run.sh, run_api.sh, ...)
 data/                 benchmark, example pool, patterns, ontology snapshot
 results/crosskg_v2/   the per-question records
+results/action_ablation/  the action ablation's records
+results/fable52/      Claude Fable 5.2, run after the paper (in none of its means or tests)
 tests/                tests of the service (pytest)
-docs/                 the web UI
+docs/                 the documentation site (MkDocs) with the query interface; scripts/build_site_*.py
+                      compute its figures and data from the records
 ```
 
 ## Licence and citation
 
-MIT ([LICENSE](LICENSE)) for code, benchmark and records. The MatWerk KG release is CC BY 4.0. Please cite
-the paper ([CITATION.cff](CITATION.cff)).
+MIT licence ([LICENSE](LICENSE)) for code, benchmark and records. The MatWerk KG release v2.2.1 is
+published under the MIT licence (as on its Zenodo record). The ontology graphs in `data/ontology_snapshots/`
+keep their own licences, as each ontology's header states: BFO 2020 CC BY 4.0, MWO 3.0.2 and the NFDIcore
+extension 3.0.5 CC0 1.0. Please cite the software and the MatWerk KG release ([CITATION.cff](CITATION.cff));
+the paper's reference will follow once it is published.
 
 The authors acknowledge support from the NFDI-MatWerk consortium, funded by the Deutsche
 Forschungsgemeinschaft (DFG) – project number 460247524.

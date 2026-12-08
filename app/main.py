@@ -114,6 +114,12 @@ def ask(req: AskRequest) -> AskResponse:
         raise HTTPException(status_code=500, detail=str(e))
 
 
+def _key_set(key: str | None) -> bool:
+    """An API key is set: not empty, and not a placeholder of .env.example ('sk-...', 'AIza...')."""
+    k = (key or "").strip()
+    return bool(k) and not k.endswith("...")
+
+
 @app.get("/models")
 def list_models():
     """List all available models across all configured providers (for UI dropdowns)."""
@@ -145,12 +151,12 @@ def list_models():
             "available": False,
         })
 
-    # Cloud providers — show configured model; available = API key is set
+    # Cloud providers — show configured model; available = an API key is set (not the template's placeholder)
     cloud = [
-        ("openai",      settings.openai_gen_model,    bool(settings.openai_api_key)),
-        ("gemini",      settings.gemini_gen_model,     bool(settings.gemini_api_key)),
-        ("anthropic",   settings.anthropic_gen_model,  bool(settings.anthropic_api_key)),
-        ("huggingface", settings.hf_gen_model,         bool(settings.hf_api_key)),
+        ("openai",      settings.openai_gen_model,    _key_set(settings.openai_api_key)),
+        ("gemini",      settings.gemini_gen_model,     _key_set(settings.gemini_api_key)),
+        ("anthropic",   settings.anthropic_gen_model,  _key_set(settings.anthropic_api_key)),
+        ("huggingface", settings.hf_gen_model,         _key_set(settings.hf_api_key)),
     ]
     for provider, model, has_key in cloud:
         models.append({

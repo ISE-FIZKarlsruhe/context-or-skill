@@ -296,6 +296,12 @@ def main() -> int:
     if not s.nq:
         print(f"no records under {a.root}/{KG}/*/*/eval_raw.json", file=sys.stderr)
         return 1
+    if not any(s.included([c]) for c in CFGS):          # e.g. the folder of a new API model alone
+        print(f"no tables for {a.root}: they are means over the open models (OPEN), and no open model has "
+              f"the records of a whole configuration there (models found: {', '.join(sorted(s.cells))}). "
+              "To report another model, add it to OPEN or API and to NAME, and keep its records with the "
+              "open models' records.", file=sys.stderr)
+        return 0
     lines = ["# MatWerk KG v2.2.1: results of the evaluation", "",
              "Configurations: " + "; ".join(f"{c} {LABEL[c]}" for c in CFGS) + ". "
              "The agents receive the retrieved context of S5.", ""]

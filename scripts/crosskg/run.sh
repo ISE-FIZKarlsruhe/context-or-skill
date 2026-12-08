@@ -28,7 +28,8 @@
 #      MAX_STEPS (10), OLLAMA_NUM_CTX (32768), OLLAMA_NUM_PREDICT (4096), ALLOW_CPU (0), SMOKE (0),
 #      TEMPERATURE (0 = greedy; "default" = each model's own sampling), SEED (42),
 #      WAIT_GPU (0; 1 = wait until the chain's GPU has less than WAIT_MIB (12000) MiB in use),
-#      GPU (from the port: 11435 -> 1), DOCKER (podman: the container CLI that restarts an endpoint),
+#      GPU (from the port: 11435 -> 1), DOCKER (the container CLI that restarts an endpoint; unset:
+#      docker or podman, whichever holds the endpoint's container, else docker),
 #      PROMPT_LOG_IDS (the questions whose every prompt is logged in prompt_log.jsonl)
 # ---------------------------------------------------------------------------
 set -euo pipefail
@@ -47,7 +48,6 @@ if [[ "$TEMPERATURE" == default ]]; then unset OLLAMA_TEMPERATURE; else export O
 export OLLAMA_SEED="${SEED:-42}"
 PY="${PYTHON:-python3}"
 export PY
-DOCKER="${DOCKER:-podman}"
 source scripts/crosskg/kg_env.sh
 
 KGS="${KGS:-matwerk}"
@@ -124,11 +124,26 @@ on_gpu() {
   fi
 }
 
+# the container CLI that restarts the endpoint: DOCKER if set (e.g. DOCKER="sudo docker"), else the
+# one that holds the endpoint's container (docker, then podman), else docker
+container_cli() {
+  if [[ -n "${DOCKER:-}" ]]; then echo "$DOCKER"; return; fi
+  local c
+  for c in docker podman; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" container inspect "$KG_CONTAINER" >/dev/null 2>&1; then
+      echo "$c"; return
+    fi
+  done
+  echo docker
+}
+
 # the graph's endpoint answers; if not, its container is started again and awaited (10 min)
 ensure_endpoint() {
   kg_up "$SPARQL_ENDPOINT" && return 0
-  log "[endpoint] $KG_ID: $SPARQL_ENDPOINT does not answer: starting container $KG_CONTAINER ($DOCKER)"
-  $DOCKER start "$KG_CONTAINER" >/dev/null 2>&1 || true
+  local cli
+  cli="$(container_cli)"
+  log "[endpoint] $KG_ID: $SPARQL_ENDPOINT does not answer: starting container $KG_CONTAINER ($cli)"
+  $cli start "$KG_CONTAINER" >/dev/null 2>&1 || true
   for i in $(seq 1 60); do
     sleep 10
     if kg_up "$SPARQL_ENDPOINT"; then log "[endpoint] $KG_ID answers again after $((i * 10)) s"; return 0; fi
@@ -159,7 +174,7 @@ for kg in $KGS; do
       $PY -c "from app.ontology_index import build_index_files as b; print('  built:', b())"
   fi
   exec 9>&-
-  log "[endpoint] $kg: $SPARQL_ENDPOINT ok; configurations: $CONFIGS_SP | a1 a2"
+  log "[endpoint] $kg: $SPARQL_ENDPOINT ok; configurations: ${CONFIGS:-$CONFIGS_SP | a1 a2}"
 done
 
 # the Ollama server of this chain must answer before anything else
@@ -218,6 +233,15 @@ run_cell() {         # $1 model, $2 phase
     fi
     log "[phase $phase] $m | $KG_ID/$pname | think=${OLLAMA_THINK:-default} | $cfgs -> $out"
     mkdir -p "$out"
+    # one writer per records folder: a second chain started on the same model waits for nothing,
+    # it skips the cell (the folder's own chain, or the retry pass, finishes it)
+    exec 8>"$out/.lock"
+    if command -v flock >/dev/null && ! flock -n 8; then
+      log "[lock] $out is being written by another chain: skipped here"
+      exec 8>&-
+      FAILED=$((FAILED + 1))
+      continue
+    fi
     # full output in <out>/run.log (and per question in <out>/progress.log); prompts of the
     # PROMPT_LOG_IDS questions in <out>/prompt_log.jsonl
     if PROMPT_LOG="$out/prompt_log.jsonl" $PY scripts/eval_odp_ablation.py \
@@ -232,13 +256,17 @@ run_cell() {         # $1 model, $2 phase
       # 1, and set -e would end the whole chain after every cell without errors
       if [[ "${n_err:-0}" -gt 0 ]]; then log "    $n_err record(s) with an error: the retry pass re-runs them"; fi
     else
-      log "[warn] $m | $KG_ID/$pname exited with an error (see $out/run.log); the next cell follows"
+      # a crash (out of memory, a killed process) leaves no error records: count it for the retry pass
+      FAILED=$((FAILED + 1))
+      log "[warn] $m | $KG_ID/$pname exited with an error (see $out/run.log); the retry pass runs it again"
     fi
+    exec 8>&-
   done
   return 0
 }
 
 SKIPPED=0           # model x phase skipped by the GPU check (the retry pass tries them again)
+FAILED=0            # cells whose evaluation exited with an error or was locked by another chain
 run_all() {          # $1 = label for the log
   for phase in $PHASES; do
     for m in "${READY[@]}"; do
@@ -263,15 +291,18 @@ run_all() {          # $1 = label for the log
 
 run_all "main pass"
 if [[ "$SMOKE" != "1" ]]; then
-  n_err="$($PY -c "
-import json, glob
-n = 0
-for p in glob.glob('$OUT_ROOT/*/*/*/eval_raw.json'):
-    n += sum(1 for r in json.load(open(p, encoding='utf-8')) if r.get('error'))
-print(n)" 2>/dev/null || echo 0)"
-  if [[ "${n_err:-0}" -gt 0 || "$SKIPPED" -gt 0 ]]; then
-    log "[retry] $n_err record(s) with an error under $OUT_ROOT, $SKIPPED model phase(s) skipped by the GPU check: one more pass"
+  # errors in this chain's own model folders only (the other chain retries its own)
+  n_err="$($PY - "$OUT_ROOT" $(for m in "${READY[@]}"; do slug "$m"; done) <<'PYERR' 2>/dev/null || echo 0
+import glob, json, sys
+root, slugs = sys.argv[1], sys.argv[2:]
+print(sum(sum(1 for r in json.load(open(p, encoding="utf-8")) if r.get("error"))
+          for s in slugs for p in glob.glob(f"{root}/*/*/{s}/eval_raw.json")))
+PYERR
+)"
+  if [[ "${n_err:-0}" -gt 0 || "$SKIPPED" -gt 0 || "$FAILED" -gt 0 ]]; then
+    log "[retry] $n_err record(s) with an error in this chain's folders, $SKIPPED model phase(s) skipped by the GPU check, $FAILED cell(s) that exited with an error or were locked: one more pass"
     SKIPPED=0
+    FAILED=0
     run_all "retry pass"
   fi
 fi

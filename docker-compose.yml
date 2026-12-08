@@ -1,8 +1,11 @@
+# Every port is published on 127.0.0.1 only (this machine): neither the API nor Ollama asks for a
+# login. The containers reach one another over the Compose network (the api container: ollama:11434).
+# To publish a port on the network deliberately, drop "127.0.0.1:" from its line (docs/deployment.md).
 services:
   ollama:
     image: ollama/ollama:latest
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
     volumes:
       - ollama_data:/root/.ollama
     restart: unless-stopped
@@ -27,7 +30,7 @@ services:
     env_file:
       - .env
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       ollama:
         condition: service_healthy
@@ -48,7 +51,7 @@ services:
   docs:
     image: squidfunk/mkdocs-material:latest
     ports:
-      - "8001:8000"
+      - "127.0.0.1:8001:8000"
     volumes:
       - ./:/docs
     command: serve --dev-addr=0.0.0.0:8000

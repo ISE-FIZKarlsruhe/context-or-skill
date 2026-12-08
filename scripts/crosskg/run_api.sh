@@ -3,7 +3,8 @@
 # run_api.sh — the API models on the MatWerk KG, on this PC: the pinned v2.2.1 snapshot in a local
 # Docker Virtuoso, API keys from .env. The same configurations, prompts and records as
 # scripts/crosskg/run.sh, written to the same folders ($OUT_ROOT/matwerk/test/<model>), so
-# scripts/crosskg/matwerk_tables.py reports them side by side with the open models.
+# scripts/crosskg/matwerk_tables.py reports them side by side with the open models (a new model needs
+# an entry in its API and NAME; a folder without the open models' records gets no tables).
 #
 #   phase 1  S0-S5 single pass   phase 2  A1 LLM-guided agent, A2 skill-guided agent
 #
@@ -95,8 +96,8 @@ $PY scripts/warm_kgq_profiles.py --endpoint "$SPARQL_ENDPOINT" --sample 300 --wo
 # 4. one tiny request per model: key, model id and parameters work before anything is spent
 # the official SDK, recent enough for output_config (effort) and automatic prompt caching
 if ! $PY -c "import sys, anthropic; sys.exit(tuple(map(int, anthropic.__version__.split('.')[:2])) < (0, 120))" 2>/dev/null; then
-  log "[preflight] installing anthropic>=0.120 for $PY"
-  $PY -m pip install -q --upgrade "anthropic>=0.120"
+  log "[preflight] installing anthropic>=0.120,<1 (as in requirements.txt) for $PY"
+  $PY -m pip install -q --upgrade "anthropic>=0.120,<1"
 fi
 for llm in "${LLMS[@]}"; do
   log "[preflight] $llm"
@@ -152,5 +153,6 @@ $PY scripts/crosskg/matwerk_tables.py --root "$OUT_ROOT" --out "$OUT_ROOT/matwer
 for llm in "${LLMS[@]}"; do
   $PY scripts/crosskg/prompt_examples.py --root "$OUT_ROOT" --model "${llm#*|}" || true
 done
-log "[done] records in $OUT_ROOT/matwerk/test/<model>/; tables: $OUT_ROOT/matwerk/tables.md,"
-log "       logged prompts: $OUT_ROOT/prompt_examples_<model>.md"
+log "[done] records in $OUT_ROOT/matwerk/test/<model>/; logged prompts: $OUT_ROOT/prompt_examples_<model>.md"
+# matwerk_tables.py writes no tables for a folder without the open models' records (e.g. results/fable52)
+if [[ -s "$OUT_ROOT/matwerk/tables.md" ]]; then log "       tables: $OUT_ROOT/matwerk/tables.md"; fi

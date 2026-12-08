@@ -1,0 +1,115 @@
+/* ─────────────────────────────────────────────────────────────────────────────────────────────
+   Page components outside the figures: the service's architecture (Deployment), the citation
+   blocks (Cite) and the step list (Reproduce). Colours come from the --cos-* tokens of site.css,
+   so both themes follow.
+   ───────────────────────────────────────────────────────────────────────────────────────────── */
+
+/* ── architecture: five columns on wide screens, one column on narrow ones ──────────────────── */
+.md-typeset .arch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "client a1 main a2 kg"
+    ".      .  down .  ."
+    ".      .  llm  .  .";
+  gap: 0.35rem 0.55rem;
+  align-items: center;
+  margin: 1.5rem 0 1.9rem;
+  font-family: var(--cos-sans);
+  font-size: 0.72rem;
+  line-height: 1.42;
+}
+.md-typeset .arch > :nth-child(1) { grid-area: client; }
+.md-typeset .arch > :nth-child(2) { grid-area: a1; }
+.md-typeset .arch > :nth-child(3) { grid-area: main; }
+.md-typeset .arch > :nth-child(4) { grid-area: a2; }
+.md-typeset .arch > :nth-child(5) { grid-area: kg; }
+.md-typeset .arch > :nth-child(6) { grid-area: down; }
+.md-typeset .arch > :nth-child(7) { grid-area: llm; }
+
+.md-typeset .arch-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  height: 100%;
+  padding: 0.65rem 0.8rem;
+  background: var(--cos-panel);
+  border: 1px solid var(--cos-rule-strong);
+  border-radius: 6px;
+  color: var(--cos-ink-2);
+}
+.md-typeset .arch-box b { color: var(--cos-ink); font-size: 0.8rem; font-weight: 600; }
+.md-typeset .arch-box small { margin-top: -0.2rem; color: var(--cos-ink-2); font-size: 0.66rem; }
+.md-typeset .arch-box code { font-size: 0.64rem; word-break: break-word; }
+.md-typeset .arch-main { border-color: var(--cos-ink-2); }
+.md-typeset .arch-llm { height: auto; }
+
+.md-typeset .arch-arrow,
+.md-typeset .arch-down {
+  display: flex;
+  color: var(--cos-ink-2);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+.md-typeset .arch-arrow { flex-direction: column; align-items: center; gap: 0.25rem; }
+.md-typeset .arch-down { justify-content: center; gap: 1.6rem; }
+.md-typeset .arch-arrow .fwd::after { content: " \2192"; }
+.md-typeset .arch-arrow .back::before { content: "\2190 "; }
+.md-typeset .arch-down .fwd::after { content: " \2193"; }
+.md-typeset .arch-down .back::before { content: "\2191 "; }
+
+@media screen and (max-width: 46em) {
+  .md-typeset .arch {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "client" "a1" "main" "a2" "kg" "down" "llm";
+  }
+  .md-typeset .arch-arrow { flex-direction: row; justify-content: center; gap: 1.6rem; }
+  .md-typeset .arch-arrow .fwd::after { content: " \2193"; }
+  .md-typeset .arch-arrow .back::before { content: "\2191 "; }
+  .md-typeset .arch-down::before { content: "service and LLM:"; margin-right: -0.8rem; }
+}
+
+/* ── citation blocks ────────────────────────────────────────────────────────────────────────── */
+.md-typeset .cite-entry {
+  margin: 1rem 0 1.4rem;
+  padding: 0.8rem 1rem;
+  background: var(--cos-panel);
+  border: 1px solid var(--cos-rule);
+  border-radius: 6px;
+}
+.md-typeset .cite-entry p { margin: 0 0 0.5rem; }
+.md-typeset .cite-entry .cite-what {
+  font-family: var(--cos-sans);
+  font-size: 0.68rem;
+  color: var(--cos-ink-2);
+  letter-spacing: 0;
+}
+
+/* ── numbered steps ─────────────────────────────────────────────────────────────────────────── */
+.md-typeset ol.steps { counter-reset: step; list-style: none; padding-left: 0; margin-left: 0; }
+.md-typeset ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.1rem;
+  margin-bottom: 0.9rem;
+}
+.md-typeset ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1px solid var(--cos-rule-strong);
+  border-radius: 50%;
+  font-family: var(--cos-sans);
+  font-size: 0.68rem;
+  line-height: 1.4rem;
+  text-align: center;
+  color: var(--cos-ink-2);
+}
+
+/* identifiers in table cells stay on one line (wide tables scroll inside their wrapper) */
+.md-typeset td code { white-space: nowrap; }
+/* a table of file paths lets a long path break where its column ends, rather than make the table scroll */
+.md-typeset .paths td code { white-space: normal; overflow-wrap: anywhere; }
